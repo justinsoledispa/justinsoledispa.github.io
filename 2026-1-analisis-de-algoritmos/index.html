@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proyectos académicos de Análisis de Algoritmos de Justin Soledispa.">
+  <title>Análisis de Algoritmos | Justin Soledispa</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./analisis-algoritmos.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body class="pagina-materia materia-analisis-algoritmos">
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../index.html">Justin Soledispa</a>
+
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+      <span class="navbar-toggle-icon" aria-hidden="true"></span>
+    </button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../index.html">Inicio</a>
+      <a class="activo" href="../proyectos.html" aria-current="page">Proyectos</a>
+      <a href="../logros.html">Logros</a>
+      <a href="../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/justinsoledispa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">MATERIA</span>
+
+        <h1>Análisis de Algoritmos</h1>
+
+        <p class="hero-subtitulo">Proyectos de la materia</p>
+
+        <p class="hero-descripcion">
+          Página dedicada a proyectos académicos de Análisis de Algoritmos, con enfoque en grafos, algoritmos de caminos, comparación empírica de complejidad, medición de rendimiento y visualización de resultados experimentales.
+        </p>
+
+        <div class="hero-acciones">
+          <a class="boton-ver-proyectos" href="#proyectos">Ver proyectos</a>
+          <a class="boton-secundario" href="../proyectos.html">Volver a proyectos</a>
+        </div>
+      </div>
+
+      <aside class="panel-info panel-resumen" aria-label="Resumen de Análisis de Algoritmos">
+        <div class="resumen-item">
+          <span class="resumen-numero">1</span>
+          <span class="resumen-texto">proyecto registrado</span>
+        </div>
+
+        <div class="resumen-item">
+          <span class="resumen-numero">Grafos</span>
+          <span class="resumen-texto">enfoque principal</span>
+        </div>
+
+        <div class="resumen-item">
+          <span class="resumen-numero">2026-1</span>
+          <span class="resumen-texto">periodo académico</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="proyectos" class="seccion-proyectos seccion-amplia" aria-labelledby="titulo-proyectos">
+      <div class="encabezado-seccion">
+        <span class="etiqueta-seccion" data-num="01">PROYECTOS</span>
+        <h2 id="titulo-proyectos">Proyectos desarrollados</h2>
+        <p>
+          Simulaciones y experimentos académicos para analizar algoritmos sobre grafos, comparar enfoques y documentar resultados medibles.
+        </p>
+      </div>
+
+      <div class="grid-materias grid-proyectos grid-proyectos-doble">
+        <article class="tarjeta-materia tarjeta-proyecto tarjeta-proyecto-edd">
+          <img class="thumbnail-proyecto" src="../img/proyectos/analisis-algoritmos/thumbnail.webp" alt="Vista previa de Propagación de Malware en un Servidor mediante Grafos" width="1200" height="800" loading="lazy">
+          <div class="materia-header">
+            <span class="badge badge-finalizado">Finalizado</span>
+            <h3>Propagación de Malware en un Servidor mediante Grafos</h3>
+          </div>
+
+          <div class="proyecto-detalle">
+            <div>
+              <h4>Problema abordado</h4>
+              <p>Modelar y analizar cómo podría propagarse malware sobre una red representada como grafo, identificando rutas de máxima probabilidad de propagación entre nodos.</p>
+            </div>
+            <div>
+              <h4>Solución desarrollada</h4>
+              <p>Simulación académica sobre un grafo dirigido y ponderado de 50 nodos y 86 aristas que representa dos computadoras conectadas mediante SSH, comparando versiones adaptadas de Dijkstra y Bellman-Ford.</p>
+            </div>
+            <div>
+              <h4>Mi aporte específico</h4>
+              <p>Pruebas e implementación de Bellman-Ford.</p>
+            </div>
+            <div>
+              <h4>Resultado obtenido</h4>
+              <p>Comparación empírica entre algoritmos con medición de tiempo y memoria, 5 casos experimentales, 20 repeticiones por algoritmo y caso, 800 mediciones grupales, GUI con Tkinter, TUI, visualización del grafo y pruebas automatizadas.</p>
+            </div>
+          </div>
+
+         
+          <a
+            class="boton-ver-proyectos"
+            href="https://github.com/ueesaalg/aalg_act2_2p_ord1_26_grupo3"
+            target="_blank"
+            rel="noopener noreferrer">
+            Ver repositorio del equipo
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="estructuras" class="seccion-info seccion-amplia" aria-labelledby="titulo-estructuras">
+      <div class="encabezado-seccion">
+        <span class="etiqueta-seccion" data-num="02">CONCEPTOS</span>
+        <h2 id="titulo-estructuras">Conceptos aplicados</h2>
+        <p>
+          Conceptos principales aplicados en el proyecto publicado de la materia.
+        </p>
+      </div>
+
+      <div class="grid-conceptos">
+        <article class="concepto-card">
+          <span class="concepto-numero">01</span>
+          <strong class="concepto-nombre">Análisis Empírico</strong>
+          <p class="concepto-desc">Ejecuciones separadas de tiempo y memorias para procesar en gráficas</p>
+        </article>
+
+        <article class="concepto-card">
+          <span class="concepto-numero">02</span>
+          <strong class="concepto-nombre">Recorrido de Grafos</strong>
+          <p class="concepto-desc">Comparación entre estragias voraz vs. dinámica</p>
+        </article>
+
+      
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion">
+        <span class="etiqueta-seccion" data-num="03">TECNOLOGÍAS</span>
+        <h2 id="titulo-tecnologias">Tecnologías y funcionamiento</h2>
+        <p>
+          Herramientas y enfoques comunes para construir, ejecutar y evaluar los proyectos de la materia.
+        </p>
+      </div>
+
+      <div class="grid-tecnologias grid-funcionamiento">
+        <article class="panel-info tarjeta-tecnologia">
+          <h3>Lenguaje</h3>
+          <ul class="lista-tecnologias">
+            <li>Python</li>
+            <li>unittest</li>
+            <li>tracemalloc</li>
+          </ul>
+        </article>
+
+        <article class="panel-info tarjeta-tecnologia">
+          <h3>Modelado</h3>
+          <ul class="lista-tecnologias">
+            <li>NetworkX</li>
+            <li>Grafos dirigidos</li>
+            <li>Pesos</li>
+          </ul>
+        </article>
+
+        <article class="panel-info tarjeta-tecnologia">
+          <h3>Interfaz</h3>
+          <ul class="lista-tecnologias">
+            <li>Tkinter</li>
+            <li>Matplotlib</li>
+            <li>TUI</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver al portafolio">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Volver al portafolio</h2>
+        <p>
+          Regresa al listado general de materias y proyectos académicos.
+        </p>
+
+        <a class="boton-contacto" href="../proyectos.html">← Volver a proyectos</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
