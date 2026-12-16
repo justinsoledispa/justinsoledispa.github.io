@@ -1,0 +1,25 @@
+# Local audit artifacts
+.taste-skill/
+
+# Dependencies and generated caches
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Temporary operating-system files
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*~
