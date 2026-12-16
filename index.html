@@ -8,6 +8,9 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="./css/18-spatial.css?rev=phase15b">
+  <link rel="stylesheet" href="./css/19-motion.css?rev=phase15b">
+  <link rel="stylesheet" href="./css/20-academic.css?rev=phase14f">
 </head>
 <body>
   <nav class="navbar" aria-label="Navegación principal">
@@ -21,63 +24,153 @@
       <a href="logros.html">Logros</a>
       <a href="index.html#contacto">Contacto</a>
       <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/justinsoledispa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </nav>
 
-  <header id="inicio" class="hero">
+  <div class="home-sequence">
+  <header id="inicio" class="hero home-hero">
     <div class="hero-layout">
       <div class="hero-contenido">
-        <span class="hero-etiqueta"> Ingeniería en Progreso </span>
+        <span class="hero-etiqueta">// INGENIERÍA EN PROGRESO</span>
         <h1>Justin Soledispa</h1>
         <p class="hero-subtitulo">Estudiante de Ingeniería en Computación.</p>
         <p class="hero-enfoque">Desde sistemas y datos distribuidos hasta simulaciones con grafos y desarrollo de videojuegos.</p>
-        <p class="hero-descripcion">
-          Construyo proyectos académicos con criterio técnico: diseño de datos, APIs, ETL, contenedores y aplicaciones web que conectan procesos reales con soluciones mantenibles.
-        </p>
+
         <div class="hero-acciones">
-          <a class="boton-ver-proyectos" href="proyectos.html">Ver proyectos</a>
-          <a class="boton-secundario" href="cv-justin-soledispa.pdf" download>Descargar CV</a>
-          <a class="boton-secundario" href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="boton-secundario" href="https://www.linkedin.com/in/justinsoledispa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="boton-ver-proyectos" href="#archivo">Explorar proyectos</a>
         </div>
       </div>
 
-      <aside class="panel-info panel-resumen" aria-label="Resumen del portafolio">
-        <div class="resumen-item">
-          <span class="resumen-numero">10</span>
-          <span class="resumen-texto">proyectos publicados</span>
-        </div>
-        <div class="resumen-item">
-          <span class="resumen-numero">6</span>
-          <span class="resumen-texto">materias documentadas</span>
-        </div>
-        <div class="resumen-item">
-          <span class="resumen-numero">2</span>
-          <span class="resumen-texto">certificaciones AWS</span>
-        </div>
-      </aside>
+      <figure class="formation-map" data-core aria-label="Capas isométricas de mi formación: Datos, Backend, Frontend, Infraestructura y Distribución">
+        <div class="formation-art"><img src="img/formation-map.svg" alt="Diagrama isométrico interactivo que separa Datos, Backend, Frontend, Infraestructura y Distribución" width="1200" height="820"></div>
+        <ol class="formation-layer-index" aria-label="Áreas representadas">
+          <li data-layer-name="Datos">Datos</li><li data-layer-name="Backend">Backend</li><li data-layer-name="Frontend">Frontend</li><li data-layer-name="Infraestructura">Infraestructura</li><li data-layer-name="Distribución">Distribución</li>
+        </ol>
+      </figure>
     </div>
-  </header>
+    </header>
+  </div>
 
   <main>
-    <section id="acerca" class="seccion-info seccion-amplia" aria-labelledby="titulo-acerca">
-      <div class="encabezado-seccion">
-        <span class="etiqueta-seccion">Perfil</span>
-        <h2 id="titulo-acerca">Acerca de mí</h2>
+    <section id="acerca" class="home-context seccion-amplia" aria-labelledby="titulo-acerca">
+      <div class="home-context-copy">
+        <span class="hero-etiqueta">// 01 ACERCA DE MÍ</span>
+        <h2 id="titulo-acerca">Construyo software para entender sistemas completos.</h2>
+        <p class="profile-statement">Estudiante de Ingeniería en Computación, enfocado en desarrollo de software, bases de datos, sistemas distribuidos e infraestructura.</p>
+        <p>En mis proyectos académicos conecto diseño de datos, APIs, ETL, servicios y despliegues. Me interesa seguir aprendiendo cómo esas piezas forman productos útiles y mantenibles.</p>
       </div>
+      <div class="home-context-aside">
+        <div class="home-stats" aria-label="Resumen del portafolio">
+          <div class="resumen-item"><span class="resumen-numero" data-portfolio-metric="projects">12</span><span class="resumen-texto">proyectos publicados</span></div>
+          <div class="resumen-item"><span class="resumen-numero" data-portfolio-metric="subjects">8</span><span class="resumen-texto">materias documentadas</span></div>
+          <div class="resumen-item"><span class="resumen-numero" data-portfolio-metric="credentials">4</span><span class="resumen-texto">credenciales AWS Academy</span></div>
+        </div>
+        <p class="home-context-evolution">El recorrido refleja esa evolución: desde aplicaciones de escritorio y modelado relacional hasta análisis, integración entre servicios y arquitectura distribuida.</p>
+      </div>
+    </section>
 
-      <div class="panel-destacado">
-        <h3>Construyendo soluciones con datos y software</h3>
-        <p>
-          Este portafolio reúne proyectos donde practico arquitectura backend, modelado relacional y dimensional, integración entre servicios, despliegue con contenedores y construcción de diversos sistemas.
-        </p>
+    <section id="trayectoria" class="academic-section git-tree-section seccion-amplia" aria-labelledby="titulo-trayectoria">
+      <div class="encabezado-seccion">
+        <span class="hero-etiqueta">// 02 TRAYECTORIA</span>
+        <h2 id="titulo-trayectoria">Una trayectoria, varias ramas de trabajo.</h2>
+        <p>Periodos y proyectos documentados como una línea de desarrollo académico.</p>
+      </div>
+      <div class="academic-tree" data-academic-tree>
+        <svg class="academic-tree-lines" viewBox="0 0 1200 180" role="img" aria-labelledby="tree-title tree-description" preserveAspectRatio="none">
+          <title id="tree-title">Árbol de trayectoria académica</title>
+          <desc id="tree-description">Cuatro etapas conectan los periodos 2025-2, 2026-0, 2026-1 y 2026-2 con sus materias y proyectos documentados.</desc>
+          <path class="tree-line tree-main" data-draw="main" />
+          <g class="tree-branches" data-branches></g>
+          <g class="tree-nodes" data-nodes></g>
+        </svg>
+        <div class="tree-periods">
+          <article class="tree-period" data-period="2025-2">
+            <span class="tree-period-ref"><span class="tree-period-node" data-node></span>2025-2</span>
+            <div class="tree-subjects">
+              <section class="tree-subject-branch" data-subject="Base de Datos I">
+                <h4 class="tree-subject-node"><span class="tree-subject-port" data-node></span>Base de Datos I</h4>
+                <ul class="tree-projects"><li><a class="tree-project-link" href="2025-2-base-de-datos-i/index.html#atrium-centro-de-emprendimiento">ATRIUM — Centro de Emprendimiento</a></li></ul>
+              </section>
+            </div>
+          </article>
+          <article class="tree-period" data-period="2026-0">
+            <span class="tree-period-ref"><span class="tree-period-node" data-node></span>2026-0</span>
+            <div class="tree-subjects">
+              <section class="tree-subject-branch" data-subject="Base de Datos II">
+                <h4 class="tree-subject-node"><span class="tree-subject-port" data-node></span>Base de Datos II</h4>
+                <ul class="tree-projects"><li><a class="tree-project-link" href="2026-0-base-de-datos-ii/index.html#enreach-data-warehouse-bi">Enreach DW/BI</a></li></ul>
+              </section>
+              <section class="tree-subject-branch" data-subject="Estructura de Datos">
+                <h4 class="tree-subject-node"><span class="tree-subject-port" data-node></span>Estructura de Datos</h4>
+                <ul class="tree-projects">
+                  <li><a class="tree-project-link" href="2026-0-estructura-de-datos/index.html#blackboard">Blackboard</a></li>
+                  <li><a class="tree-project-link" href="2026-0-estructura-de-datos/index.html#agenda">Agenda</a></li>
+                </ul>
+              </section>
+            </div>
+          </article>
+          <article class="tree-period" data-period="2026-1">
+            <span class="tree-period-ref"><span class="tree-period-node" data-node></span>2026-1</span>
+            <div class="tree-subjects">
+              <section class="tree-subject-branch" data-subject="Lenguajes de Programación">
+                <h4 class="tree-subject-node"><span class="tree-subject-port" data-node></span>Lenguajes de Programación</h4>
+                <ul class="tree-projects">
+                  <li><a class="tree-project-link" href="2026-1-lenguajes-de-programacion/index.html#laravel-prolog-rpg">Laravel Prolog RPG</a></li>
+                  <li><a class="tree-project-link" href="2026-1-lenguajes-de-programacion/index.html#stadpass">StadPass</a></li>
+                  <li><a class="tree-project-link" href="2026-1-lenguajes-de-programacion/index.html#abyss-diver">Abyss Diver</a></li>
+                </ul>
+              </section>
+              <section class="tree-subject-branch" data-subject="Sistemas Distribuidos">
+                <h4 class="tree-subject-node"><span class="tree-subject-port" data-node></span>Sistemas Distribuidos</h4>
+                <ul class="tree-projects">
+                  <li><a class="tree-project-link" href="2026-1-sistemas-distribuidos/index.html#ferrecontrol">FerreControl</a></li>
+                  <li><a class="tree-project-link" href="2026-1-sistemas-distribuidos/index.html#meshtask">MeshTask</a></li>
+                </ul>
+              </section>
+              <section class="tree-subject-branch" data-subject="Análisis de Algoritmos">
+                <h4 class="tree-subject-node"><span class="tree-subject-port" data-node></span>Análisis de Algoritmos</h4>
+                <ul class="tree-projects"><li><a class="tree-project-link" href="2026-1-analisis-de-algoritmos/index.html#propagacion-de-malware-en-un-servidor-mediante-grafos">Propagación de Malware en un Servidor mediante Grafos</a></li></ul>
+              </section>
+            </div>
+          </article>
+          <article class="tree-period" data-period="2026-2">
+            <span class="tree-period-ref"><span class="tree-period-node" data-node></span>2026-2</span>
+            <div class="tree-subjects">
+              <section class="tree-subject-branch" data-subject="Procesamiento Masivo de Datos">
+                <h4 class="tree-subject-node"><span class="tree-subject-port" data-node></span>Procesamiento Masivo de Datos</h4>
+                <ul class="tree-projects"><li><a class="tree-project-link" href="2026-2-procesamiento-masivo-de-datos/index.html#afterrain">AfterRain</a></li></ul>
+              </section>
+              <section class="tree-subject-branch" data-subject="Desarrollo de Aplicaciones Web">
+                <h4 class="tree-subject-node"><span class="tree-subject-port" data-node></span>Desarrollo de Aplicaciones Web</h4>
+                <ul class="tree-projects"><li><a class="tree-project-link" href="2026-2-desarrollo-de-aplicaciones-web/index.html#spare">SPARE</a></li></ul>
+              </section>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="archivo" class="spatial-section" data-spatial-gallery="home" aria-labelledby="titulo-archivo">
+      <div class="spatial-sticky">
+      <div class="encabezado-seccion"><div><h2 id="titulo-archivo">Dentro del archivo.</h2><p>Avanza con el scroll. Cada materia ocupa un lugar en el recorrido.</p></div>
+      </div>
+      <div class="spatial-stage" role="region" aria-label="Galería espacial: Dentro del archivo." tabindex="0">
+        <div class="stage-address"><span data-path>~/justin/</span><span>ARCHIVO ACADÉMICO</span></div>
+        <div class="spatial-message"><p>Explora las materias y entra a sus proyectos.</p><a href="proyectos.html#materias">Abrir vista de lista ↓</a></div>
+      </div>
+      <div class="spatial-hud"><button type="button" data-back hidden>← Materias</button><p data-current>Recorrido académico</p><span>Scroll para avanzar ↕</span>
+        <button class="view-switch" type="button" role="switch" aria-label="Vista de navegación en lista" aria-checked="false" data-view-switch>
+          <span data-scroll-label>Vista scroll</span><span class="view-switch-track" aria-hidden="true"><span></span></span><span data-list-label>Vista lista</span>
+        </button>
+      </div>
+      <p class="spatial-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
     </section>
 
     <section id="destacados" class="seccion-proyectos seccion-amplia" aria-labelledby="titulo-destacados">
       <div class="encabezado-seccion">
-        <span class="etiqueta-seccion">Resumen académico</span>
+        <span class="hero-etiqueta">// 03 PROYECTOS</span>
         <h2 id="titulo-destacados">Proyectos destacados</h2>
         <p>
           Una vista rápida de algunos trabajos representativos del portafolio. La colección completa está organizada por materia.
@@ -88,7 +181,7 @@
       </div>
 
       <div class="grid-materias">
-        <article class="tarjeta-materia">
+        <article id="enreach-dw-bi" class="tarjeta-materia">
           <img class="thumbnail-proyecto" src="img/proyectos/enreach/thumbnail.webp" alt="Vista previa de Enreach" width="1883" height="935" loading="lazy">
           <div class="materia-header">
             <span class="badge badge-finalizado">Base de Datos II</span>
@@ -109,7 +202,7 @@
           <a class="boton-ver-proyectos" href="https://github.com/juandifrost17/proyecto_bd2_enreach" target="_blank" rel="noopener noreferrer">Ver repositorio del equipo</a>
         </article>
 
-        <article class="tarjeta-materia">
+        <article id="stadpass" class="tarjeta-materia">
           <img class="thumbnail-proyecto" src="img/proyectos/stadpass/thumbnail.webp" alt="Vista previa de StadPass" width="1917" height="902" loading="lazy">
           <div class="materia-header">
             <span class="badge badge-finalizado">Lenguajes de Programación</span>
@@ -130,7 +223,7 @@
           <a class="boton-ver-proyectos" href="https://github.com/justinsoledispa/acceso-estadio-laravel" target="_blank" rel="noopener noreferrer">Ver repositorio del equipo</a>
         </article>
 
-        <article class="tarjeta-materia">
+        <article id="abyss-diver" class="tarjeta-materia">
           <img class="thumbnail-proyecto" src="img/proyectos/abyss-diver/thumbnail.png" alt="Vista previa de Abyss Diver" width="1200" height="800" loading="lazy">
           <div class="materia-header">
             <span class="badge badge-finalizado">Lenguajes de Programación</span>
@@ -159,72 +252,102 @@
       </div>
     </section>
 
-    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+    <section id="tecnologias" class="academic-section seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
       <div class="encabezado-seccion">
-        <span class="etiqueta-seccion">Stack tecnológico</span>
+        <span class="hero-etiqueta">// 04 STACK TÉCNICO</span>
         <h2 id="titulo-tecnologias">Stack técnico</h2>
         <p>
           Herramientas, lenguajes y tecnologías organizadas por capas de desarrollo.
         </p>
       </div>
 
-      <div class="stack-tecnico">
-        <article class="stack-capa">
+      <div class="stack-relations" data-tech-graph>
+        <svg class="stack-relations-lines" viewBox="0 0 1000 600" aria-hidden="true" preserveAspectRatio="none">
+          <defs><marker id="stack-port" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5"><circle cx="3.5" cy="3.5" r="2.2" fill="currentColor" /></marker></defs>
+          <path data-relation="frontend-backend" data-draw d="M430 110H570"></path>
+          <path data-relation="backend-data" data-draw d="M590 240V288H410V330"></path>
+          <path data-relation="backend-infra" data-draw d="M750 240V330"></path>
+          <path data-relation="data-infra" data-draw d="M430 450H570"></path>
+        </svg>
+        <div class="stack-relations-grid">
+        <article class="stack-capa" data-entity="infra">
           <div class="stack-capa-header">
             <span class="stack-capa-numero">04</span>
-            <h3>Herramientas / Infra</h3>
+            <h3>Infraestructura / Herramientas</h3>
           </div>
           <ul class="stack-capa-lista">
-            <li>GitHub</li>
-            <li>Docker</li>
-            <li>Kubernetes</li>
-            <li>Tailscale</li>
-            <li>Pentaho</li>
-            <li>Unity</li>
+            <li><span class="tech-node">GitHub</span></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#ferrecontrol">Docker</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#meshtask">Kubernetes</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#ferrecontrol">Tailscale</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#abyss-diver">Unity Engine</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#tecnologias">Compose</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#abyss-diver">URP 2D</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#abyss-diver">Tilemaps</a></li>
+            <li><a class="tech-node" href="2026-2-procesamiento-masivo-de-datos/index.html#afterrain">Apache Kafka</a></li>
+            <li><a class="tech-node" href="2026-2-procesamiento-masivo-de-datos/index.html#afterrain">Apache Hadoop / HDFS</a></li>
           </ul>
         </article>
 
-        <article class="stack-capa">
+        <article class="stack-capa" data-entity="data">
           <div class="stack-capa-header">
             <span class="stack-capa-numero">03</span>
             <h3>Datos</h3>
           </div>
           <ul class="stack-capa-lista">
-            <li>SQL</li>
-            <li>PostgreSQL</li>
-            <li>MySQL</li>
+            <li><a class="tech-node" href="2025-2-base-de-datos-i/index.html#atrium-centro-de-emprendimiento">SQL</a></li>
+            <li><a class="tech-node" href="2025-2-base-de-datos-i/index.html#atrium-centro-de-emprendimiento">PostgreSQL</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#ferrecontrol">MySQL</a></li>
+            <li><a class="tech-node" href="2026-0-base-de-datos-ii/index.html#enreach-data-warehouse-bi">Modelo Kimball</a></li>
+            <li><a class="tech-node" href="2026-0-base-de-datos-ii/index.html#enreach-data-warehouse-bi">Pentaho Spoon</a></li>
+            <li><a class="tech-node" href="2026-0-estructura-de-datos/index.html#agenda">CSV</a></li>
+            <li><a class="tech-node" href="2026-2-procesamiento-masivo-de-datos/index.html#afterrain">Apache Spark</a></li>
+            <li><a class="tech-node" href="2026-2-procesamiento-masivo-de-datos/index.html#afterrain">Parquet</a></li>
           </ul>
         </article>
 
-        <article class="stack-capa">
+        <article class="stack-capa" data-entity="backend">
           <div class="stack-capa-header">
             <span class="stack-capa-numero">02</span>
             <h3>Backend / Programación</h3>
           </div>
           <ul class="stack-capa-lista">
-            <li>Java</li>
-            <li>PHP</li>
-            <li>Unity</li>
-            <li>Python</li>
-            <li>Laravel</li>
-            <li>Express</li>
-            <li>Prolog</li>
+            <li><a class="tech-node" href="2025-2-base-de-datos-i/index.html#atrium-centro-de-emprendimiento">Java</a></li>
+            <li><a class="tech-node" href="2025-2-base-de-datos-i/index.html#atrium-centro-de-emprendimiento">JDBC</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#stadpass">PHP</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#stadpass">Laravel</a></li>
+            <li><a class="tech-node" href="2026-2-procesamiento-masivo-de-datos/index.html#afterrain">Python</a></li>
+            <li><a class="tech-node" href="2026-2-procesamiento-masivo-de-datos/index.html#afterrain">Spark MLlib</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#tecnologias">Node.js</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#tecnologias">Express</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#laravel-prolog-rpg">Prolog</a></li>
+            <li><a class="tech-node" href="2026-0-base-de-datos-ii/index.html#enreach-data-warehouse-bi">Spring Boot</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#stadpass">Middleware</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#estructuras">Microservicios</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#estructuras">REST</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#abyss-diver">C#</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#tecnologias">mysql2</a></li>
           </ul>
         </article>
 
-        <article class="stack-capa">
+        <article class="stack-capa" data-entity="frontend">
           <div class="stack-capa-header">
             <span class="stack-capa-numero">01</span>
             <h3>Frontend / Interfaz</h3>
           </div>
           <ul class="stack-capa-lista">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>React</li>
-            <li>Blade</li>
-            <li>EJS</li>
+            <li><span class="tech-node">HTML</span></li>
+            <li><span class="tech-node">CSS</span></li>
+            <li><a class="tech-node" href="2025-2-base-de-datos-i/index.html#atrium-centro-de-emprendimiento">JavaFX</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#meshtask">React</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#stadpass">Bootstrap</a></li>
+            <li><a class="tech-node" href="2026-1-lenguajes-de-programacion/index.html#stadpass">Blade</a></li>
+            <li><a class="tech-node" href="2026-1-sistemas-distribuidos/index.html#tecnologias">EJS</a></li>
+            <li><a class="tech-node" href="2026-2-procesamiento-masivo-de-datos/index.html#afterrain">Streamlit</a></li>
+            <li><a class="tech-node" href="2026-2-procesamiento-masivo-de-datos/index.html#afterrain">Plotly</a></li>
           </ul>
         </article>
+        </div>
       </div>
     </section>
 
@@ -247,7 +370,7 @@
         <article class="tarjeta-contacto">
           <h3>LinkedIn</h3>
           <p>Perfil profesional, formación y actividad académica.</p>
-          <a class="boton-contacto" href="https://www.linkedin.com/in/justinsoledispa/" target="_blank" rel="noopener noreferrer">Ir a LinkedIn</a>
+          <a class="boton-contacto" href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">Ir a LinkedIn</a>
         </article>
 
         <article class="tarjeta-contacto">
@@ -269,5 +392,7 @@
     <p>© 2026 Justin Soledispa.</p>
   </footer>
   <script src="./script.js"></script>
+  <script type="module" src="./js/portfolio-metrics.js?rev=phase2"></script>
+  <script type="module" src="./js/spatial.js?rev=phase15c"></script>
 </body>
 </html>

@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Certificaciones, hackathons y logros académicos de Justin Soledispa.">
+  <meta name="description" content="Insignias de formación AWS Academy, hackathons y logros académicos de Justin Soledispa.">
   <title>Logros | Justin Soledispa</title>
 
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="./css/18-spatial.css?rev=phase15b">
+  <link rel="stylesheet" href="./css/19-motion.css?rev=phase15b">
 </head>
 <body>
   <nav class="navbar" aria-label="Navegación principal">
@@ -21,29 +23,29 @@
       <a class="activo" href="logros.html" aria-current="page">Logros</a>
       <a href="index.html#contacto">Contacto</a>
       <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/justinsoledispa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </nav>
 
   <header id="inicio" class="hero">
     <div class="hero-layout">
       <div class="hero-contenido">
-        <span class="hero-etiqueta">Formación complementaria</span>
+        <span class="hero-etiqueta">// FORMACIÓN COMPLEMENTARIA</span>
         <h1>Logros Académicos</h1>
-        <p class="hero-subtitulo">Certificaciones y participación externa</p>
+        <p class="hero-subtitulo">Formación y participación externa</p>
         <p class="hero-descripcion">
           Registro de certificaciones, hackathons y participaciones que complementan el trabajo desarrollado dentro de las materias del portafolio.
         </p>
         <div class="hero-acciones">
-          <a class="boton-ver-proyectos" href="#certificaciones">Certificaciones</a>
+          <a class="boton-ver-proyectos" href="#certificaciones">Formación AWS Academy</a>
           <a class="boton-secundario" href="#hackatones">Hackatones</a>
         </div>
       </div>
 
       <aside class="panel-info panel-resumen" aria-label="Resumen de logros">
         <div class="resumen-item">
-          <span class="resumen-numero">2</span>
-          <span class="resumen-texto">certificaciones</span>
+          <span class="resumen-numero" data-portfolio-metric="credentials">4</span>
+          <span class="resumen-texto">insignias AWS Academy</span>
         </div>
         <div class="resumen-item">
           <span class="resumen-numero">1</span>
@@ -58,26 +60,43 @@
   </header>
 
   <main>
+    <section id="archivo" class="spatial-section" data-spatial-gallery="logros" aria-labelledby="titulo-archivo">
+      <div class="spatial-sticky">
+      <div class="encabezado-seccion"><div><h2 id="titulo-archivo">Galería de logros.</h2><p>Acércate a una credencial o explora la participación en SpaceHACK.</p></div>
+      </div>
+      <div class="spatial-stage" role="region" aria-label="Galería espacial: Galería de logros." tabindex="0">
+        <div class="stage-address"><span data-path>~/justin/</span><span>ARCHIVO ACADÉMICO</span></div>
+        <div class="spatial-message"><p>Explora el contenido completo, organizado por proyecto.</p><a href="#certificaciones">Ir al contenido ↓</a></div>
+      </div>
+      <div class="spatial-hud"><button type="button" data-back hidden>← Materias</button><p data-current>Recorrido académico</p><span>Scroll para avanzar ↕</span>
+        <button class="view-switch" type="button" role="switch" aria-label="Vista de navegación en lista" aria-checked="false" data-view-switch>
+          <span data-scroll-label>Vista scroll</span><span class="view-switch-track" aria-hidden="true"><span></span></span><span data-list-label>Vista lista</span>
+        </button>
+      </div>
+      <p class="spatial-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </section>
+
     <section id="certificaciones" class="seccion-info seccion-amplia" aria-labelledby="titulo-certificaciones">
       <div class="encabezado-seccion">
-        <span class="etiqueta-seccion">Certificaciones</span>
+        <span class="etiqueta-seccion">Formación AWS Academy</span>
         <h2 id="titulo-certificaciones">Formación AWS</h2>
         <p>
-          Certificaciones y formación adicional relacionada con tecnología, datos y desarrollo.
+          Formación completada en AWS Academy. Cada insignia incluye su verificación en Credly.
         </p>
       </div>
 
       <div class="grid-certificaciones">
-        <article class="panel-info tarjeta-certificacion">
+        <article id="aws-data-engineering" class="panel-info tarjeta-certificacion">
           <div class="certificacion-layout">
             <div class="certificacion-contenido">
               <div class="materia-header">
-                <span class="badge badge-finalizado">Certificación</span>
+                <span class="badge badge-finalizado">AWS Academy Graduate</span>
                 <h3>AWS Data Engineering</h3>
               </div>
 
               <p>
-                Formación enfocada en conceptos de ingeniería de datos, ETL, servicios en la nube y procesamiento de información dentro del ecosistema de AWS.
+                Formación en ingeniería de datos, procesos ETL y procesamiento de información con servicios de AWS.
               </p>
 
               <div class="certificacion-acciones">
@@ -111,16 +130,16 @@
           </div>
         </article>
 
-        <article class="panel-info tarjeta-certificacion">
+        <article id="aws-cloud-architecting" class="panel-info tarjeta-certificacion">
           <div class="certificacion-layout">
             <div class="certificacion-contenido">
               <div class="materia-header">
-                <span class="badge badge-finalizado">Certificación</span>
+                <span class="badge badge-finalizado">AWS Academy Graduate</span>
                 <h3>AWS Cloud Architecting</h3>
               </div>
 
               <p>
-                Formación orientada al diseño de arquitecturas en la nube, buenas prácticas de infraestructura, seguridad, escalabilidad y servicios fundamentales dentro del ecosistema de AWS.
+                Formación en diseño de arquitecturas en la nube, seguridad, escalabilidad y servicios de AWS.
               </p>
 
               <div class="certificacion-acciones">
@@ -153,9 +172,30 @@
             </div>
           </div>
         </article>
+        <article id="aws-cloud-developing" class="panel-info tarjeta-certificacion">
+          <div class="certificacion-layout">
+            <div class="certificacion-contenido">
+              <div class="materia-header"><span class="badge badge-finalizado">AWS Academy Graduate</span><h3>AWS CLOUD DEVELOPING</h3></div>
+              <p>Formación en desarrollo de aplicaciones en la nube con AWS Academy.</p>
+              <p>Emitida por Amazon Web Services Training and Certification · 22 de noviembre de 2026.</p>
+              <div class="certificacion-acciones"><a class="boton-ver-proyectos" href="https://www.credly.com/badges/7e8ee102-3aa5-4ccf-aaee-fb4eb9f9ac41/public_url" target="_blank" rel="noopener noreferrer">Ver credencial en Credly ↗</a></div>
+            </div>
+            <div class="certificacion-imagen"><img src="https://images.credly.com/size/680x680/images/bb3211c0-a562-44ec-a8b5-df54deb0e5e9/blob" alt="Insignia oficial AWS Academy Graduate - Cloud Developing" class="badge-certificacion-img" width="680" height="680" loading="lazy"></div>
+          </div>
+        </article>
+        <article id="aws-cloud-web-application-builder" class="panel-info tarjeta-certificacion">
+          <div class="certificacion-layout">
+            <div class="certificacion-contenido">
+              <div class="materia-header"><span class="badge badge-finalizado">AWS Academy Graduate</span><h3>AWS CLOUD WEB APP BUILDER</h3></div>
+              <p>Formación en construcción de aplicaciones web en la nube mediante laboratorios de AWS Academy.</p>
+              <p>Emitida por Amazon Web Services Training and Certification · 22 de noviembre de 2026.</p>
+              <div class="certificacion-acciones"><a class="boton-ver-proyectos" href="https://www.credly.com/badges/42552872-4d3f-45f9-a4d3-2762811d5c9f/public_url" target="_blank" rel="noopener noreferrer">Ver credencial en Credly ↗</a></div>
+            </div>
+            <div class="certificacion-imagen"><img src="https://images.credly.com/size/680x680/images/7b3f119b-ada8-4ff6-817a-f2a8bbb7fe97/blob" alt="Insignia oficial AWS Academy Graduate - Cloud Web Application Builder" class="badge-certificacion-img" width="680" height="680" loading="lazy"></div>
+          </div>
+        </article>
       </div>
     </section>
-
     <section id="hackatones" class="seccion-info seccion-amplia" aria-labelledby="titulo-hackatones">
       <div class="encabezado-seccion">
         <span class="etiqueta-seccion">Hackatones</span>
@@ -166,7 +206,7 @@
       </div>
 
       <div class="grid-hackatones">
-        <article class="panel-info tarjeta-hackaton">
+        <article id="spacehack-2026-peaknews" class="panel-info tarjeta-hackaton">
           <div class="hackaton-layout">
             <div class="hackaton-contenido">
               <div class="materia-header">
@@ -249,5 +289,7 @@
     <p>© 2026 Justin Soledispa.</p>
   </footer>
   <script src="./script.js"></script>
+  <script type="module" src="./js/portfolio-metrics.js?rev=phase2"></script>
+  <script type="module" src="./js/spatial.js?rev=phase15c"></script>
 </body>
 </html>

@@ -8,6 +8,8 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="./css/18-spatial.css?rev=phase15b">
+  <link rel="stylesheet" href="./css/19-motion.css?rev=phase15b">
 </head>
 <body>
   <nav class="navbar" aria-label="Navegación principal">
@@ -21,14 +23,14 @@
       <a href="logros.html">Logros</a>
       <a href="index.html#contacto">Contacto</a>
       <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/justinsoledispa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </nav>
 
   <header id="inicio" class="hero">
     <div class="hero-layout">
       <div class="hero-contenido">
-        <span class="hero-etiqueta">Trabajo académico</span>
+        <span class="hero-etiqueta">// 03 PROYECTOS</span>
         <h1>Proyectos y Materias</h1>
         <p class="hero-subtitulo">Portafolio universitario</p>
         <p class="hero-descripcion">
@@ -42,15 +44,15 @@
 
       <aside class="panel-info panel-resumen" aria-label="Resumen de proyectos">
         <div class="resumen-item">
-          <span class="resumen-numero">6</span>
+          <span class="resumen-numero" data-portfolio-metric="subjects">8</span>
           <span class="resumen-texto">materias</span>
         </div>
         <div class="resumen-item">
-          <span class="resumen-numero">10</span>
+          <span class="resumen-numero" data-portfolio-metric="projects">12</span>
           <span class="resumen-texto">proyectos publicados</span>
         </div>
         <div class="resumen-item">
-          <span class="resumen-numero">9</span>
+          <span class="resumen-numero">11</span>
           <span class="resumen-texto">proyectos grupales</span>
         </div>
       </aside>
@@ -58,6 +60,23 @@
   </header>
 
   <main>
+    <section id="archivo" class="spatial-section" data-spatial-gallery="proyectos" aria-labelledby="titulo-archivo">
+      <div class="spatial-sticky">
+      <div class="encabezado-seccion"><div><h2 id="titulo-archivo">Dentro del archivo.</h2><p>Avanza con el scroll. Cada materia ocupa un lugar en el recorrido.</p></div>
+      </div>
+      <div class="spatial-stage" role="region" aria-label="Galería espacial: Dentro del archivo." tabindex="0">
+        <div class="stage-address"><span data-path>~/justin/</span><span>ARCHIVO ACADÉMICO</span></div>
+        <div class="spatial-message"><p>Explora el contenido completo, organizado por materia.</p><a href="#materias">Ir al contenido ↓</a></div>
+      </div>
+      <div class="spatial-hud"><button type="button" data-back hidden>← Materias</button><p data-current>Recorrido académico</p><span>Scroll para avanzar ↕</span>
+        <button class="view-switch" type="button" role="switch" aria-label="Vista de navegación en lista" aria-checked="false" data-view-switch>
+          <span data-scroll-label>Vista scroll</span><span class="view-switch-track" aria-hidden="true"><span></span></span><span data-list-label>Vista lista</span>
+        </button>
+      </div>
+      <p class="spatial-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </section>
+
     
     <section id="materias" class="seccion-proyectos seccion-amplia" aria-labelledby="titulo-materias">
       <div class="encabezado-seccion">
@@ -81,7 +100,7 @@
             Modelado relacional, normalización, consultas SQL, JDBC y reportes desde una aplicación de escritorio.
           </p>
           <p class="proyecto-representativo"><strong>Proyecto representativo:</strong> ATRIUM</p>
-          <a class="boton-ver-proyectos" href="2025-2-base-de-datos-i/index.html">Ver proyectos</a>
+          <a class="boton-ver-proyectos" href="2025-2-base-de-datos-i/index.html">Página ↗</a>
         </article>
 
         <article class="tarjeta-materia">
@@ -96,7 +115,7 @@
             Data Warehouse, ETL, modelo dimensional y consumo analítico mediante API y dashboards.
           </p>
           <p class="proyecto-representativo"><strong>Proyecto representativo:</strong> Enreach DW/BI</p>
-          <a class="boton-ver-proyectos" href="2026-0-base-de-datos-ii/index.html">Ver proyectos</a>
+          <a class="boton-ver-proyectos" href="2026-0-base-de-datos-ii/index.html">Página ↗</a>
         </article>
 
         <article class="tarjeta-materia">
@@ -111,7 +130,7 @@
             Estructuras personalizadas, búsqueda por prefijo, pilas, heaps y reportes.
           </p>
           <p class="proyecto-representativo"><strong>Proyecto representativo:</strong> Agenda</p>
-          <a class="boton-ver-proyectos" href="2026-0-estructura-de-datos/index.html">Ver proyectos</a>
+          <a class="boton-ver-proyectos" href="2026-0-estructura-de-datos/index.html">Página ↗</a>
         </article>
 
         <article class="tarjeta-materia">
@@ -126,7 +145,7 @@
             Integración de Laravel, PHP, Prolog, Blade, middleware y desarrollo de juegos 2D con Unity.
           </p>
           <p class="proyecto-representativo"><strong>Proyecto representativo:</strong> StadPass</p>
-          <a class="boton-ver-proyectos" href="2026-1-lenguajes-de-programacion/index.html">Ver proyectos</a>
+          <a class="boton-ver-proyectos" href="2026-1-lenguajes-de-programacion/index.html">Página ↗</a>
         </article>
 
         <article class="tarjeta-materia">
@@ -141,7 +160,7 @@
             Comunicación entre servicios, contenedores Docker, Kubernetes, redes privadas y despliegue distribuido.
           </p>
           <p class="proyecto-representativo"><strong>Proyecto representativo:</strong> FerreControl</p>
-          <a class="boton-ver-proyectos" href="2026-1-sistemas-distribuidos/index.html">Ver proyectos</a>
+          <a class="boton-ver-proyectos" href="2026-1-sistemas-distribuidos/index.html">Página ↗</a>
         </article>
 
         <article class="tarjeta-materia">
@@ -156,64 +175,42 @@
             Grafos, comparación empírica de Dijkstra y Bellman-Ford, medición de rendimiento y visualización.
           </p>
           <p class="proyecto-representativo"><strong>Proyecto representativo:</strong> Propagación de Malware en un Servidor mediante Grafos</p>
-          <a class="boton-ver-proyectos" href="2026-1-analisis-de-algoritmos/index.html">Ver proyectos</a>
+          <a class="boton-ver-proyectos" href="2026-1-analisis-de-algoritmos/index.html">Página ↗</a>
+        </article>
+        <article class="tarjeta-materia">
+          <div class="materia-header">
+            <div class="materia-meta">
+              <span class="semestre">2026-2</span>
+              <span class="badge badge-contador">1 proyecto</span>
+            </div>
+            <h3>Procesamiento Masivo de Datos</h3>
+          </div>
+          <p>Procesamiento distribuido, análisis temporal y modelos de riesgo sanitario con resultados integrados en un dashboard.</p>
+          <p class="proyecto-representativo"><strong>Proyecto representativo:</strong> AfterRain</p>
+          <a class="boton-ver-proyectos" href="2026-2-procesamiento-masivo-de-datos/index.html">Página ↗</a>
+        </article>
+
+        <article class="tarjeta-materia">
+          <div class="materia-header">
+            <div class="materia-meta">
+              <span class="semestre">2026-2</span>
+              <span class="badge badge-contador">1 proyecto</span>
+            </div>
+            <h3>Desarrollo de Aplicaciones Web</h3>
+          </div>
+          <p>Planificación académica con participación en el módulo de reservas de espacios.</p>
+          <p class="proyecto-representativo"><strong>Proyecto:</strong> SPARE</p>
+          <a class="boton-ver-proyectos" href="2026-2-desarrollo-de-aplicaciones-web/index.html">Página ↗</a>
         </article>
       </div>
     </section>
 
     <section id="linea-tiempo" class="seccion-info seccion-amplia" aria-labelledby="titulo-linea-tiempo">
       <div class="encabezado-seccion">
-        <span class="etiqueta-seccion">Recorrido</span>
-        <h2 id="titulo-linea-tiempo">Línea de tiempo académica</h2>
-        <p>
-          Resumen breve del avance por periodos, materias, proyectos y formación complementaria.
-        </p>
-      </div>
-
-      <div class="timeline-academica">
-        <article class="timeline-periodo">
-          <span class="timeline-fecha">2025-2</span>
-          <div class="timeline-contenido">
-            <h3>Base de Datos I</h3>
-            <p><strong>ATRIUM</strong> — gestión de eventos, emprendimientos, mentorías y reportes en JavaFX/PostgreSQL.</p>
-          </div>
-        </article>
-
-        <article class="timeline-periodo">
-          <span class="timeline-fecha">2026-0</span>
-          <div class="timeline-contenido">
-            <h3>Base de Datos II</h3>
-            <p><strong>Enreach DW/BI</strong> — Data Warehouse, ETL, modelo dimensional y dashboards analíticos.</p>
-
-            <h3>Estructura de Datos</h3>
-            <p><strong>Blackboard</strong> — gestión académica, calificaciones y reportes en Java.</p>
-            <p><strong>Agenda</strong> — contactos, búsqueda por prefijo y estructuras de prioridad.</p>
-
-            <h3>Formación complementaria</h3>
-            <p><strong>AWS Academy</strong> — formación en Data Engineering.</p>
-            <p><strong>SpaceHACK 2026</strong> — participación en hackathon sobre cambio climático e información alpina.</p>
-          </div>
-        </article>
-
-        <article class="timeline-periodo">
-          <span class="timeline-fecha">2026-1</span>
-          <div class="timeline-contenido">
-            <h3>Lenguajes de Programación</h3>
-            <p><strong>Laravel Prolog RPG</strong> — simulador web con Laravel y reglas lógicas en Prolog.</p>
-            <p><strong>StadPass</strong> — acreditación y control de acceso a estadios con Laravel.</p>
-            <p><strong>Abyss Diver</strong> — juego 2D de exploración submarina desarrollado en Unity.</p>
-
-            <h3>Sistemas Distribuidos</h3>
-            <p><strong>FerreControl</strong> — inventario distribuido con Docker, MySQL y Tailscale.</p>
-            <p><strong>MeshTask</strong> — gestión de tareas con React, Docker, Nginx y Kubernetes.</p>
-
-            <h3>Análisis de Algoritmos</h3>
-            <p><strong>Propagación de Malware en un Servidor mediante Grafos</strong> — simulación con Dijkstra y Bellman-Ford sobre grafos de red.</p>
-            <h3>Formación complementaria</h3>
-            <p><strong>AWS Academy</strong> — formación en Cloud Architecting.</p>
-          
-          </div>
-        </article>
+        <span class="hero-etiqueta">// 02 TRAYECTORIA</span>
+        <h2 id="titulo-linea-tiempo">Recorre el árbol académico.</h2>
+        <p>La línea de desarrollo conecta periodos, materias, proyectos y formación complementaria sin duplicar sus fichas.</p>
+        <a class="boton-ver-proyectos" href="index.html#trayectoria">Abrir Git Commit Tree académico</a>
       </div>
     </section>
 
@@ -228,13 +225,13 @@
 
       <div class="grid-metricas">
         <article class="panel-info metrica-portafolio">
-          <span class="resumen-numero">10</span>
+          <span class="resumen-numero" data-portfolio-metric="projects">12</span>
           <h3>Proyectos publicados</h3>
           <p>Aplicaciones de datos, backend, escritorio, simulación, algoritmos, juegos y sistemas distribuidos.</p>
         </article>
 
         <article class="panel-info metrica-portafolio">
-          <span class="resumen-numero">9</span>
+          <span class="resumen-numero">11</span>
           <h3>Proyectos grupales</h3>
           <p>Trabajos académicos con división de responsabilidades, integración y entregables compartidos.</p>
         </article>
@@ -259,5 +256,7 @@
     <p>© 2026 Justin Soledispa.</p>
   </footer>
   <script src="./script.js"></script>
+  <script type="module" src="./js/portfolio-metrics.js?rev=phase2"></script>
+  <script type="module" src="./js/spatial.js?rev=phase15c"></script>
 </body>
 </html>

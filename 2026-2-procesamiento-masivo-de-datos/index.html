@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Procesamiento Masivo de Datos 2026-2: AfterRain, procesamiento distribuido, machine learning y visualización.">
+  <title>Procesamiento Masivo de Datos | Justin Soledispa</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="../css/18-spatial.css?rev=phase15b">
+  <link rel="stylesheet" href="../css/07-tecnologias.css?rev=phase15">
+  <link rel="stylesheet" href="../css/19-motion.css?rev=phase15b">
+</head>
+<body class="pagina-materia materia-pmd">
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../index.html">Inicio</a><a class="activo" href="../proyectos.html" aria-current="page">Proyectos</a><a href="../logros.html">Logros</a><a href="../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">MATERIA · 2026-2</span>
+        <h1>Procesamiento Masivo de Datos</h1>
+        <p class="hero-subtitulo">Datos distribuidos, modelos y visualización.</p>
+        <p class="hero-descripcion">Exploración de flujos de datos a escala y análisis de riesgo sanitario relacionado con eventos meteorológicos, a través del proyecto académico AfterRain.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#proyectos">Ver proyecto</a><a class="boton-secundario" href="../proyectos.html">Volver a materias</a></div>
+      </div>
+      <aside class="panel-info panel-resumen" aria-label="Resumen de la materia">
+        <div class="resumen-item"><span class="resumen-numero">1</span><span class="resumen-texto">proyecto documentado</span></div>
+        <div class="resumen-item"><span class="resumen-numero">2026-2</span><span class="resumen-texto">periodo académico</span></div>
+        <div class="resumen-item"><span class="resumen-numero">ML + datos</span><span class="resumen-texto">áreas de contribución</span></div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="proyectos" class="seccion-proyectos seccion-amplia" aria-labelledby="titulo-proyectos">
+      <div class="encabezado-seccion">
+        <span class="etiqueta-seccion" data-num="01">PROYECTOS</span>
+        <h2 id="titulo-proyectos">Proyectos desarrollados</h2>
+        <p>Proyecto académico de ingeniería de datos asociado a la materia.</p>
+      </div>
+      <div class="grid-materias grid-proyectos">
+        <article id="afterrain" class="tarjeta-materia tarjeta-proyecto">
+          <img class="thumbnail-proyecto" src="https://raw.githubusercontent.com/josehidalgoc-cpu/PMD---Data-Engineering/main/docs/evidencias/dashboard-real-escritorio.jpg" alt="Captura real del dashboard AfterRain en escritorio" loading="lazy">
+          <div class="materia-header"><span class="badge badge-finalizado">Prototipo académico · experimental</span><h3>AfterRain</h3></div>
+          <div class="proyecto-detalle">
+            <div><h4>Problema abordado</h4><p>Analizar señales sanitarias y ambientales para explorar riesgos posteriores a eventos de inundación; las estimaciones no son diagnósticos médicos ni cuentan con validación clínica.</p></div>
+            <div><h4>Arquitectura del equipo</h4><p>El flujo general integra extracción y procesamiento con Spark, almacenamiento HDFS en Parquet, mensajería Kafka y consumo mediante streaming y dashboard. La infraestructura distribuida corresponde al trabajo colectivo.</p></div>
+            <div><h4>Mi aporte específico</h4><p>Desarrollo e integración del componente de machine learning con Random Forest y Gradient-Boosted Trees (Spark MLlib), evaluación temporal y preparación de salidas para el flujo de streaming. También desarrollé el dashboard en Streamlit y Plotly para explorar mapas, rankings y series.</p></div>
+            <div><h4>Alcance</h4><p>Visualización de predicciones experimentales para dengue y leptospirosis en horizontes semanales. Los resultados se presentan como apoyo exploratorio y no como recomendación clínica.</p></div>
+          </div>
+          <ul class="lista-tecnologias lista-proyecto"><li>Python</li><li>Apache Spark</li><li>Spark MLlib</li><li>Apache Kafka</li><li>Hadoop / HDFS</li><li>Docker</li><li>Streamlit</li><li>Plotly</li><li>Parquet</li></ul>
+          <a class="boton-ver-proyectos" href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering" target="_blank" rel="noopener noreferrer">Repositorio público ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="conceptos" class="seccion-info seccion-amplia" aria-labelledby="titulo-conceptos">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">CONCEPTOS</span><h2 id="titulo-conceptos">Conceptos aplicados</h2><p>Procesamiento distribuido y modelado orientado a series temporales, desde los datos de entrada hasta la visualización.</p></div>
+      <div class="grid-conceptos">
+        <article class="concepto-card"><span class="concepto-numero">01</span><strong class="concepto-nombre">Ingeniería de características</strong><p class="concepto-desc">Preparación de variables y rezagos temporales para construir marcos de entrenamiento por horizonte.</p></article>
+        <article class="concepto-card"><span class="concepto-numero">02</span><strong class="concepto-nombre">Validación temporal</strong><p class="concepto-desc">Entrenamiento y evaluación con cortes cronológicos para mantener el orden temporal de los datos.</p></article>
+        <article class="concepto-card"><span class="concepto-numero">03</span><strong class="concepto-nombre">Clasificación de riesgo</strong><p class="concepto-desc">Comparación de Random Forest y Gradient-Boosted Trees mediante Spark MLlib para las combinaciones documentadas de enfermedad y horizonte.</p></article>
+        <article class="concepto-card"><span class="concepto-numero">04</span><strong class="concepto-nombre">Visualización analítica</strong><p class="concepto-desc">Exploración de resultados mediante filtros y vistas geográficas, temporales y comparativas.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Herramientas del proyecto</h2><p>Stack documentado en el proyecto, presentado como arquitectura colectiva y herramientas de las áreas en las que participé.</p></div>
+      <div class="grid-tecnologias grid-funcionamiento">
+        <article class="panel-info tarjeta-tecnologia"><h3>Datos distribuidos</h3><ul class="lista-tecnologias"><li>Apache Spark</li><li>Apache Hadoop / HDFS</li><li>Parquet</li></ul></article>
+        <article class="panel-info tarjeta-tecnologia"><h3>Modelos y streaming</h3><ul class="lista-tecnologias"><li>Python</li><li>Spark MLlib</li><li>Apache Kafka</li></ul></article>
+        <article class="panel-info tarjeta-tecnologia"><h3>Dashboard y ejecución</h3><ul class="lista-tecnologias"><li>Streamlit</li><li>Plotly</li><li>Docker</li></ul></article>
+      </div>
+    </section>
+    <section class="seccion-info seccion-volver" aria-label="Volver al portafolio"><div class="panel-info panel-contacto"><span class="etiqueta-seccion" data-num="04">REGRESO</span><h2>Volver al portafolio</h2><p>Continúa el recorrido por las materias y proyectos.</p><a class="boton-contacto" href="../proyectos.html">← Volver a proyectos</a></div></section>
+  </main>
+  <footer><p>© 2026 Justin Soledispa.</p></footer>
+  <script src="../script.js"></script><script type="module" src="../js/spatial.js?rev=phase15c"></script>
+</body>
+</html>

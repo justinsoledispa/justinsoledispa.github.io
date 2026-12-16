@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="formation-title formation-description">
+  <title id="formation-title">Áreas de formación en sistemas computacionales</title>
+  <desc id="formation-description">Cinco placas isométricas representan Datos, Backend, Frontend, Infraestructura y Distribución mediante grabados de tablas, procesamiento, interfaz, servidores y nodos conectados.</desc>
+  <defs>
+    <pattern id="board-grid" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="matrix(.866 .5 -.866 .5 0 0)">
+      <path d="M32 0H0V32" fill="none" stroke="#343445" stroke-width="1" />
+    </pattern>
+    <filter id="board-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#00000a" flood-opacity=".34" />
+    </filter>
+  </defs>
+
+  <path d="M84 84H1116V736H84Z" fill="url(#board-grid)" opacity=".34" />
+  <g fill="none" stroke="#3A3A4D" stroke-width="1.4">
+    <path d="M78 112V80h36M1086 80h36v36M78 704v32h36M1086 736h36v-32" />
+    <path d="M50 410h28M1122 410h28" />
+  </g>
+
+  
+  <g data-layer="1" transform="translate(0 -34)" style="opacity:.94" color="#A78BFA">
+    <g transform="translate(470 170)" filter="url(#board-shadow)">
+      <path d="M-312 180 0 360 0 392-312 212Z" fill="#171521" stroke="#A78BFA" stroke-opacity=".72" />
+      <path d="M0 360 312 180 312 212 0 392Z" fill="#11111A" stroke="#A78BFA" stroke-opacity=".7" />
+      <path d="M0 0 312 180 312 223 280 241 256 227 0 375-256 227-280 241-312 223-312 180Z" fill="#171722" stroke="#A78BFA" stroke-width="2" stroke-linejoin="round" />
+      <path d="M-272 180 0 337 272 180" fill="none" stroke="#A78BFA" stroke-opacity=".26" stroke-width="1.2" />
+      <g transform="matrix(.866 .5 -.866 .5 0 0)" fill="none" stroke="#A78BFA" stroke-linecap="square" stroke-linejoin="round">
+        <path d="M22 0H338L360 22V338L338 360H22L0 338V22Z" stroke-opacity=".42" />
+        <path class="signal-trace" d="M34 88H98V130H152V170H188M326 66H266V112H228M44 270H112V226H178V196H232V246H316" stroke-width="2.3" stroke-dasharray="13 8 4 8" />
+        <path d="M38 54H110V98H136M322 294H260V270M72 314V274M302 38V82" stroke-opacity=".75" />
+        <rect x="144" y="130" width="82" height="82" fill="#101018" stroke-width="2" />
+        <rect x="156" y="142" width="58" height="58" stroke-opacity=".7" />
+        <path d="M164 142V126M178 142V120M192 142V120M206 142V126M164 200V216M178 200V222M192 200V222M206 200V216M144 164H128M144 178H122M144 192H128M226 164H242M226 178H248M226 192H242" stroke-width="2" />
+        <path d="M172 158h26v26h-26zM185 158v26M172 171h26" stroke-width="1.5" />
+        <circle cx="34" cy="54" r="4" fill="#A78BFA" /><circle cx="326" cy="294" r="4" fill="#ABE34A" />
+        <circle cx="98" cy="130" r="3" fill="#4CC0CF" /><circle cx="266" cy="112" r="3" fill="#4CC0CF" />
+      </g>
+      <g fill="#A78BFA" stroke="#101018" stroke-width="2">
+        <circle cx="-280" cy="202" r="5" /><circle cx="-220" cy="237" r="5" /><circle cx="0" cy="365" r="5" />
+        <circle cx="220" cy="237" r="5" /><circle cx="280" cy="202" r="5" />
+      </g>
+      <rect data-cover="" x="-54" y="151" width="108" height="70" fill="#101018" stroke="#A78BFA" stroke-width="2" />
+      <text data-cover="" x="0" y="197" fill="#F4F4F5" font-family="Arial Black,Arial,sans-serif" font-size="32" font-weight="900" text-anchor="middle">JS</text>
+      <path data-cover="" d="M-28 211H28" stroke="#ABE34A" stroke-width="3" />
+    </g>
+    <g data-label="1" opacity="0">
+      <path d="M782 350H862" stroke="#A78BFA" stroke-width="1.5" /><circle cx="862" cy="350" r="4" fill="#A78BFA" />
+      <path d="M862 350h28" stroke="#A78BFA" stroke-width="1.5" /><rect x="900" y="328" width="252" height="46" fill="#08080D" />
+      <text x="916" y="357" fill="#F4F4F5" font-family="IBM Plex Mono,monospace" font-size="19">Backend</text>
+      <text x="1134" y="357" fill="#A78BFA" font-family="IBM Plex Mono,monospace" font-size="12" text-anchor="end">02</text>
+    </g>
+  </g>
+
+  <g data-layer="0" transform="translate(0 -68)" style="opacity:.94" color="#4CC0CF">
+    <g transform="translate(470 170)" filter="url(#board-shadow)">
+      <path d="M-312 180 0 360 0 392-312 212Z" fill="#111A1C" stroke="#4CC0CF" stroke-opacity=".72" />
+      <path d="M0 360 312 180 312 212 0 392Z" fill="#10181B" stroke="#4CC0CF" stroke-opacity=".7" />
+      <path d="M0 0 312 180 312 223 280 241 256 227 0 375-256 227-280 241-312 223-312 180Z" fill="#151C20" stroke="#4CC0CF" stroke-width="2" stroke-linejoin="round" />
+      <g transform="matrix(.866 .5 -.866 .5 0 0)" fill="none" stroke="#4CC0CF" stroke-linecap="square" stroke-linejoin="round">
+        <path d="M22 0H338L360 22V338L338 360H22L0 338V22Z" stroke-opacity=".38" />
+        <rect x="40" y="48" width="280" height="70" stroke-width="2" /><path d="M40 70H320M64 48V118M84 82h122M84 98h168" />
+        <rect x="48" y="150" width="122" height="150" stroke-width="2" /><rect x="188" y="150" width="124" height="66" />
+        <rect x="188" y="232" width="124" height="68" /><path class="signal-trace" d="M66 280H148V255H210V192H292V164" stroke-width="2.4" stroke-dasharray="8 9 18 9" />
+        <circle cx="74" cy="92" r="6" fill="#ABE34A" /><circle cx="132" cy="92" r="6" /><circle cx="190" cy="92" r="6" />
+        <path d="M216 168h68m-68 16h50M208 250h82m-82 16h60m-60 16h70" stroke-opacity=".8" />
+        <path d="M24 42h12M24 58h12M24 74h12M324 278h12M324 294h12M324 310h12" stroke-width="3" />
+      </g>
+      <g fill="#4CC0CF" stroke="#101018" stroke-width="2"><circle cx="-280" cy="202" r="5" /><circle cx="-220" cy="237" r="5" /><circle cx="0" cy="365" r="5" /><circle cx="220" cy="237" r="5" /><circle cx="280" cy="202" r="5" /></g>
+    </g>
+    <g data-label="0" opacity="0">
+      <path d="M782 350H862" stroke="#4CC0CF" stroke-width="1.5" /><circle cx="862" cy="350" r="4" fill="#4CC0CF" />
+      <path d="M862 350h28" stroke="#4CC0CF" stroke-width="1.5" /><rect x="900" y="328" width="252" height="46" fill="#08080D" />
+      <text x="916" y="357" fill="#F4F4F5" font-family="IBM Plex Mono,monospace" font-size="19">Datos</text>
+      <text x="1134" y="357" fill="#4CC0CF" font-family="IBM Plex Mono,monospace" font-size="12" text-anchor="end">01</text>
+    </g>
+  </g>
+
+  <g data-layer="2" transform="translate(0 0)" style="opacity:.94" color="#A78BFA">
+    <g transform="translate(470 170)" filter="url(#board-shadow)">
+      <path d="M-312 180 0 360 0 392-312 212Z" fill="#171521" stroke="#A78BFA" stroke-opacity=".72" />
+      <path d="M0 360 312 180 312 212 0 392Z" fill="#11111A" stroke="#A78BFA" stroke-opacity=".7" />
+      <path d="M0 0 312 180 312 223 280 241 256 227 0 375-256 227-280 241-312 223-312 180Z" fill="#171722" stroke="#A78BFA" stroke-width="2" stroke-linejoin="round" />
+      <g transform="matrix(.866 .5 -.866 .5 0 0)" fill="none" stroke="#A78BFA" stroke-linejoin="round">
+        <path d="M22 0H338L360 22V338L338 360H22L0 338V22Z" stroke-opacity=".4" />
+        <path d="M38 72H322M38 136H322M38 200H322M38 264H322M38 328H322M72 48V312M128 48V312M184 48V312M240 48V312M296 48V312" stroke-opacity=".22" />
+        <path class="signal-trace" d="M48 294H102V230H158V166H214V102H314" stroke-width="2.6" stroke-dasharray="5 8 18 8" />
+        <g fill="#A78BFA" fill-opacity=".3" stroke-opacity=".85">
+          <rect x="48" y="52" width="18" height="18" /><rect x="76" y="52" width="18" height="18" /><rect x="104" y="52" width="18" height="18" />
+          <rect x="142" y="86" width="18" height="18" /><rect x="170" y="86" width="18" height="18" /><rect x="198" y="86" width="18" height="18" />
+          <rect x="226" y="150" width="18" height="18" /><rect x="254" y="150" width="18" height="18" /><rect x="282" y="150" width="18" height="18" />
+          <rect x="48" y="278" width="18" height="18" /><rect x="76" y="278" width="18" height="18" /><rect x="104" y="278" width="18" height="18" />
+        </g>
+        <g fill="#ABE34A" stroke="none"><circle cx="102" cy="230" r="4" /><circle cx="158" cy="166" r="4" /><circle cx="214" cy="102" r="4" /></g>
+      </g>
+      <g fill="#A78BFA" stroke="#101018" stroke-width="2"><circle cx="-280" cy="202" r="5" /><circle cx="-220" cy="237" r="5" /><circle cx="0" cy="365" r="5" /><circle cx="220" cy="237" r="5" /><circle cx="280" cy="202" r="5" /></g>
+    </g>
+    <g data-label="2" opacity="0">
+      <path d="M782 350H862" stroke="#A78BFA" stroke-width="1.5" /><circle cx="862" cy="350" r="4" fill="#A78BFA" />
+      <path d="M862 350h28" stroke="#A78BFA" stroke-width="1.5" /><rect x="900" y="328" width="252" height="46" fill="#08080D" />
+      <text x="916" y="357" fill="#F4F4F5" font-family="IBM Plex Mono,monospace" font-size="19">Frontend</text>
+      <text x="1134" y="357" fill="#A78BFA" font-family="IBM Plex Mono,monospace" font-size="12" text-anchor="end">03</text>
+    </g>
+  </g>
+
+  <g data-layer="4" transform="translate(0 68)" style="opacity:.94" color="#4CC0CF">
+    <g transform="translate(470 170)" filter="url(#board-shadow)">
+      <path d="M-312 180 0 360 0 392-312 212Z" fill="#111A1C" stroke="#4CC0CF" stroke-opacity=".72" />
+      <path d="M0 360 312 180 312 212 0 392Z" fill="#10181B" stroke="#4CC0CF" stroke-opacity=".7" />
+      <path d="M0 0 312 180 312 223 280 241 256 227 0 375-256 227-280 241-312 223-312 180Z" fill="#151C20" stroke="#4CC0CF" stroke-width="2" stroke-linejoin="round" />
+      <g transform="matrix(.866 .5 -.866 .5 0 0)" fill="none" stroke="#4CC0CF" stroke-linejoin="round">
+        <path d="M22 0H338L360 22V338L338 360H22L0 338V22Z" stroke-opacity=".4" />
+        <path d="M58 184H138L184 116H270M138 184 186 250H286M184 116V72M186 250V300M270 116l40-42M286 250l34 36" stroke-width="2.2" />
+        <path class="signal-trace" d="M42 184H138L184 116H270L310 74M138 184 186 250H286L320 286" stroke-width="3" stroke-dasharray="10 9 4 9" />
+        <g fill="#101018" stroke-width="2.2"><circle cx="58" cy="184" r="20" /><circle cx="184" cy="116" r="26" /><circle cx="270" cy="116" r="18" /><circle cx="186" cy="250" r="24" /><circle cx="286" cy="250" r="18" /></g>
+        <g fill="#ABE34A" stroke="none"><circle cx="58" cy="184" r="5" /><circle cx="184" cy="116" r="7" /><circle cx="270" cy="116" r="5" /><circle cx="186" cy="250" r="6" /><circle cx="286" cy="250" r="5" /></g>
+        <path d="M44 58h80M44 74h54M272 312h48M286 328h34" stroke-opacity=".55" />
+      </g>
+      <g fill="#4CC0CF" stroke="#101018" stroke-width="2"><circle cx="-280" cy="202" r="5" /><circle cx="-220" cy="237" r="5" /><circle cx="0" cy="365" r="5" /><circle cx="220" cy="237" r="5" /><circle cx="280" cy="202" r="5" /></g>
+    </g>
+    <g data-label="4" opacity="0">
+      <path d="M782 350H862" stroke="#4CC0CF" stroke-width="1.5" /><circle cx="862" cy="350" r="4" fill="#4CC0CF" />
+      <path d="M862 350h28" stroke="#4CC0CF" stroke-width="1.5" /><rect x="900" y="328" width="252" height="46" fill="#08080D" />
+      <text x="916" y="350" fill="#F4F4F5" font-family="IBM Plex Mono,monospace" font-size="16">Distribución</text>
+      <text x="1134" y="357" fill="#4CC0CF" font-family="IBM Plex Mono,monospace" font-size="12" text-anchor="end">05</text>
+    </g>
+  </g>
+
+  <g data-layer="3" transform="translate(0 34)" style="opacity:.94" color="#ABE34A">
+    <g transform="translate(470 170)" filter="url(#board-shadow)">
+      <path d="M-312 180 0 360 0 392-312 212Z" fill="#182016" stroke="#ABE34A" stroke-opacity=".72" />
+      <path d="M0 360 312 180 312 212 0 392Z" fill="#121A11" stroke="#ABE34A" stroke-opacity=".7" />
+      <path d="M0 0 312 180 312 223 280 241 256 227 0 375-256 227-280 241-312 223-312 180Z" fill="#181C18" stroke="#ABE34A" stroke-width="2" stroke-linejoin="round" />
+      <g transform="matrix(.866 .5 -.866 .5 0 0)" fill="none" stroke="#ABE34A" stroke-linejoin="round">
+        <path d="M22 0H338L360 22V338L338 360H22L0 338V22Z" stroke-opacity=".4" />
+        <rect x="44" y="52" width="272" height="86" stroke-width="2" /><rect x="44" y="158" width="272" height="86" stroke-width="2" /><rect x="44" y="264" width="272" height="44" stroke-width="2" />
+        <path d="M64 70h124v50H64zM200 70h96v12h-96m0 16h72m-72 16h54M64 176h124v50H64zM200 176h96v12h-96m0 16h72m-72 16h54" />
+        <path class="signal-trace" d="M52 284H88V260H134V138H206V122H254V86H306" stroke-width="2.5" stroke-dasharray="7 8 16 8" />
+        <g fill="#ABE34A" stroke="none"><circle cx="76" cy="284" r="4" /><circle cx="134" cy="138" r="4" /><circle cx="206" cy="122" r="4" /><circle cx="254" cy="86" r="4" /><circle cx="306" cy="86" r="4" /></g>
+        <path d="M28 48v112m0 12v96m304-220v54m0 16v54m0 16v68" stroke-width="3" />
+        <g fill="#101018"><rect x="24" y="72" width="8" height="7" /><rect x="24" y="92" width="8" height="7" /><rect x="24" y="112" width="8" height="7" /><rect x="24" y="180" width="8" height="7" /><rect x="24" y="200" width="8" height="7" /><rect x="24" y="220" width="8" height="7" /><rect x="328" y="72" width="8" height="7" /><rect x="328" y="92" width="8" height="7" /><rect x="328" y="112" width="8" height="7" /><rect x="328" y="180" width="8" height="7" /><rect x="328" y="200" width="8" height="7" /><rect x="328" y="220" width="8" height="7" /></g>
+      </g>
+      <g fill="#ABE34A" stroke="#101018" stroke-width="2"><circle cx="-280" cy="202" r="5" /><circle cx="-220" cy="237" r="5" /><circle cx="0" cy="365" r="5" /><circle cx="220" cy="237" r="5" /><circle cx="280" cy="202" r="5" /></g>
+    </g>
+    <g data-label="3" opacity="0">
+      <path d="M782 350H862" stroke="#ABE34A" stroke-width="1.5" /><circle cx="862" cy="350" r="4" fill="#ABE34A" />
+      <path d="M862 350h28" stroke="#ABE34A" stroke-width="1.5" /><rect x="900" y="328" width="252" height="46" fill="#08080D" />
+      <text x="916" y="350" fill="#F4F4F5" font-family="IBM Plex Mono,monospace" font-size="16">Infraestructura</text>
+      <text x="1134" y="357" fill="#ABE34A" font-family="IBM Plex Mono,monospace" font-size="12" text-anchor="end">04</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#4CC0CF" stroke-width="2" stroke-linejoin="round" opacity="0">
+    <path data-connection="0" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+    <path data-connection="1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+    <path data-connection="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+    <path data-connection="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+  </g>
+<path class="continuation-trace" d="M470 630V820" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0" /></svg>

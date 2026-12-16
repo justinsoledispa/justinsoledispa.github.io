@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Desarrollo de Aplicaciones Web 2026-2: proyecto académico SPARE y contribución al módulo de reservas de espacios.">
+  <title>Desarrollo de Aplicaciones Web | Justin Soledispa</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="../css/18-spatial.css?rev=phase15b">
+  <link rel="stylesheet" href="../css/07-tecnologias.css?rev=phase15">
+  <link rel="stylesheet" href="../css/19-motion.css?rev=phase15b">
+</head>
+<body class="pagina-materia materia-desarrollo-web">
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../index.html">Inicio</a><a class="activo" href="../proyectos.html" aria-current="page">Proyectos</a><a href="../logros.html">Logros</a><a href="../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">MATERIA · 2026-2</span>
+        <h1>Desarrollo de Aplicaciones Web</h1>
+        <p class="hero-subtitulo">Diseño e integración de aplicaciones web.</p>
+        <p class="hero-descripcion">La materia reúne el proyecto SPARE, un sistema de planificación académica. Mi contribución se enfocó en el módulo de reservas de espacios.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#proyectos">Ver proyecto</a><a class="boton-secundario" href="../proyectos.html">Volver a materias</a></div>
+      </div>
+      <aside class="panel-info panel-resumen" aria-label="Resumen de la materia">
+        <div class="resumen-item"><span class="resumen-numero">1</span><span class="resumen-texto">proyecto documentado</span></div>
+        <div class="resumen-item"><span class="resumen-numero">2026-2</span><span class="resumen-texto">periodo académico</span></div>
+        <div class="resumen-item"><span class="resumen-numero">Reservas</span><span class="resumen-texto">módulo de contribución</span></div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="proyectos" class="seccion-proyectos seccion-amplia" aria-labelledby="titulo-proyectos">
+      <div class="encabezado-seccion">
+        <span class="etiqueta-seccion" data-num="01">PROYECTOS</span>
+        <h2 id="titulo-proyectos">Proyectos desarrollados</h2>
+        <p>Plataforma integrada para gestionar oferta académica, horarios, reservas de espacios y reportes de la UEES.</p>
+      </div>
+      <div class="grid-materias grid-proyectos">
+        <article id="spare" class="tarjeta-materia tarjeta-proyecto">
+          <img class="thumbnail-proyecto" src="../img/proyectos/spare/malla-arquitectura-2026.png" alt="SPARE: vista de la malla Arquitectura 2026 con materias organizadas por año y nivel" width="1400" height="1152" loading="lazy">
+          <div class="materia-header"><span class="badge badge-finalizado">Proyecto integrador · UEES</span><h3>SPARE · Sistema de Planificación Académica y Reservas de Espacios</h3></div>
+          <p>SPARE centraliza la planificación de la oferta académica, el armado de horarios, las reservas de espacios y la generación de reportes. El proyecto integró cinco grupos de trabajo en una plataforma común.</p>
+          <div class="proyecto-detalle">
+            <div><h4>Módulos</h4><p>Gestión académica, planificación de cursos, horarios, reservas, aprobaciones y reportería.</p></div>
+            <div><h4>Mi contribución</h4><p>Mi trabajo se enfocó en el módulo de reservas de espacios, dentro del desarrollo colaborativo del sistema.</p></div>
+            <div><h4>Arquitectura</h4><p>Frontend Angular y cinco APIs NestJS integradas mediante un gateway, con PostgreSQL compartido y esquemas separados por servicio.</p></div>
+            <div><h4>Datos y reportes</h4><p>El proyecto incorpora horarios públicos de la UEES de 2026 y genera reportes y horarios exportables en PDF, además de exportaciones SIAC.</p></div>
+          </div>
+          <ul class="lista-tecnologias lista-proyecto"><li>Angular 21</li><li>NestJS 11</li><li>TypeScript 5</li><li>PostgreSQL 16</li><li>Docker Compose</li><li>Nginx</li><li>Tailwind 4</li><li>JWT</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="conceptos" class="seccion-info seccion-amplia" aria-labelledby="titulo-conceptos">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">CONCEPTOS</span><h2 id="titulo-conceptos">Conceptos aplicados</h2><p>Planificación académica y gestión institucional en un sistema modular.</p></div>
+      <div class="grid-conceptos">
+        <article class="concepto-card"><span class="concepto-numero">01</span><strong class="concepto-nombre">Planificación de oferta</strong><p class="concepto-desc">Organización de cursos, paralelos y docentes a partir de mallas académicas y períodos.</p></article>
+        <article class="concepto-card"><span class="concepto-numero">02</span><strong class="concepto-nombre">Modelado de horarios</strong><p class="concepto-desc">Configuración de jornadas y bloques de duración variable, con validación de cruces y bloqueos.</p></article>
+        <article class="concepto-card"><span class="concepto-numero">03</span><strong class="concepto-nombre">Reservas y aprobaciones</strong><p class="concepto-desc">Solicitudes de espacios sujetas a reglas de disponibilidad, recursos y estados de aprobación.</p></article>
+        <article class="concepto-card"><span class="concepto-numero">04</span><strong class="concepto-nombre">Reportería institucional</strong><p class="concepto-desc">Reportes de ocupación, carga docente, cursos, materias compartidas y reservas, exportables en PDF.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Tecnologías y recursos</h2><p>Stack documentado en el repositorio del proyecto.</p></div>
+      <div class="grid-tecnologias grid-funcionamiento">
+        <article class="panel-info tarjeta-tecnologia"><h3>Aplicación web</h3><ul class="lista-tecnologias"><li>Angular 21</li><li>TypeScript 5</li><li>Tailwind 4</li></ul></article>
+        <article class="panel-info tarjeta-tecnologia"><h3>Servicios y datos</h3><ul class="lista-tecnologias"><li>NestJS 11</li><li>PostgreSQL 16</li><li>JWT</li></ul></article>
+        <article class="panel-info tarjeta-tecnologia"><h3>Despliegue local</h3><ul class="lista-tecnologias"><li>Docker Compose</li><li>Nginx</li></ul></article>
+      </div>
+    </section>
+    <section class="seccion-info seccion-volver" aria-label="Volver al portafolio"><div class="panel-info panel-contacto"><span class="etiqueta-seccion" data-num="04">REGRESO</span><h2>Volver al portafolio</h2><p>Continúa el recorrido por las materias y proyectos.</p><a class="boton-contacto" href="../proyectos.html">← Volver a proyectos</a></div></section>
+  </main>
+  <footer><p>© 2026 Justin Soledispa.</p></footer>
+  <script src="../script.js"></script><script type="module" src="../js/spatial.js?rev=phase15c"></script>
+</body>
+</html>
