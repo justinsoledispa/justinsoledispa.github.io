@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Juego 2D de exploración submarina desarrollado en Unity con movimiento, combate, sistema de oxígeno, minerales, score y arquitectura basada en managers.">
+  <title>Abyss Diver | Justin Soledispa</title>
+  <link rel="canonical" href="https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/abyss-diver/">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | Justin Soledispa">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="Abyss Diver | Justin Soledispa">
+  <meta property="og:description" content="Juego 2D de exploración submarina desarrollado en Unity con movimiento, combate, sistema de oxígeno, minerales, score y arquitectura basada en managers.">
+  <meta property="og:url" content="https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/abyss-diver/">
+  <meta property="og:image" content="https://justinsoledispa.github.io/img/proyectos/abyss-diver/thumbnail.webp">
+  <meta property="og:image:alt" content="Vista previa de Abyss Diver">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Abyss Diver", "description": "Juego 2D de exploración submarina desarrollado en Unity con movimiento, combate, sistema de oxígeno, minerales, score y arquitectura basada en managers.", "url": "https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/abyss-diver/", "image": "https://justinsoledispa.github.io/img/proyectos/abyss-diver/thumbnail.webp", "programmingLanguage": [], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Lenguajes de Programación", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/justsole1385/abyss-diver"}
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../lenguajes-programacion.css">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v=202612213"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="Lenguajes de Programación">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/abyss-diver.md, no este archivo. -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · 2026-1</span>
+        <h1>Abyss Diver</h1>
+        <p class="hero-subtitulo"><a href="../index.html">Lenguajes de Programación</a> · Finalizado</p>
+        <p class="hero-descripcion">Juego 2D de exploración submarina desarrollado en Unity con movimiento, combate, sistema de oxígeno, minerales, score y arquitectura basada en managers.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/justsole1385/abyss-diver" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
+      </div>
+      <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/abyss-diver/thumbnail.webp" alt="Vista previa de Abyss Diver" width="790" height="452"></figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      <div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> Nivel Difícil, BGM, Pantallas y Animaciones.</div>
+      <div class="grid-conceptos proyecto-resumen">
+          <article class="concepto-card"><strong class="concepto-nombre">Problema abordado</strong><p class="concepto-desc">Diseñar un juego 2D de exploración submarina donde el jugador debe completar cada nivel administrando oxígeno y vidas mientras recolecta recursos y enfrenta enemigos.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Solución desarrollada</strong><p class="concepto-desc">Juego 2D de exploración submarina desarrollado en Unity con movimiento, combate, sistema de oxígeno, minerales, score y arquitectura basada en managers.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Resultado obtenido</strong><p class="concepto-desc">Juego con movimiento 2D WASD, disparo, sistema de oxígeno, vidas e invulnerabilidad, minerales y score, high score persistente, varios tipos de enemigos con animaciones, spawning aleatorio controlado, pantallas de victoria y derrota, y música por escena.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs"></ul>
+    </section>
+
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Basado en el README de <a href="https://github.com/justsole1385/abyss-diver" target="_blank" rel="noopener noreferrer">justsole1385/abyss-diver</a>.</p></div>
+      <div class="readme-layout">
+        <nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol><li><a href="#doc-descripcion-del-juego">Descripción del juego</a></li><li><a href="#doc-controles">Controles</a></li><li><a href="#doc-niveles">Niveles</a></li><li><a href="#doc-jugador">Jugador</a></li><li><a href="#doc-enemigos">Enemigos</a></li><li><a href="#doc-objetos-recolectables">Objetos recolectables</a></li><li><a href="#doc-gestion-y-eliminacion-de-objetos">Gestión y eliminación de objetos</a></li><li><a href="#doc-puntuacion">Puntuación</a></li><li><a href="#doc-high-score">High Score</a></li><li><a href="#doc-interfaz-y-hud">Interfaz y HUD</a></li><li><a href="#doc-estados-del-juego">Estados del juego</a></li><li><a href="#doc-musica-y-efectos-de-sonido">Música y efectos de sonido</a></li><li><a href="#doc-fondos-y-ambientacion">Fondos y ambientación</a></li><li><a href="#doc-dificultad-progresiva">Dificultad progresiva</a></li><li><a href="#doc-tecnologias-utilizadas">Tecnologías utilizadas</a></li><li><a href="#doc-estructura-general-del-proyecto">Estructura general del proyecto</a></li><li><a href="#doc-flujo-principal">Flujo principal</a></li><li><a href="#doc-ejecutable">Ejecutable</a></li><li><a href="#doc-entregables">Entregables</a></li><li><a href="#doc-creditos">Créditos</a></li><li><a href="#doc-estado-del-proyecto">Estado del proyecto</a></li></ol></nav>
+        <article class="readme">
+<p><strong>Abyss Diver</strong> es un videojuego 2D para un jugador desarrollado en <strong>Unity</strong>, ambientado en un entorno submarino. El jugador controla a un buzo que debe explorar distintos niveles, recolectar minerales, administrar su oxígeno, evitar o combatir enemigos y cumplir el objetivo correspondiente de cada escenario.</p>
+<p>El proyecto fue desarrollado como aplicación práctica de programación orientada a objetos, físicas 2D, animaciones, generación de objetos, manejo de eventos, estados de juego, interfaces y audio dentro de Unity.</p>
+<hr>
+<h4 id="doc-integrantes">Integrantes</h4>
+<h5 id="doc-justin">Justin</h5>
+<p>Responsable principalmente de:</p>
+<ul>
+<li>Nivel 2.</li>
+<li>Diseño y construcción del escenario del Nivel 2.</li>
+<li>Sistema de generación controlada de objetos del Nivel 2.</li>
+<li>Panel de bienvenida.</li>
+<li>Panel de victoria.</li>
+<li>Panel de Game Over.</li>
+<li>HUD e integración de puntuación, minerales, vidas y oxígeno.</li>
+<li>Música de fondo.</li>
+<li>Enemigos.</li>
+<li>Integración y balance de enemigos en el Nivel 2.</li>
+<li>Fondos y sistema visual/parallax.</li>
+<li>Integración general de los estados de juego.</li>
+</ul>
+<h5 id="doc-xavier">Xavier</h5>
+<p>Responsable principalmente de:</p>
+<ul>
+<li>Nivel 1.</li>
+<li>Nivel 3 / Boss.</li>
+<li>Diseño e implementación del combate contra el jefe.</li>
+<li>Mecánicas principales del jugador.</li>
+<li>Movimiento del jugador.</li>
+<li>Sistema de disparo.</li>
+<li>Interacción del jugador con enemigos.</li>
+<li>Efectos de sonido.</li>
+<li>Sonidos de daño.</li>
+<li>Sonidos de recolección.</li>
+<li>Sonidos de victoria y derrota.</li>
+<li>Integración de animaciones y comportamiento del boss.</li>
+</ul>
+<hr>
+<h3 id="doc-descripcion-del-juego">Descripción del juego</h3>
+<p>El jugador controla a un buzo dentro de diferentes zonas submarinas.</p>
+<p>Durante la partida debe:</p>
+<ul>
+<li>desplazarse horizontal y verticalmente;</li>
+<li>administrar su oxígeno;</li>
+<li>evitar o combatir enemigos;</li>
+<li>recolectar minerales;</li>
+<li>recuperar oxígeno mediante tanques;</li>
+<li>acumular puntuación;</li>
+<li>conservar sus vidas;</li>
+<li>completar el objetivo correspondiente a cada nivel.</li>
+</ul>
+<p>El juego cuenta con <strong>tres niveles</strong>, cada uno con una dificultad y estructura diferente.</p>
+<hr>
+<h3 id="doc-controles">Controles</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Tecla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mover hacia arriba</td>
+<td><code>W</code></td>
+</tr>
+<tr>
+<td>Mover hacia abajo</td>
+<td><code>S</code></td>
+</tr>
+<tr>
+<td>Mover hacia la izquierda</td>
+<td><code>A</code></td>
+</tr>
+<tr>
+<td>Mover hacia la derecha</td>
+<td><code>D</code></td>
+</tr>
+<tr>
+<td>Disparar</td>
+<td><code>E</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-niveles">Niveles</h3>
+<h4 id="doc-nivel-1">Nivel 1</h4>
+<p>Nivel introductorio encargado de presentar las mecánicas principales del juego.</p>
+<p>Permite familiarizarse con:</p>
+<ul>
+<li>movimiento;</li>
+<li>exploración;</li>
+<li>recolección;</li>
+<li>oxígeno;</li>
+<li>enemigos;</li>
+<li>sistema de vidas;</li>
+<li>condición de victoria.</li>
+</ul>
+<hr>
+<h4 id="doc-nivel-2">Nivel 2</h4>
+<p>Nivel de mayor dificultad y exploración.</p>
+<p>Incluye:</p>
+<ul>
+<li>una mayor cantidad de enemigos;</li>
+<li>mayor cantidad de minerales;</li>
+<li>diferentes tipos de amenazas;</li>
+<li>distintas rutas dentro del escenario;</li>
+<li>generación variable de objetos;</li>
+<li>gestión más importante del oxígeno;</li>
+<li>enemigos con diferentes comportamientos;</li>
+<li>necesidad de explorar para completar el objetivo.</li>
+</ul>
+<p>El diseño evita que el nivel pueda completarse simplemente avanzando directamente hacia la salida.</p>
+<h5 id="doc-generacion-de-objetos">Generación de objetos</h5>
+<p>El mapa utiliza una geometría fija construida mediante Tilemaps.</p>
+<p>Sin embargo, diferentes elementos se generan dinámicamente al comenzar la partida utilizando grupos de <strong>SpawnPoints</strong> previamente distribuidos por el escenario.</p>
+<p>El sistema puede variar:</p>
+<ul>
+<li>enemigos;</li>
+<li>minerales;</li>
+<li>tanques de oxígeno;</li>
+<li>posiciones utilizadas.</li>
+</ul>
+<p>De esta forma, distintas partidas pueden presentar pequeñas variaciones sin generar proceduralmente toda la geometría del mapa.</p>
+<hr>
+<h4 id="doc-nivel-3-boss">Nivel 3 — Boss</h4>
+<p>El tercer nivel cambia el objetivo tradicional de exploración por un combate contra un jefe.</p>
+<p>Características principales:</p>
+<ul>
+<li>arena cerrada;</li>
+<li>boss con mayor cantidad de vida;</li>
+<li>mayor alcance de ataque;</li>
+<li>combate basado en movimiento y disparos;</li>
+<li>tanque de oxígeno disponible durante el enfrentamiento;</li>
+<li>música propia;</li>
+<li>animaciones de ataque, daño y muerte.</li>
+</ul>
+<p>En este nivel no se utilizan minerales ni una puerta de salida como condición de victoria.</p>
+<p>La victoria ocurre directamente mediante:</p>
+<pre><code class="language-text">Boss derrotado
+      ↓
+EnemyBase.OnEnemyDefeated
+      ↓
+Victoria
+      ↓
+VictoryPanel
+</code></pre>
+<hr>
+<h3 id="doc-jugador">Jugador</h3>
+<p>El jugador utiliza un personaje 2D con movimiento libre horizontal y vertical.</p>
+<p>Entre sus principales sistemas se encuentran:</p>
+<ul>
+<li><code>PlayerController</code></li>
+<li><code>PlayerAnimationController</code></li>
+<li><code>PlayerHealth</code></li>
+<li><code>OxygenController</code></li>
+<li><code>PlayerShooter</code></li>
+<li><code>PlayerProjectile</code></li>
+</ul>
+<hr>
+<h4 id="doc-movimiento">Movimiento</h4>
+<p>El personaje utiliza físicas 2D mediante <code>Rigidbody2D</code>.</p>
+<p>El jugador puede desplazarse utilizando WASD y permanece dentro de los límites jugables y visibles de cada nivel.</p>
+<hr>
+<h4 id="doc-sistema-de-vidas">Sistema de vidas</h4>
+<p>El jugador dispone de una cantidad limitada de vidas.</p>
+<p>Al recibir daño:</p>
+<ol>
+<li>pierde una vida;</li>
+<li>se reproduce el efecto correspondiente;</li>
+<li>se activa temporalmente un período de invulnerabilidad;</li>
+<li>si las vidas llegan a cero, se activa el estado de derrota.</li>
+</ol>
+<hr>
+<h4 id="doc-oxigeno">Oxígeno</h4>
+<p>El jugador posee una cantidad limitada de oxígeno que disminuye durante la partida.</p>
+<p>Los tanques de oxígeno permiten recuperar parte del recurso.</p>
+<p>Si el oxígeno llega a cero, se activa una condición de derrota.</p>
+<p>Esto obliga al jugador a equilibrar:</p>
+<ul>
+<li>exploración;</li>
+<li>combate;</li>
+<li>búsqueda de minerales;</li>
+<li>búsqueda de oxígeno.</li>
+</ul>
+<hr>
+<h4 id="doc-sistema-de-disparo">Sistema de disparo</h4>
+<p>El jugador puede disparar utilizando la tecla:</p>
+<pre><code class="language-text">E
+</code></pre>
+<p>Los proyectiles:</p>
+<ul>
+<li>se desplazan horizontalmente;</li>
+<li>detectan enemigos;</li>
+<li>aplican daño mediante <code>EnemyBase</code>;</li>
+<li>desaparecen después de impactar;</li>
+<li>también poseen un tiempo máximo de vida para evitar que permanezcan indefinidamente en la escena.</li>
+</ul>
+<hr>
+<h3 id="doc-enemigos">Enemigos</h3>
+<p>Los enemigos comparten comportamientos comunes mediante una arquitectura basada en herencia.</p>
+<pre><code class="language-text">EnemyBase
+   │
+   ├── enemigos de contacto
+   ├── KamikazeEnemy
+   ├── ShootingEnemy
+   └── Boss
+</code></pre>
+<p><code>EnemyBase</code> centraliza aspectos como:</p>
+<ul>
+<li>vida;</li>
+<li>recepción de daño;</li>
+<li>estado de derrota;</li>
+<li>evento <code>OnEnemyDefeated</code>.</li>
+</ul>
+<p>Cada enemigo implementa posteriormente su propio comportamiento.</p>
+<hr>
+<h4 id="doc-boss">Boss</h4>
+<p>Enemigo principal del Nivel 3.</p>
+<p>Cuenta con una resistencia y alcance superiores a los enemigos normales.</p>
+<p>Su derrota representa directamente la condición de victoria del nivel.</p>
+<hr>
+<h3 id="doc-objetos-recolectables">Objetos recolectables</h3>
+<p>Los objetos recolectables utilizan una clase base:</p>
+<pre><code class="language-text">Collectible
+   │
+   ├── MineralCollectible
+   └── OxygenPickup
+</code></pre>
+<p>Esto permite reutilizar la lógica común de detección y eliminación.</p>
+<hr>
+<h4 id="doc-minerales">Minerales</h4>
+<p>Al recolectar un mineral:</p>
+<ul>
+<li>desaparece de la escena;</li>
+<li>aumenta el contador de minerales;</li>
+<li>aumenta la puntuación;</li>
+<li>reproduce un efecto de sonido.</li>
+</ul>
+<p>Existen minerales con diferentes valores de puntuación.</p>
+<hr>
+<h4 id="doc-tanques-de-oxigeno">Tanques de oxígeno</h4>
+<p>Al recolectar un tanque:</p>
+<ul>
+<li>desaparece de la escena;</li>
+<li>aumenta el oxígeno disponible;</li>
+<li>reproduce su efecto de sonido correspondiente.</li>
+</ul>
+<hr>
+<h3 id="doc-gestion-y-eliminacion-de-objetos">Gestión y eliminación de objetos</h3>
+<p>Abyss Diver utiliza mapas fijos diseñados manualmente, por lo que no todos los objetos generados necesitan eliminarse al abandonar temporalmente el área visible de la cámara.</p>
+<p>Los elementos generados permanecen dentro de los límites de la escena para que el jugador pueda encontrarlos posteriormente durante la exploración.</p>
+<p>La eliminación de objetos se gestiona según su función:</p>
+<ul>
+<li>los recolectables se destruyen cuando son recogidos;</li>
+<li>los enemigos se destruyen al ser derrotados;</li>
+<li>los proyectiles se destruyen al impactar o cuando termina su tiempo de vida;</li>
+<li>al cambiar de nivel, Unity descarga la escena anterior junto con los objetos pertenecientes a ella.</li>
+</ul>
+<p>De esta forma se evita mantener objetos innecesarios en memoria sin perjudicar la exploración de los niveles.</p>
+<hr>
+<h3 id="doc-puntuacion">Puntuación</h3>
+<p>El juego utiliza un <code>ScoreManager</code> encargado de administrar:</p>
+<ul>
+<li>puntuación actual;</li>
+<li>minerales recolectados;</li>
+<li>eventos de actualización del HUD.</li>
+</ul>
+<p>Diferentes minerales pueden otorgar diferentes cantidades de puntos.</p>
+<hr>
+<h3 id="doc-high-score">High Score</h3>
+<p>El proyecto incluye almacenamiento persistente de la puntuación más alta.</p>
+<p>Se utiliza:</p>
+<pre><code class="language-text">PlayerPrefs
+</code></pre>
+<p>mediante <code>HighScoreManager</code>.</p>
+<p>De esta manera, el récord puede conservarse incluso después de cerrar y volver a ejecutar el juego.</p>
+<hr>
+<h3 id="doc-interfaz-y-hud">Interfaz y HUD</h3>
+<p>Durante la partida se muestra información relevante para el jugador:</p>
+<ul>
+<li>vidas;</li>
+<li>oxígeno;</li>
+<li>puntuación;</li>
+<li>minerales recolectados.</li>
+</ul>
+<p>El proyecto también incluye diferentes interfaces dependiendo del estado de la partida.</p>
+<hr>
+<h4 id="doc-menu-principal">Menú principal</h4>
+<p>Permite:</p>
+<ul>
+<li>comenzar el juego;</li>
+<li>acceder a la selección de niveles;</li>
+<li>salir de la aplicación.</li>
+</ul>
+<hr>
+<h4 id="doc-seleccion-de-niveles">Selección de niveles</h4>
+<p>Permite acceder a:</p>
+<ul>
+<li>Nivel 1;</li>
+<li>Nivel 2;</li>
+<li>Nivel 3 / Boss;</li>
+<li>menú principal.</li>
+</ul>
+<hr>
+<h4 id="doc-welcome-panel">Welcome Panel</h4>
+<p>Antes de comenzar determinados niveles se muestra una pantalla de bienvenida con:</p>
+<ul>
+<li>nombre del nivel;</li>
+<li>objetivo;</li>
+<li>controles;</li>
+<li>botón para comenzar.</li>
+</ul>
+<p>Mientras esta pantalla está activa, el gameplay permanece pausado.</p>
+<hr>
+<h4 id="doc-victory-panel">Victory Panel</h4>
+<p>Se muestra cuando se cumple la condición de victoria.</p>
+<p>Incluye:</p>
+<ul>
+<li>puntuación;</li>
+<li>High Score;</li>
+<li>reiniciar;</li>
+<li>volver a selección de niveles;</li>
+<li>regresar al menú.</li>
+</ul>
+<hr>
+<h4 id="doc-game-over-panel">Game Over Panel</h4>
+<p>Se muestra cuando el jugador:</p>
+<ul>
+<li>pierde todas sus vidas;</li>
+<li>o agota completamente su oxígeno.</li>
+</ul>
+<p>Incluye opciones para:</p>
+<ul>
+<li>reiniciar;</li>
+<li>volver a selección de niveles;</li>
+<li>regresar al menú.</li>
+</ul>
+<hr>
+<h3 id="doc-estados-del-juego">Estados del juego</h3>
+<p>El proyecto administra diferentes estados:</p>
+<pre><code class="language-text">Inicio
+  ↓
+Welcome
+  ↓
+Gameplay
+  ├── Victoria
+  └── Derrota
+</code></pre>
+<p>El sistema evita que el gameplay continúe ejecutándose una vez finalizada la partida.</p>
+<hr>
+<h3 id="doc-musica-y-efectos-de-sonido">Música y efectos de sonido</h3>
+<p>Abyss Diver cuenta con música de fondo y efectos de sonido para proporcionar retroalimentación al jugador.</p>
+<h4 id="doc-musica">Música</h4>
+<p>Se utilizan pistas distintas dependiendo del contexto:</p>
+<ul>
+<li>menú principal;</li>
+<li>niveles;</li>
+<li>combate contra el boss.</li>
+</ul>
+<p>El sistema de música del menú puede mantenerse durante la transición hacia la selección de niveles y se elimina al entrar en una escena jugable.</p>
+<hr>
+<h4 id="doc-sfx">SFX</h4>
+<p>Se utilizan efectos de sonido para:</p>
+<ul>
+<li>recolección de minerales;</li>
+<li>recolección de oxígeno;</li>
+<li>daño causado a enemigos;</li>
+<li>daño recibido por el jugador;</li>
+<li>victoria;</li>
+<li>derrota.</li>
+</ul>
+<hr>
+<h3 id="doc-fondos-y-ambientacion">Fondos y ambientación</h3>
+<p>El juego utiliza un estilo visual submarino construido mediante:</p>
+<ul>
+<li>sprites 2D;</li>
+<li>Tilemaps;</li>
+<li>iluminación 2D;</li>
+<li>fondos por capas;</li>
+<li>elementos decorativos;</li>
+<li>efectos de profundidad.</li>
+</ul>
+<p>Algunas escenas utilizan un sistema de <strong>parallax</strong> para generar una mayor sensación de profundidad durante el desplazamiento.</p>
+<hr>
+<h3 id="doc-dificultad-progresiva">Dificultad progresiva</h3>
+<p>El proyecto implementa una progresión entre sus niveles.</p>
+<h5 id="doc-nivel-1-2">Nivel 1</h5>
+<p>Presenta las mecánicas principales.</p>
+<h5 id="doc-nivel-2-2">Nivel 2</h5>
+<p>Incrementa la dificultad mediante:</p>
+<ul>
+<li>mayor cantidad de minerales;</li>
+<li>mayor número de enemigos;</li>
+<li>variedad de enemigos;</li>
+<li>rutas diferentes;</li>
+<li>administración más estricta del oxígeno;</li>
+<li>generación variable de contenido.</li>
+</ul>
+<h5 id="doc-nivel-3">Nivel 3</h5>
+<p>Introduce un combate contra un boss con:</p>
+<ul>
+<li>mayor vida;</li>
+<li>mayor alcance;</li>
+<li>ataques propios;</li>
+<li>necesidad de utilizar continuamente movimiento, evasión y disparos.</li>
+</ul>
+<hr>
+<h3 id="doc-tecnologias-utilizadas">Tecnologías utilizadas</h3>
+<ul>
+<li>Unity</li>
+<li>C#</li>
+<li>Unity 2D</li>
+<li>Universal Render Pipeline 2D</li>
+<li>Tilemaps</li>
+<li>Rigidbody2D</li>
+<li>Collider2D</li>
+<li>Animator</li>
+<li>TextMeshPro</li>
+<li>Unity UI</li>
+<li>PlayerPrefs</li>
+<li>Git</li>
+<li>GitHub</li>
+</ul>
+<hr>
+<h3 id="doc-estructura-general-del-proyecto">Estructura general del proyecto</h3>
+<pre><code class="language-text">Assets/
+├── Animations/
+├── Art/
+│   ├── Enemies/
+│   ├── Player/
+│   ├── Environment/
+│   └── UI/
+├── Audio/
+│   ├── BGM/
+│   └── SFX/
+├── Fonts/
+├── Prefabs/
+├── Scenes/
+│   ├── MenuPrincipal.unity
+│   ├── SeleccionNiveles.unity
+│   ├── Nivel1_Xavier.unity
+│   ├── Nivel2_Justin.unity
+│   └── Nivel3_Boss.unity
+└── Scripts/
+    ├── Enemies/
+    ├── Player/
+    ├── UI/
+    ├── Managers/
+    ├── Collectibles/
+    └── Audio/
+</code></pre>
+<blockquote>
+<p>La organización exacta de algunas carpetas puede variar según la versión final del proyecto.</p>
+</blockquote>
+<hr>
+<h3 id="doc-flujo-principal">Flujo principal</h3>
+<pre><code class="language-text">MenuPrincipal
+      ↓
+SeleccionNiveles
+      │
+      ├── Nivel1_Xavier
+      │
+      ├── Nivel2_Justin
+      │
+      └── Nivel3_Boss
+                ↓
+             Gameplay
+             ↙      ↘
+        Victoria    Derrota
+             ↓         ↓
+       VictoryPanel  GameOverPanel
+</code></pre>
+<hr>
+<h3 id="doc-ejecutable">Ejecutable</h3>
+<p>El proyecto incluye una versión compilada para ejecutar el juego sin necesidad de abrir Unity.</p>
+<p>Para ejecutar el juego:</p>
+<pre><code class="language-text">AbyssDiver.exe
+</code></pre>
+<blockquote>
+<p>El ejecutable y su carpeta <code>_Data</code> deben permanecer juntos.</p>
+</blockquote>
+<hr>
+<h3 id="doc-entregables">Entregables</h3>
+<p>El proyecto contempla los siguientes entregables:</p>
+<ul>
+<li>Proyecto completo en Unity.</li>
+<li>Repositorio de código fuente.</li>
+<li>Ejecutable del videojuego.</li>
+<li>Video demostrativo del funcionamiento del juego.</li>
+</ul>
+<hr>
+<h3 id="doc-creditos">Créditos</h3>
+<h4 id="doc-desarrollo">Desarrollo</h4>
+<p><strong>Justin</strong></p>
+<ul>
+<li>Nivel 2.</li>
+<li>Paneles e interfaces de gameplay.</li>
+<li>BGM.</li>
+<li>Enemigos.</li>
+<li>Fondos y ambientación.</li>
+</ul>
+<p><strong>Xavier</strong></p>
+<ul>
+<li>Nivel 1.</li>
+<li>Nivel 3 / Boss.</li>
+<li>Mecánicas del jugador.</li>
+<li>Sistema de disparo y movimiento.</li>
+<li>SFX.</li>
+</ul>
+<hr>
+<h3 id="doc-estado-del-proyecto">Estado del proyecto</h3>
+<p>El proyecto incluye actualmente:</p>
+<ul>
+<li>[x] Movimiento horizontal y vertical.</li>
+<li>[x] Animaciones del jugador.</li>
+<li>[x] Sistema de disparo.</li>
+<li>[x] Sistema de vidas.</li>
+<li>[x] Sistema de oxígeno.</li>
+<li>[x] Sistema de puntuación.</li>
+<li>[x] Minerales recolectables.</li>
+<li>[x] Tanques de oxígeno.</li>
+<li>[x] Generación dinámica de objetos.</li>
+<li>[x] Diferentes tipos de enemigos.</li>
+<li>[x] Combate contra boss.</li>
+<li>[x] Tres niveles.</li>
+<li>[x] Dificultad progresiva.</li>
+<li>[x] HUD.</li>
+<li>[x] Menú principal.</li>
+<li>[x] Selección de niveles.</li>
+<li>[x] Pantalla de victoria.</li>
+<li>[x] Pantalla de derrota.</li>
+<li>[x] Reinicio de niveles.</li>
+<li>[x] BGM.</li>
+<li>[x] SFX.</li>
+<li>[x] High Score persistente mediante PlayerPrefs.</li>
+<li>[x] Aplicación de conceptos de POO.</li>
+</ul>
+<p>-</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      <a class="pager-prev" href="../../2026-1-lenguajes-de-programacion/stadpass/index.html" rel="prev"><span>← Proyecto anterior</span><strong>StadPass</strong></a>
+      <a class="pager-next" href="../../2026-1-sistemas-distribuidos/ferrecontrol/index.html" rel="next"><span>Siguiente proyecto →</span><strong>FerreControl</strong></a>
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Lenguajes de Programación</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#abyss-diver">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+</body>
+</html>

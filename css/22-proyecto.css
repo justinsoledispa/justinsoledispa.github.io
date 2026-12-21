@@ -1,0 +1,78 @@
+/* =========================================================
+   22 · PÁGINA DE PROYECTO (generada por tools/build_projects.py)
+   ========================================================= */
+
+/* ---------- Cabecera ---------- */
+.hero-proyecto .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); align-items: center; gap: clamp(24px, 4vw, 56px); }
+.hero-proyecto h1 { overflow-wrap: anywhere; }
+.hero-proyecto .hero-subtitulo a { color: var(--cyan); text-decoration-color: color-mix(in srgb, var(--cyan) 45%, transparent); text-underline-offset: .2em; }
+.hero-proyecto .hero-subtitulo a:hover { color: var(--lime); }
+.proyecto-portada { margin: 0; }
+.proyecto-portada .thumbnail-proyecto { margin: 0; max-height: 420px; object-fit: cover; object-position: top; }
+
+/* ---------- Resumen y tecnologías ---------- */
+.aporte-destacado { width: auto; max-width: 900px; margin: 0 0 1.75rem; font-size: 1.05rem; }
+.proyecto-resumen { margin-top: 0; }
+.proyecto-techs { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; }
+.proyecto-techs a {
+  display: inline-block; padding: .45rem .8rem; border: 1px solid var(--line-strong); background: var(--bg);
+  color: var(--text); font: 700 .85rem/1.2 var(--font-mono); text-decoration: none; transition: border-color .2s, color .2s;
+}
+.proyecto-techs a:hover, .proyecto-techs a:focus-visible { border-color: var(--lime); color: var(--lime); }
+
+/* ---------- Documentación (README) ---------- */
+.readme-fuente { color: var(--muted); font: .85rem/1.5 var(--font-mono); }
+.readme-fuente a { color: var(--cyan); }
+.readme-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+.readme-layout:has(.readme-indice) { grid-template-columns: 220px minmax(0, 1fr); }
+.readme-indice { position: sticky; top: calc(var(--nav-height) + 4.5rem); align-self: start; max-height: calc(100vh - var(--nav-height) - 6rem); overflow-y: auto; }
+.readme-indice p { margin-bottom: .6rem; color: var(--cyan); font: 700 .75rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.readme-indice ol { list-style: none; border-left: 1px solid var(--line-strong); }
+.readme-indice a { display: block; padding: .3rem 0 .3rem .85rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); font-size: .88rem; line-height: 1.35; text-decoration: none; }
+.readme-indice a:hover, .readme-indice a:focus-visible { border-left-color: var(--lime); color: var(--text); }
+
+.readme { max-width: 78ch; min-width: 0; color: var(--text); font-size: 1rem; line-height: 1.75; }
+.readme > :first-child { margin-top: 0; }
+.readme h3, .readme h4, .readme h5, .readme h6 { scroll-margin-top: calc(var(--nav-height) + 4rem); line-height: 1.25; }
+.readme h3 { margin: 2.6rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); font-size: 1.55rem; }
+.readme h4 { margin: 2rem 0 .75rem; color: var(--cyan); font-size: 1.15rem; }
+.readme h5, .readme h6 { margin: 1.5rem 0 .5rem; color: var(--muted); font: 700 .9rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+.readme p, .readme ul, .readme ol, .readme blockquote, .readme pre, .readme .readme-tabla, .readme details { margin: 0 0 1.1rem; }
+.readme ul, .readme ol { padding-left: 1.4rem; }
+.readme li { margin: .3rem 0; }
+.readme li::marker { color: var(--lime); }
+.readme a { color: var(--cyan); text-underline-offset: .18em; }
+.readme a:hover { color: var(--lime); }
+.readme strong { color: #fff; }
+.readme hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--line); }
+.readme blockquote { padding: .75rem 1rem; border-left: 3px solid var(--violet-light); background: var(--panel); color: var(--muted); }
+.readme blockquote > :last-child { margin-bottom: 0; }
+.readme code { padding: .1rem .35rem; border: 1px solid var(--line); background: var(--panel); font: .88em/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.readme pre { padding: 1rem 1.1rem; border: 1px solid var(--line); background: var(--black); overflow-x: auto; }
+.readme pre code { padding: 0; border: 0; background: none; font-size: .85rem; overflow-wrap: normal; white-space: pre; }
+.readme img { width: auto; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--bg); }
+.readme p > img:only-child { margin-inline: auto; }
+.readme details { padding: .75rem 1rem; border: 1px solid var(--line); background: var(--panel); }
+.readme summary { cursor: pointer; font-weight: 700; }
+
+.readme-tabla { overflow-x: auto; border: 1px solid var(--line); }
+.readme table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.readme th, .readme td { padding: .6rem .8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.readme th { background: var(--panel); color: var(--cyan); font: 700 .78rem/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.readme tr:last-child td { border-bottom: 0; }
+/* Tablas que solo agrupan capturas: se muestran como galería. */
+.readme td:has(> img:only-child), .readme td:has(> a:only-child > img) { padding: .5rem; }
+.readme td > img { width: 100%; }
+
+.pagina-proyecto .materia-pager { margin-top: 1rem; }
+
+@media (max-width: 960px) {
+  .hero-proyecto .hero-layout { grid-template-columns: 1fr; }
+  .readme-layout:has(.readme-indice) { grid-template-columns: 1fr; }
+  .readme-indice { position: static; max-height: none; padding: 1rem; border: 1px solid var(--line); background: var(--panel); }
+  .readme-indice ol { columns: 2 180px; border-left: 0; }
+}
+@media (max-width: 640px) {
+  .readme { font-size: .97rem; }
+  .readme h3 { font-size: 1.3rem; }
+}

@@ -22,11 +22,11 @@
   <link rel="stylesheet" href="./estructura-datos.css">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/18-spatial.css?v=20261221">
-  <link rel="stylesheet" href="../css/07-tecnologias.css?v=20261221">
-  <link rel="stylesheet" href="../css/19-motion.css?v=20261221">
-  <link rel="stylesheet" href="../css/21-enhancements.css?v=20261221">
-  <script src="../js/page-transitions.js?v=20261221"></script>
+  <link rel="stylesheet" href="../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../css/21-enhancements.css?v=202612213">
+  <script src="../js/page-transitions.js?v=202612213"></script>
 </head>
 <body class="pagina-materia materia-estructura-datos">
   <nav class="navbar" aria-label="Navegación principal">
@@ -94,7 +94,7 @@
       </div>
 
       <div class="grid-materias grid-proyectos grid-proyectos-doble">
-        <article id="blackboard" class="tarjeta-materia tarjeta-proyecto tarjeta-proyecto-edd">
+        <article id="blackboard" data-project-url="blackboard/index.html" class="tarjeta-materia tarjeta-proyecto tarjeta-proyecto-edd">
           <img class="thumbnail-proyecto" src="../img/proyectos/blackboard/thumbnail.webp" alt="Vista previa de Blackboard" width="1200" height="800" loading="lazy">
           <div class="materia-header">
             <span class="badge badge-finalizado">Finalizado</span>
@@ -119,19 +119,13 @@
               <p>Aplicación funcional para consultar rendimiento académico, calcular resultados y generar archivos de salida.</p>
             </div>
           </div>
-
-         
-
-          <a 
-            class="boton-ver-proyectos" 
-            href="https://github.com/juandifrost17/proyecto_edd_blackboard" 
-            target="_blank" 
-            rel="noopener noreferrer">
-            Ver repositorio del equipo
-          </a>
+          <div class="proyecto-acciones">
+            <a class="boton-ver-proyectos boton-proyecto-pagina" href="blackboard/index.html">Ver proyecto</a>
+            <a class="boton-secundario" href="https://github.com/jdsotomayor/proyecto_edd_blackboard" target="_blank" rel="noopener noreferrer">Ver repositorio del equipo</a>
+          </div>
         </article>
 
-        <article id="agenda" class="tarjeta-materia tarjeta-proyecto tarjeta-proyecto-edd">
+        <article id="agenda" data-project-url="agenda/index.html" class="tarjeta-materia tarjeta-proyecto tarjeta-proyecto-edd">
           <img class="thumbnail-proyecto" src="../img/proyectos/agenda/thumbnail.webp" alt="Vista previa de Agenda" width="1200" height="799" loading="lazy">
           <div class="materia-header">
             <span class="badge badge-finalizado">Finalizado</span>
@@ -163,14 +157,10 @@
             <li>CSV</li>
             <li>JavaFX</li>
           </ul>
-
-          <a 
-            class="boton-ver-proyectos" 
-            href="https://github.com/juandifrost17/proyecto_edd_agenda" 
-            target="_blank" 
-            rel="noopener noreferrer">
-            Ver repositorio del equipo
-          </a>
+          <div class="proyecto-acciones">
+            <a class="boton-ver-proyectos boton-proyecto-pagina" href="agenda/index.html">Ver proyecto</a>
+            <a class="boton-secundario" href="https://github.com/jdsotomayor/proyecto_edd_agenda" target="_blank" rel="noopener noreferrer">Ver repositorio del equipo</a>
+          </div>
         </article>
       </div>
     </section>
@@ -234,7 +224,7 @@
   </footer>
 
   <script src="../script.js"></script>
-  <script type="module" src="../js/spatial.js?v=20261221"></script>
-  <script type="module" src="../js/enhancements.js?v=20261221"></script>
+  <script type="module" src="../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../js/enhancements.js?v=202612213"></script>
 </body>
 </html>

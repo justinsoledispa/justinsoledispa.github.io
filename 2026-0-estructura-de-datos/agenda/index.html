@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación Java de escritorio con carga/exportación CSV, árbol de prefijos y estructuras de prioridad.">
+  <title>Agenda | Justin Soledispa</title>
+  <link rel="canonical" href="https://justinsoledispa.github.io/2026-0-estructura-de-datos/agenda/">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | Justin Soledispa">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="Agenda | Justin Soledispa">
+  <meta property="og:description" content="Aplicación Java de escritorio con carga/exportación CSV, árbol de prefijos y estructuras de prioridad.">
+  <meta property="og:url" content="https://justinsoledispa.github.io/2026-0-estructura-de-datos/agenda/">
+  <meta property="og:image" content="https://justinsoledispa.github.io/img/proyectos/agenda/thumbnail.webp">
+  <meta property="og:image:alt" content="Vista previa de Agenda">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Agenda", "description": "Aplicación Java de escritorio con carga/exportación CSV, árbol de prefijos y estructuras de prioridad.", "url": "https://justinsoledispa.github.io/2026-0-estructura-de-datos/agenda/", "image": "https://justinsoledispa.github.io/img/proyectos/agenda/thumbnail.webp", "programmingLanguage": ["Árbol de prefijos", "Heap", "CSV", "JavaFX"], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Estructura de Datos", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/jdsotomayor/proyecto_edd_agenda"}
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../estructura-datos.css">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v=202612213"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="Estructura de Datos">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/agenda.md, no este archivo. -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · 2026-0</span>
+        <h1>Agenda</h1>
+        <p class="hero-subtitulo"><a href="../index.html">Estructura de Datos</a> · Finalizado</p>
+        <p class="hero-descripcion">Aplicación Java de escritorio con carga/exportación CSV, árbol de prefijos y estructuras de prioridad.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/jdsotomayor/proyecto_edd_agenda" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
+      </div>
+      <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/agenda/thumbnail.webp" alt="Vista previa de Agenda" width="1200" height="799"></figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      <div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> Implementación del Heap personalizado para ordenar contactos y funciones de búsqueda del TDA Aprefijo.</div>
+      <div class="grid-conceptos proyecto-resumen">
+          <article class="concepto-card"><strong class="concepto-nombre">Problema abordado</strong><p class="concepto-desc">Registrar y consultar contactos de forma eficiente, incluyendo búsquedas parciales y priorización por frecuencia.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Solución desarrollada</strong><p class="concepto-desc">Aplicación Java de escritorio con carga/exportación CSV, árbol de prefijos y estructuras de prioridad.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Resultado obtenido</strong><p class="concepto-desc">Agenda funcional con búsqueda por prefijo, gestión de contactos y exportación de datos.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs"><li><a href="../../proyectos.html?tech=%C3%81rbol%20de%20prefijos#por-tecnologia">Árbol de prefijos</a></li><li><a href="../../proyectos.html?tech=Heap#por-tecnologia">Heap</a></li><li><a href="../../proyectos.html?tech=CSV#por-tecnologia">CSV</a></li><li><a href="../../proyectos.html?tech=JavaFX#por-tecnologia">JavaFX</a></li></ul>
+    </section>
+
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Basado en el README de <a href="https://github.com/jdsotomayor/proyecto_edd_agenda" target="_blank" rel="noopener noreferrer">jdsotomayor/proyecto_edd_agenda</a>.</p></div>
+      <div class="readme-layout">
+        <nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol><li><a href="#doc-descripcion">Descripción</a></li><li><a href="#doc-contexto-academico">Contexto académico</a></li><li><a href="#doc-integrantes">Integrantes</a></li><li><a href="#doc-distribucion-modular">Distribución modular</a></li><li><a href="#doc-flujo-general-del-sistema">Flujo general del sistema</a></li><li><a href="#doc-funcionalidades-principales">Funcionalidades principales</a></li><li><a href="#doc-operaciones-disponibles">Operaciones disponibles</a></li><li><a href="#doc-stack-tecnologico">Stack tecnológico</a></li><li><a href="#doc-archivos-csv">Archivos CSV</a></li><li><a href="#doc-capturas-del-sistema">Capturas del sistema</a></li><li><a href="#doc-video-demostrativo">Video demostrativo</a></li></ol></nav>
+        <article class="readme">
+<p><strong>Agenda de Contactos</strong> es una aplicación de escritorio desarrollada en Java y JavaFX para registrar, buscar, mostrar, eliminar, cargar y exportar contactos. El sistema usa archivos CSV como fuente de datos y comparte la misma lógica de negocio entre el modo consola y la interfaz gráfica.</p>
+<hr>
+<h3 id="doc-descripcion">Descripción</h3>
+<p>El proyecto implementa una agenda de contactos con búsqueda por prefijo de nombre, apellido o apodo. Los contactos se almacenan en memoria, se indexan en un árbol de prefijos y pueden exportarse nuevamente a CSV.</p>
+<p>La solución no usa base de datos. Los datos de prueba se encuentran en <code>app/contactos.csv</code> y <code>csv/contactos.csv</code>, y el procesamiento se realiza con clases propias para carga, búsqueda, ordenamiento y exportación.</p>
+<hr>
+<h3 id="doc-contexto-academico">Contexto académico</h3>
+<p>Este proyecto fue desarrollado como entrega académica para la materia de Estructura de Datos. La implementación aplica programación orientada a objetos, manejo de archivos y estructuras de datos personalizadas.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Implementación en Agenda de Contactos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplicación de escritorio</td>
+<td>Interfaz JavaFX con módulos de visualización, búsqueda, registro, eliminación, carga y exportación.</td>
+</tr>
+<tr>
+<td>Modo consola</td>
+<td>Menú textual para ejecutar las mismas operaciones principales.</td>
+</tr>
+<tr>
+<td>Estructura personalizada</td>
+<td><code>APrefijo</code> para indexar contactos por prefijo.</td>
+</tr>
+<tr>
+<td>Ordenamiento</td>
+<td><code>Heap</code> y comparadores para ordenar resultados por frecuencia o alfabéticamente.</td>
+</tr>
+<tr>
+<td>Manejo de archivos</td>
+<td>Carga y exportación de contactos desde archivos CSV.</td>
+</tr>
+<tr>
+<td>Gestión de dependencias</td>
+<td>Maven con JavaFX como dependencia principal.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-integrantes">Integrantes</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Integrante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Karel González</td>
+</tr>
+<tr>
+<td>Justin Soledispa</td>
+</tr>
+<tr>
+<td>Juan Diego Sotomayor</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-distribucion-modular">Distribución modular</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo</td>
+<td>Representa los datos de cada contacto mediante <code>Contacto</code>.</td>
+</tr>
+<tr>
+<td>Agenda</td>
+<td>Coordina el registro, búsqueda, eliminación y obtención de contactos.</td>
+</tr>
+<tr>
+<td>Estructuras de datos</td>
+<td>Implementa el árbol de prefijos <code>APrefijo</code> y el <code>Heap</code> genérico.</td>
+</tr>
+<tr>
+<td>Carga de datos</td>
+<td>Lee contactos desde archivos CSV y valida campos.</td>
+</tr>
+<tr>
+<td>Exportación</td>
+<td>Genera archivos CSV ordenados alfabéticamente.</td>
+</tr>
+<tr>
+<td>Interfaz gráfica</td>
+<td>Presenta los módulos principales con JavaFX.</td>
+</tr>
+<tr>
+<td>Consola</td>
+<td>Permite operar el sistema desde menús textuales.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-flujo-general-del-sistema">Flujo general del sistema</h3>
+<ol>
+<li>El usuario ejecuta la clase principal <code>Proyecto.PantallaAgenda</code>.</li>
+<li>El sistema permite elegir entre modo consola o modo gráfico.</li>
+<li>En modo gráfico se abre la ventana JavaFX con un menú lateral.</li>
+<li>El usuario puede cargar contactos desde <code>contactos.csv</code>.</li>
+<li>La agenda registra e indexa los contactos en el árbol de prefijos.</li>
+<li>El usuario puede mostrar todos los contactos registrados.</li>
+<li>El usuario puede buscar contactos por prefijo de nombre, apellido o apodo.</li>
+<li>El usuario puede registrar nuevos contactos desde el formulario.</li>
+<li>El usuario puede buscar y eliminar contactos existentes.</li>
+<li>El usuario puede exportar la agenda completa a un archivo CSV.</li>
+</ol>
+<hr>
+<h3 id="doc-funcionalidades-principales">Funcionalidades principales</h3>
+<ul>
+<li>Carga de contactos desde CSV.</li>
+<li>Visualización completa de contactos registrados.</li>
+<li>Búsqueda por prefijo de nombre, apellido o apodo.</li>
+<li>Ordenamiento de resultados por frecuencia de coincidencia.</li>
+<li>Registro manual de nuevos contactos.</li>
+<li>Validación de nombre, apellido, teléfono y correo.</li>
+<li>Eliminación de contactos con confirmación.</li>
+<li>Exportación de la agenda a CSV.</li>
+<li>Ejecución en modo consola o en interfaz gráfica.</li>
+</ul>
+<hr>
+<h3 id="doc-operaciones-disponibles">Operaciones disponibles</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Disponible en consola</th>
+<th>Disponible en JavaFX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mostrar contactos</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Buscar contactos</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Registrar contactos</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Eliminar contactos</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Cargar CSV</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Exportar CSV</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-stack-tecnologico">Stack tecnológico</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Tecnología usada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lenguaje</td>
+<td>Java 17+</td>
+</tr>
+<tr>
+<td>Interfaz gráfica</td>
+<td>JavaFX</td>
+</tr>
+<tr>
+<td>Gestión de dependencias</td>
+<td>Maven</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>Archivos CSV</td>
+</tr>
+<tr>
+<td>Paradigma</td>
+<td>Programación orientada a objetos</td>
+</tr>
+<tr>
+<td>Estructuras</td>
+<td>Árbol de prefijos y heap genérico</td>
+</tr>
+<tr>
+<td>IDE sugerido</td>
+<td>IntelliJ IDEA</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-archivos-csv">Archivos CSV</h3>
+<p>El sistema espera archivos CSV con esta estructura:</p>
+<pre><code class="language-csv">Nombre,Apellido,Apodo,TelefonoMovil,TelefonoConvencional,Correo
+</code></pre>
+<p>Ejemplo:</p>
+<pre><code class="language-csv">Carlos,Pérez,Luapodo,0965432109,025678901,carlos.perez@email.com
+</code></pre>
+<p>Archivos incluidos:</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/contactos.csv</code></td>
+<td>Archivo principal para probar la carga desde Maven.</td>
+</tr>
+<tr>
+<td><code>csv/contactos.csv</code></td>
+<td>Copia de apoyo para evidencias o pruebas manuales.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-capturas-del-sistema">Capturas del sistema</h3>
+<p>Las capturas se encuentran en la carpeta <code>capturas/</code> y documentan el flujo completo de ejecución: verificación con Maven, selector de modo, carga de datos, visualización, búsquedas, registro, eliminación, exportación y revisión del CSV generado.</p>
+<h4 id="doc-configuracion-y-arranque">Configuración y arranque</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Verificación Maven</th>
+<th>Selector de modo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Verificación Maven" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/1.png" loading="lazy" decoding="async"></td>
+<td><img alt="Selector de modo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/2.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El proyecto compila correctamente desde Maven con <code>mvn test</code> y finaliza con <code>BUILD SUCCESS</code>.</td>
+<td>La aplicación se ejecuta con <code>mvn javafx:run</code> y muestra el selector inicial entre modo consola e interfaz gráfica.</td>
+</tr>
+</tbody>
+</table></div>
+<p>La evidencia de consola se limita al selector de modo porque el video demostrativo ya muestra el uso completo de ambas modalidades.</p>
+<h4 id="doc-interfaz-grafica">Interfaz gráfica</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Pantalla inicial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Pantalla inicial" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/3.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Al seleccionar el modo gráfico se abre la ventana principal con el mensaje de bienvenida y el menú lateral de funcionalidades.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-carga-de-contactos">Carga de contactos</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Módulo de carga</th>
+<th>Selector de archivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Módulo de carga" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/4.png" loading="lazy" decoding="async"></td>
+<td><img alt="Selector de archivo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/5.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El módulo <code>Cargar CSV</code> permite seleccionar un archivo externo con contactos.</td>
+<td>El selector del sistema permite elegir <code>app/contactos.csv</code> como archivo de entrada.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Carga completada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Carga completada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/6.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Después de seleccionar el archivo, la aplicación confirma la carga y muestra la cantidad de contactos válidos agregados a la agenda.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-mostrar-contactos">Mostrar contactos</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Lista de contactos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Lista de contactos" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/7.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El módulo <code>Mostrar</code> lista todos los contactos registrados, incluyendo nombre, apellido, apodo, teléfonos y correo.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-buscar-contactos">Buscar contactos</h4>
+<p>El módulo de búsqueda acepta prefijos de nombre, apellido o apodo. Las capturas muestran búsquedas con prefijos que generan varios resultados y evidencian el uso del árbol de prefijos.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Búsqueda por prefijo <code>Lu</code></th>
+<th>Búsqueda por prefijo <code>An</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Búsqueda Lu" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/8.png" loading="lazy" decoding="async"></td>
+<td><img alt="Búsqueda An" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/9.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Con el prefijo <code>Lu</code>, aparecen coincidencias como <code>Luapellido</code>, <code>Luapodo</code>, <code>Luis</code>, <code>Lucho</code> y <code>Luisiana</code>.</td>
+<td>Con el prefijo <code>An</code>, aparecen contactos como <code>Ana</code>, <code>Andrea</code> y <code>Andres</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Búsqueda con orden actualizado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Búsqueda con orden actualizado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/10.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Al repetir búsquedas, los resultados pueden reorganizarse según la frecuencia usada por el comparador de resultados.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Campos a llenar:</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefijo</td>
+<td><code>Lu</code></td>
+</tr>
+<tr>
+<td>Prefijo alternativo</td>
+<td><code>An</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-registrar-contacto">Registrar contacto</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Formulario de registro</th>
+<th>Registro confirmado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Formulario de registro" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/11.png" loading="lazy" decoding="async"></td>
+<td><img alt="Registro confirmado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/13.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El módulo <code>Registrar</code> muestra campos para nombre, apellido, apodo, celular, teléfono convencional y correo.</td>
+<td>Después de validar los datos, la aplicación confirma que el contacto fue guardado con éxito.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Formulario completado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Formulario completado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/12.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>La captura muestra un contacto de prueba antes de guardarlo en la agenda.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Datos sugeridos para llenar:</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre</td>
+<td><code>Sofia</code></td>
+</tr>
+<tr>
+<td>Apellido</td>
+<td><code>Molina</code></td>
+</tr>
+<tr>
+<td>Apodo</td>
+<td><code>Sofi</code></td>
+</tr>
+<tr>
+<td>Celular</td>
+<td><code>0995551234</code></td>
+</tr>
+<tr>
+<td>Convencional</td>
+<td><code>024445566</code></td>
+</tr>
+<tr>
+<td>Correo</td>
+<td><code>sofia.molina@email.com</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Después de guardar, puede ir a <code>Buscar</code> y usar el prefijo <code>Sof</code> para comprobar que el contacto fue indexado.</p>
+<h4 id="doc-eliminar-contacto">Eliminar contacto</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Búsqueda para eliminar</th>
+<th>Confirmación de eliminación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Búsqueda para eliminar" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/14.png" loading="lazy" decoding="async"></td>
+<td><img alt="Confirmación de eliminación" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/15.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El módulo <code>Eliminar</code> busca contactos por prefijo y muestra el botón <code>✕</code> para seleccionar el registro que se desea borrar.</td>
+<td>Antes de eliminar, la aplicación muestra una alerta de confirmación para evitar borrados accidentales.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Eliminación aplicada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Eliminación aplicada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/16.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Luego de aceptar la confirmación, el contacto deja de aparecer en los resultados de búsqueda.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ejemplo recomendado:</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre, apellido o apodo</td>
+<td><code>Sof</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <code>Sof</code> si primero registró el contacto de prueba. Así evita eliminar datos originales del CSV.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Pantalla de exportación</th>
+<th>Exportación confirmada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Pantalla de exportación" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/17.png" loading="lazy" decoding="async"></td>
+<td><img alt="Exportación confirmada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/18.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El módulo <code>Exportar CSV</code> permite escribir un nombre de archivo, elegir una ubicación o guardar en la ruta predeterminada.</td>
+<td>Después de guardar, la interfaz confirma la ruta del archivo CSV generado.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Campos a llenar:</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archivo de destino</td>
+<td><code>contactos_exportados_demo</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>El sistema agregará automáticamente la extensión <code>.csv</code> si no se escribe.</p>
+<h4 id="doc-archivo-exportado">Archivo exportado</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>CSV exportado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="CSV exportado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/19.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El archivo exportado puede abrirse en LibreOffice Calc, Excel o un editor de texto. La evidencia muestra las columnas <code>Nombre</code>, <code>Apellido</code>, <code>Apodo</code>, <code>TelefonoMovil</code>, <code>TelefonoConvencional</code> y <code>Correo</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-video-demostrativo">Video demostrativo</h3>
+<p><a href="https://drive.google.com/file/d/1pkAjwHis2M52pK_sd8N4e11F7yS_xJBv/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Ver video en Google Drive</a></p>
+<hr>
+        </article>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      <a class="pager-prev" href="../../2026-0-estructura-de-datos/blackboard/index.html" rel="prev"><span>← Proyecto anterior</span><strong>Blackboard</strong></a>
+      <a class="pager-next" href="../../2026-1-lenguajes-de-programacion/laravel-prolog-rpg/index.html" rel="next"><span>Siguiente proyecto →</span><strong>Laravel Prolog RPG</strong></a>
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Estructura de Datos</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#agenda">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+</body>
+</html>

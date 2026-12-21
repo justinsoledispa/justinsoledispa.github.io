@@ -23,3 +23,6 @@ Thumbs.db
 *.tmp
 *.temp
 *~
+
+# Caché del generador de páginas de proyecto
+tools/.cache/

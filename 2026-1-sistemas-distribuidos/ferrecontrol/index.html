@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación Express + EJS con MySQL en Docker, comunicación por Tailscale y acceso visual a un sistema de reportes independiente.">
+  <title>FerreControl | Justin Soledispa</title>
+  <link rel="canonical" href="https://justinsoledispa.github.io/2026-1-sistemas-distribuidos/ferrecontrol/">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | Justin Soledispa">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="FerreControl | Justin Soledispa">
+  <meta property="og:description" content="Aplicación Express + EJS con MySQL en Docker, comunicación por Tailscale y acceso visual a un sistema de reportes independiente.">
+  <meta property="og:url" content="https://justinsoledispa.github.io/2026-1-sistemas-distribuidos/ferrecontrol/">
+  <meta property="og:image" content="https://justinsoledispa.github.io/img/proyectos/ferrecontrol/thumbnail.webp">
+  <meta property="og:image:alt" content="Vista previa de FerreControl">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "FerreControl", "description": "Aplicación Express + EJS con MySQL en Docker, comunicación por Tailscale y acceso visual a un sistema de reportes independiente.", "url": "https://justinsoledispa.github.io/2026-1-sistemas-distribuidos/ferrecontrol/", "image": "https://justinsoledispa.github.io/img/proyectos/ferrecontrol/thumbnail.webp", "programmingLanguage": ["Express", "MySQL", "Docker", "Tailscale"], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Sistemas Distribuidos", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/justinsoledispa/ferrecontrol-docker-app"}
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../sistemas-distribuidos.css">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v=202612213"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="Sistemas Distribuidos">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/ferrecontrol.md, no este archivo. -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · 2026-1</span>
+        <h1>FerreControl</h1>
+        <p class="hero-subtitulo"><a href="../index.html">Sistemas Distribuidos</a> · Finalizado</p>
+        <p class="hero-descripcion">Aplicación Express + EJS con MySQL en Docker, comunicación por Tailscale y acceso visual a un sistema de reportes independiente.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/justinsoledispa/ferrecontrol-docker-app" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
+      </div>
+      <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/ferrecontrol/thumbnail.webp" alt="Vista previa de FerreControl" width="1896" height="862"></figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      <div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> Aplicación de inventario, rutas Express, vistas EJS, conexión MySQL, Dockerfile y comunicación privada mediante Tailscale.</div>
+      <div class="grid-conceptos proyecto-resumen">
+          <article class="concepto-card"><strong class="concepto-nombre">Problema abordado</strong><p class="concepto-desc">Gestionar inventario desde una aplicación web conectada a una base de datos remota y a un servicio de reportes separado.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Solución desarrollada</strong><p class="concepto-desc">Aplicación Express + EJS con MySQL en Docker, comunicación por Tailscale y acceso visual a un sistema de reportes independiente.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Resultado obtenido</strong><p class="concepto-desc">Sistema distribuido funcional para registrar productos, actualizar stock, consultar historial y acceder a reportes externos.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs"><li><a href="../../proyectos.html?tech=Express#por-tecnologia">Express</a></li><li><a href="../../proyectos.html?tech=MySQL#por-tecnologia">MySQL</a></li><li><a href="../../proyectos.html?tech=Docker#por-tecnologia">Docker</a></li><li><a href="../../proyectos.html?tech=Tailscale#por-tecnologia">Tailscale</a></li></ul>
+    </section>
+
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Basado en el README de <a href="https://github.com/justinsoledispa/ferrecontrol-docker-app" target="_blank" rel="noopener noreferrer">justinsoledispa/ferrecontrol-docker-app</a>.</p></div>
+      <div class="readme-layout">
+        <nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol><li><a href="#doc-descripcion">Descripción</a></li><li><a href="#doc-flujo-del-proyecto">Flujo del Proyecto</a></li><li><a href="#doc-stack-tecnologico">Stack Tecnológico</a></li><li><a href="#doc-modelo-de-base-de-datos">Modelo de Base de Datos</a></li><li><a href="#doc-funcionalidades-de-la-aplicacion">Funcionalidades de la Aplicación</a></li><li><a href="#doc-logica-de-stock">Lógica de Stock</a></li><li><a href="#doc-rutas-de-la-aplicacion">Rutas de la Aplicación</a></li><li><a href="#doc-sistema-de-reportes">Sistema de Reportes</a></li><li><a href="#doc-prueba-de-comunicacion-por-tailscale">Prueba de Comunicación por Tailscale</a></li><li><a href="#doc-capturas-de-pantalla">Capturas de Pantalla</a></li><li><a href="#doc-evidencias-tecnicas">Evidencias Técnicas</a></li><li><a href="#doc-integrantes">Integrantes</a></li><li><a href="#doc-imagenes">Imágenes</a></li></ol></nav>
+        <article class="readme">
+<blockquote>
+<p>Sistema distribuido para la gestión de inventario de una ferretería, desplegado con contenedores Docker y conectado mediante una red privada Tailscale.</p>
+</blockquote>
+<hr>
+<h3 id="doc-descripcion">Descripción</h3>
+<p>FerreControl es una aplicación de inventario distribuida desarrollada como proyecto académico. El sistema permite registrar, consultar, actualizar y eliminar productos de inventario desde una aplicación web. La base de datos y el sistema de reportes se ejecutan en contenedores separados, permitiendo probar comunicación entre servicios distribuidos.</p>
+<p>La aplicación principal se conecta a una base de datos MySQL ubicada en otra máquina mediante la IP privada asignada por Tailscale. Además, se integra visualmente con un sistema de reportes independiente, ejecutado en otro contenedor, que permite consultar alertas de bajo stock, productos de mayor valor y resumen general del inventario.</p>
+<hr>
+<h3 id="doc-flujo-del-proyecto">Flujo del Proyecto</h3>
+<pre><code class="language-text">Aplicación Web Express + EJS
+        ↓
+Variables de entorno (.env)
+        ↓
+Red privada Tailscale
+        ↓
+Base de Datos MySQL en Docker
+        ↓
+Sistema de Reportes en contenedor independiente
+</code></pre>
+<hr>
+<h3 id="doc-stack-tecnologico">Stack Tecnológico</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Capa / Módulo</th>
+<th>Tecnología</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplicación de inventario</td>
+<td>Node.js · Express · EJS</td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>MySQL 8</td>
+</tr>
+<tr>
+<td>Conexión a BD</td>
+<td>mysql2/promise</td>
+</tr>
+<tr>
+<td>Contenerización</td>
+<td>Docker</td>
+</tr>
+<tr>
+<td>Red privada</td>
+<td>Tailscale</td>
+</tr>
+<tr>
+<td>Interfaz</td>
+<td>HTML · CSS · EJS</td>
+</tr>
+<tr>
+<td>Comunicación distribuida</td>
+<td>IP Tailscale + variables de entorno</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-modelo-de-base-de-datos">Modelo de Base de Datos</h3>
+<p>El sistema usa un modelo relacional básico orientado a inventario.</p>
+<p>Tablas principales:</p>
+<ul>
+<li><code>categorias</code></li>
+<li><code>proveedores</code></li>
+<li><code>productos</code></li>
+<li><code>movimientos_stock</code></li>
+</ul>
+<p>La tabla central es <code>productos</code>, ya que almacena la información principal del inventario:</p>
+<ul>
+<li><code>id</code></li>
+<li><code>nombre</code></li>
+<li><code>descripcion</code></li>
+<li><code>cantidad</code></li>
+<li><code>precio</code></li>
+<li><code>stock_minimo</code></li>
+<li><code>activo</code></li>
+<li><code>categoria_id</code></li>
+<li><code>proveedor_id</code></li>
+<li><code>created_at</code></li>
+</ul>
+<p>La tabla <code>movimientos_stock</code> permite registrar cambios en el inventario mediante tres tipos de movimiento:</p>
+<ul>
+<li><code>entrada</code></li>
+<li><code>salida</code></li>
+<li><code>ajuste</code></li>
+</ul>
+<hr>
+<h3 id="doc-funcionalidades-de-la-aplicacion">Funcionalidades de la Aplicación</h3>
+<p>La aplicación de inventario permite:</p>
+<ul>
+<li>Registrar productos.</li>
+<li>Listar productos activos.</li>
+<li>Buscar productos por ID o nombre.</li>
+<li>Consultar el detalle de un producto.</li>
+<li>Actualizar stock mediante entrada, salida o ajuste.</li>
+<li>Registrar automáticamente movimientos de stock.</li>
+<li>Eliminar productos de forma lógica usando <code>activo = 0</code>.</li>
+<li>Acceder al sistema externo de reportes mediante Tailscale.</li>
+</ul>
+<hr>
+<h3 id="doc-logica-de-stock">Lógica de Stock</h3>
+<p>La actualización de stock maneja tres tipos de movimiento:</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entrada</code></td>
+<td>Suma la cantidad ingresada al stock actual</td>
+</tr>
+<tr>
+<td><code>salida</code></td>
+<td>Resta la cantidad ingresada del stock actual</td>
+</tr>
+<tr>
+<td><code>ajuste</code></td>
+<td>Establece la cantidad ingresada como stock final corregido</td>
+</tr>
+</tbody>
+</table></div>
+<p>La aplicación no permite registrar salidas mayores al stock disponible.</p>
+<hr>
+<h3 id="doc-rutas-de-la-aplicacion">Rutas de la Aplicación</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Método</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>GET</td>
+<td>Redirige al módulo de productos</td>
+</tr>
+<tr>
+<td><code>/productos/prueba/db</code></td>
+<td>GET</td>
+<td>Verifica conexión con MySQL</td>
+</tr>
+<tr>
+<td><code>/productos</code></td>
+<td>GET</td>
+<td>Lista productos y permite búsqueda por ID o nombre</td>
+</tr>
+<tr>
+<td><code>/productos/nuevo</code></td>
+<td>GET</td>
+<td>Muestra formulario de registro</td>
+</tr>
+<tr>
+<td><code>/productos</code></td>
+<td>POST</td>
+<td>Registra un nuevo producto</td>
+</tr>
+<tr>
+<td><code>/productos/:id</code></td>
+<td>GET</td>
+<td>Muestra detalle del producto</td>
+</tr>
+<tr>
+<td><code>/productos/:id/stock</code></td>
+<td>GET</td>
+<td>Muestra formulario de actualización de stock</td>
+</tr>
+<tr>
+<td><code>/productos/:id/stock</code></td>
+<td>PUT</td>
+<td>Actualiza stock y registra movimiento</td>
+</tr>
+<tr>
+<td><code>/productos/:id</code></td>
+<td>DELETE</td>
+<td>Elimina lógicamente un producto</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-sistema-de-reportes">Sistema de Reportes</h3>
+<p>El sistema de reportes es un servicio independiente ejecutado en otro contenedor y administrado por el segundo integrante del equipo.</p>
+<p>Reportes disponibles:</p>
+<ul>
+<li>Productos con bajo stock.</li>
+<li>Top 5 productos con mayor valor en inventario.</li>
+<li>Resumen general del inventario.</li>
+<li>Productos sin movimiento reciente.</li>
+<li>Exportación en JSON y CSV.</li>
+</ul>
+<p>La aplicación de inventario no duplica la lógica de reportes. Solo integra un acceso visual mediante la variable:</p>
+<pre><code class="language-env">REPORTES_URL=http://IP_TAILSCALE_DEL_SERVICIO_REPORTES:8080
+</code></pre>
+<hr>
+<h3 id="doc-prueba-de-comunicacion-por-tailscale">Prueba de Comunicación por Tailscale</h3>
+<h4 id="doc-1-verificar-maquinas-conectadas">1. Verificar máquinas conectadas</h4>
+<pre><code class="language-powershell">&amp; "C:\Program Files\Tailscale\tailscale.exe" status
+</code></pre>
+<h4 id="doc-2-probar-puerto-de-la-base-de-datos-remota">2. Probar puerto de la base de datos remota</h4>
+<pre><code class="language-powershell">Test-NetConnection IP_TAILSCALE_COMPAÑERO -Port 3306
+</code></pre>
+<p>Debe mostrar:</p>
+<pre><code class="language-text">TcpTestSucceeded : True
+</code></pre>
+<h4 id="doc-3-configurar-env-tailscale">3. Configurar <code>.env.tailscale</code></h4>
+<pre><code class="language-env">PORT=3000
+
+DB_HOST=IP_TAILSCALE_COMPAÑERO
+DB_PORT=3306
+DB_NAME=ferrecontrol_db
+DB_USER=ferrecontrol_user
+DB_PASSWORD=ferrecontrol_pass
+
+REPORTES_URL=http://IP_TAILSCALE_COMPAÑERO:8080
+</code></pre>
+<h4 id="doc-4-ejecutar-aplicacion-con-configuracion-tailscale">4. Ejecutar aplicación con configuración Tailscale</h4>
+<pre><code class="language-powershell">Copy-Item .env.tailscale .env -Force
+npm start
+</code></pre>
+<hr>
+<h3 id="doc-capturas-de-pantalla">Capturas de Pantalla</h3>
+<p>Las capturas recomendadas para evidenciar la entrega son:</p>
+<pre><code class="language-text">screenshots/
+├── 01-tailscale-status.png
+├── 02-docker-ps-mysql.png
+├── 03-test-netconnection-db.png
+├── 04-prueba-db.png
+├── 05-listado-productos.png
+├── 06-nuevo-producto.png
+├── 07-detalle-producto.png
+├── 08-actualizar-stock.png
+├── 09-historial-movimientos.png
+├── 10-sistema-reportes.png
+└── 11-app-docker.png
+</code></pre>
+<h4 id="doc-aplicacion-de-inventario">Aplicación de Inventario</h4>
+<ul>
+<li>Listado de productos.</li>
+<li>Registro de producto.</li>
+<li>Detalle del producto.</li>
+<li>Actualización de stock.</li>
+<li>Historial de movimientos.</li>
+</ul>
+<h4 id="doc-sistema-de-reportes-2">Sistema de Reportes</h4>
+<ul>
+<li>Resumen general.</li>
+<li>Bajo stock.</li>
+<li>Top 5 productos por valor.</li>
+<li>Productos sin movimiento.</li>
+</ul>
+<h4 id="doc-docker-y-tailscale">Docker y Tailscale</h4>
+<ul>
+<li>Contenedores activos.</li>
+<li>Conexión por Tailscale.</li>
+<li>Prueba de puerto remoto.</li>
+<li>Aplicación ejecutándose en contenedor.</li>
+</ul>
+<hr>
+<h3 id="doc-evidencias-tecnicas">Evidencias Técnicas</h3>
+<p>Comandos útiles para la entrega:</p>
+<pre><code class="language-bash">docker ps
+</code></pre>
+<pre><code class="language-powershell">&amp; "C:\Program Files\Tailscale\tailscale.exe" status
+</code></pre>
+<pre><code class="language-powershell">Test-NetConnection IP_TAILSCALE_COMPAÑERO -Port 3306
+</code></pre>
+<pre><code class="language-bash">docker build -t ferrecontrol-app .
+</code></pre>
+<pre><code class="language-bash">docker run --rm --name ferrecontrol_app_tailscale -p 3000:3000 --env-file .env.tailscale ferrecontrol-app
+</code></pre>
+<hr>
+<h3 id="doc-integrantes">Integrantes</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Integrante</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Justin Soledispa</td>
+<td>Aplicación de inventario con Express, EJS, Docker y conexión por Tailscale</td>
+</tr>
+<tr>
+<td>José Luis Hidalgo</td>
+<td>Base de datos MySQL y sistema de reportes en contenedores Docker</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p>Proyecto académico — Sistema de Inventario Distribuido con Docker y Tailscale · 2026</p>
+<h3 id="doc-imagenes">Imágenes</h3>
+<p><img width="977" height="712" alt="Captura de pantalla 2026-06-14 110502" src="https://github.com/user-attachments/assets/91e0a0fd-1a53-4165-aaba-d810a545f3c2" loading="lazy" decoding="async">
+<img width="1562" height="806" alt="Captura de pantalla 2026-06-14 111128" src="https://github.com/user-attachments/assets/81a97baa-8d4d-4b74-bae3-04ddd174561d" loading="lazy" decoding="async">
+<img width="925" height="192" alt="Captura de pantalla 2026-06-14 111728" src="https://github.com/user-attachments/assets/30390848-1d80-4e3e-90e4-346141045a84" loading="lazy" decoding="async">
+<img width="1896" height="862" alt="Captura de pantalla 2026-06-14 112454" src="https://github.com/user-attachments/assets/77d70cc6-b564-4eb2-9880-8bdb3760de14" loading="lazy" decoding="async">
+<img width="1898" height="863" alt="Captura de pantalla 2026-06-14 112509" src="https://github.com/user-attachments/assets/bf8db0b8-3d99-40a4-802d-937402ef06c9" loading="lazy" decoding="async">
+<img width="1897" height="860" alt="Captura de pantalla 2026-06-14 112516" src="https://github.com/user-attachments/assets/d2d5cf12-a937-4191-b475-e4657d9fe525" loading="lazy" decoding="async">
+<img width="1900" height="873" alt="Captura de pantalla 2026-06-14 112524" src="https://github.com/user-attachments/assets/f7209a71-0bfd-4e9a-abed-be19efbb63c1" loading="lazy" decoding="async">
+<img width="1913" height="862" alt="Captura de pantalla 2026-06-14 112649" src="https://github.com/user-attachments/assets/2b8a4d57-8dc5-4e1c-87cd-d5a6a1b7b6bb" loading="lazy" decoding="async"></p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      <a class="pager-prev" href="../../2026-1-lenguajes-de-programacion/abyss-diver/index.html" rel="prev"><span>← Proyecto anterior</span><strong>Abyss Diver</strong></a>
+      <a class="pager-next" href="../../2026-1-sistemas-distribuidos/meshtask/index.html" rel="next"><span>Siguiente proyecto →</span><strong>MeshTask</strong></a>
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Sistemas Distribuidos</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#ferrecontrol">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+</body>
+</html>

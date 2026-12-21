@@ -10,6 +10,7 @@ Sitio personal para explorar mi formación en Ingeniería en Computación y los 
 
 - **Inicio:** presentación, acerca de mí, trayectoria académica, proyectos destacados y stack técnico.
 - **Materias y proyectos:** páginas con descripciones, conceptos, tecnologías, recursos y repositorios.
+- **Página por proyecto:** cada proyecto tiene su propia página (`<materia>/<proyecto>/`), con resumen, stack y la documentación de su README.
 - **Logros:** formación AWS Academy y participación en SpaceHACK 2026.
 - **Contacto:** GitHub, LinkedIn, CV y correo (con botón para copiarlo).
 - **Buscador:** `Ctrl+K` (o `/`) abre un buscador de materias, proyectos y tecnologías.
@@ -47,6 +48,21 @@ Después de cambiar CSS o JS, actualiza la versión de caché (`?v=`) en todas l
 py tools/bump_version.py
 ```
 
+## Páginas de proyecto
+
+Se generan con `tools/build_projects.py` a partir de las tarjetas de cada materia y del README de cada repositorio. El HTML generado se commitea, igual que el resto del sitio. Las dependencias son solo para el generador:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install -r tools/requirements.txt
+.venv\Scripts\python tools/build_projects.py
+```
+
+- `--offline` regenera sin red, con la caché de `tools/.cache/` (no se versiona).
+- Para personalizar un proyecto, crea `content/proyectos/<id-de-la-tarjeta>.md`. En el encabezado acepta `resumen`, `aporte`, `carpeta` (nombre corto de la URL) y `ocultar_secciones`; el cuerpo, si existe, reemplaza al README. Laravel Prolog RPG y MeshTask usan este archivo porque su README no describe el proyecto.
+- El script quita badges, el título y las secciones de instalación o estructura del repositorio, convierte las rutas relativas de imágenes en enlaces al repositorio y sanitiza el HTML.
+- Si agregas un proyecto a una materia, vuelve a ejecutar el script: crea la página, agrega el botón "Ver proyecto" en la tarjeta y actualiza `sitemap.xml`.
+
 ## Publicación
 
 GitHub Pages publica los archivos estáticos del repositorio; no hay un directorio `dist` que generar. Los enlaces y recursos usan rutas relativas para las páginas de materias y rutas del sitio para la navegación principal.
@@ -59,7 +75,9 @@ index.html, proyectos.html, logros.html
 css/                               estilos por sección y motion design
 js/                                navegación, SVG, animaciones, buscador y filtro
 img/                               ilustraciones, capturas (.webp) y portada para redes (og-cover.jpg)
-tools/                             check_site.py (verificación) y bump_version.py (caché)
+<periodo>-<materia>/<proyecto>/     páginas de proyecto generadas
+content/proyectos/                 textos propios que sobrescriben el README
+tools/                             check_site.py, bump_version.py y build_projects.py
 404.html, sitemap.xml, robots.txt  página de error y archivos para buscadores
 vendor/three/                      módulo Three.js local y licencia
 ```

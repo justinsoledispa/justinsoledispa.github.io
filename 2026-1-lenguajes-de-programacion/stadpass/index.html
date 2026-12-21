@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema Laravel con roles de administrador, operador y usuario final, credenciales digitales, middleware y registro de intentos.">
+  <title>StadPass | Justin Soledispa</title>
+  <link rel="canonical" href="https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/stadpass/">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | Justin Soledispa">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="StadPass | Justin Soledispa">
+  <meta property="og:description" content="Sistema Laravel con roles de administrador, operador y usuario final, credenciales digitales, middleware y registro de intentos.">
+  <meta property="og:url" content="https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/stadpass/">
+  <meta property="og:image" content="https://justinsoledispa.github.io/img/proyectos/stadpass/thumbnail.webp">
+  <meta property="og:image:alt" content="Vista previa de StadPass">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "StadPass", "description": "Sistema Laravel con roles de administrador, operador y usuario final, credenciales digitales, middleware y registro de intentos.", "url": "https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/stadpass/", "image": "https://justinsoledispa.github.io/img/proyectos/stadpass/thumbnail.webp", "programmingLanguage": [], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Lenguajes de Programación", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/justinsoledispa/acceso-estadio-laravel"}
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../lenguajes-programacion.css">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v=202612213"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="Lenguajes de Programación">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/stadpass.md, no este archivo. -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · 2026-1</span>
+        <h1>StadPass</h1>
+        <p class="hero-subtitulo"><a href="../index.html">Lenguajes de Programación</a> · Finalizado</p>
+        <p class="hero-descripcion">Sistema Laravel con roles de administrador, operador y usuario final, credenciales digitales, middleware y registro de intentos.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/justinsoledispa/acceso-estadio-laravel" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
+      </div>
+      <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/stadpass/thumbnail.webp" alt="Vista previa de StadPass" width="1917" height="902"></figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      <div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> Módulos de operador y usuario final, emisión de credenciales, simulación de acceso y reportes.</div>
+      <div class="grid-conceptos proyecto-resumen">
+          <article class="concepto-card"><strong class="concepto-nombre">Problema abordado</strong><p class="concepto-desc">Simular la acreditación y validación de acceso a estadios con reglas por partido, zona, punto de ingreso y tipo de credencial.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Solución desarrollada</strong><p class="concepto-desc">Sistema Laravel con roles de administrador, operador y usuario final, credenciales digitales, middleware y registro de intentos.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Resultado obtenido</strong><p class="concepto-desc">Flujo completo para emitir credenciales, aprobar o rechazar ingresos y consultar historial de intentos con métricas.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs"></ul>
+    </section>
+
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Basado en el README de <a href="https://github.com/justinsoledispa/acceso-estadio-laravel" target="_blank" rel="noopener noreferrer">justinsoledispa/acceso-estadio-laravel</a>.</p></div>
+      <div class="readme-layout">
+        <nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol><li><a href="#doc-descripcion">Descripción</a></li><li><a href="#doc-flujo-del-proyecto">Flujo del Proyecto</a></li><li><a href="#doc-stack-tecnologico">Stack Tecnológico</a></li><li><a href="#doc-modulos-del-sistema">Módulos del Sistema</a></li><li><a href="#doc-modelo-de-datos-principal">Modelo de Datos Principal</a></li><li><a href="#doc-reglas-de-negocio">Reglas de Negocio</a></li><li><a href="#doc-decisiones-importantes-del-diseno">Decisiones Importantes del Diseño</a></li><li><a href="#doc-rutas-principales">Rutas Principales</a></li><li><a href="#doc-capturas-de-pantalla">Capturas de Pantalla</a></li><li><a href="#doc-validaciones-implementadas">Validaciones Implementadas</a></li><li><a href="#doc-seccion"></a></li><li><a href="#doc-integrantes">Integrantes</a></li></ol></nav>
+        <article class="readme">
+<blockquote>
+<p>Aplicación web académica desarrollada en Laravel para simular la emisión de credenciales digitales y el control de acceso de usuarios acreditados a eventos deportivos en estadios.</p>
+</blockquote>
+<hr>
+<h3 id="doc-descripcion">Descripción</h3>
+<p>StadPass es un sistema web académico que permite gestionar usuarios, partidos, estadios, zonas, puntos de acceso y credenciales digitales para simular el ingreso de personas acreditadas a un estadio.</p>
+<p>Toda la validación se realiza mediante una simulación web construida con Laravel, Blade, Bootstrap y MySQL.</p>
+<p>La aplicación contempla tres roles principales:</p>
+<ul>
+<li>Administrador</li>
+<li>Operador de acreditación</li>
+<li>Usuario final</li>
+</ul>
+<p>Cada rol cuenta con un panel propio y funcionalidades específicas dentro del flujo de acreditación y validación de acceso.</p>
+<hr>
+<h3 id="doc-flujo-del-proyecto">Flujo del Proyecto</h3>
+<pre><code class="language-text">Usuario final
+   ↓
+Credencial digital emitida por operador
+   ↓
+Selección de partido y punto de acceso
+   ↓
+Validación de reglas de acceso
+   ↓
+Registro del intento en la base de datos
+   ↓
+Consulta en historial del usuario y reportes del administrador
+</code></pre>
+<hr>
+<h3 id="doc-stack-tecnologico">Stack Tecnológico</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Capa / Módulo</th>
+<th>Tecnología</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td>Laravel 13</td>
+</tr>
+<tr>
+<td>Lenguaje</td>
+<td>PHP 8.5</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>Blade + Bootstrap 5 por CDN</td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>MySQL / XAMPP</td>
+</tr>
+<tr>
+<td>Estilos</td>
+<td>CSS personalizado modular</td>
+</tr>
+<tr>
+<td>Autenticación</td>
+<td>Login manual con redirección por rol</td>
+</tr>
+<tr>
+<td>Control de acceso</td>
+<td>Middleware por rol</td>
+</tr>
+<tr>
+<td>Gestión de dependencias</td>
+<td>Composer</td>
+</tr>
+<tr>
+<td>Control de versiones</td>
+<td>Git + GitHub</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-modulos-del-sistema">Módulos del Sistema</h3>
+<h4 id="doc-administrador">Administrador</h4>
+<p>El administrador gestiona la configuración principal del sistema.</p>
+<p>Funciones principales:</p>
+<ul>
+<li>Ver dashboard general.</li>
+<li>Consultar reportes.</li>
+<li>Gestionar estadios.</li>
+<li>Crear zonas dentro de estadios.</li>
+<li>Crear puntos de acceso dentro de zonas.</li>
+<li>Gestionar partidos.</li>
+<li>Asociar zonas habilitadas a partidos.</li>
+<li>Configurar permisos entre tipos de acreditación y zonas restringidas.</li>
+</ul>
+<hr>
+<h4 id="doc-operador-de-acreditacion">Operador de Acreditación</h4>
+<p>El operador se encarga del registro de usuarios finales y la emisión de credenciales.</p>
+<p>Funciones principales:</p>
+<ul>
+<li>Registrar usuarios finales.</li>
+<li>Listar usuarios finales.</li>
+<li>Emitir credenciales digitales.</li>
+<li>Listar credenciales emitidas.</li>
+<li>Ver una credencial digital.</li>
+<li>Editar el estado de una credencial.</li>
+</ul>
+<p>Estados posibles de una credencial:</p>
+<pre><code class="language-text">activa
+suspendida
+vencida
+</code></pre>
+<h3 id="doc-las-credenciales-se-emiten-automaticamente-con-la-fecha-de-hoy-y-vencen-el-dia-despues-del-partido-asociado-el-operador-solo-puede-cambiar-su-estado-de-activa-a-suspendida">Las credenciales se emiten automáticamente con la fecha de hoy y vencen el día después del partido asociado. El operador sólo puede cambiar su estado de Activa a Suspendida</h3>
+<h4 id="doc-usuario-final">Usuario Final</h4>
+<p>El usuario final puede consultar sus credenciales y simular su ingreso al estadio.</p>
+<p>Funciones principales:</p>
+<ul>
+<li>Ver sus credenciales.</li>
+<li>Seleccionar una credencial para simular ingreso.</li>
+<li>Elegir un punto de acceso.</li>
+<li>Recibir resultado aprobado o rechazado.</li>
+<li>Consultar historial de intentos de acceso con métricas.</li>
+</ul>
+<hr>
+<h3 id="doc-modelo-de-datos-principal">Modelo de Datos Principal</h3>
+<p>Tablas principales del sistema:</p>
+<pre><code class="language-text">roles
+users
+tipos_acreditacion
+estadios
+zonas
+puntos_acceso
+partidos
+credenciales
+registro_intentos
+partido_zona
+tipo_acreditacion_zona
+</code></pre>
+<hr>
+<h3 id="doc-reglas-de-negocio">Reglas de Negocio</h3>
+<h4 id="doc-credenciales">Credenciales</h4>
+<ul>
+<li>Una credencial pertenece a un usuario final.</li>
+<li>Una credencial pertenece a un partido.</li>
+<li>Una credencial tiene un tipo de acreditación.</li>
+<li>Las credenciales se emiten por defecto con estado <code>activa</code> y fecha de hoy.</li>
+<li>Las credenciales pasan a estado <code>vencida</code> sólo si ya pasó la fecha del partido.</li>
+<li>Un usuario solo puede tener una credencial por partido.</li>
+<li>La relación se controla mediante la restricción <code>unique(user_id, partido_id)</code>.</li>
+<li>La credencial no se suspende automáticamente por un intento rechazado.</li>
+</ul>
+<hr>
+<h4 id="doc-validacion-de-acceso">Validación de Acceso</h4>
+<p>Durante la simulación de ingreso, el sistema valida:</p>
+<ol>
+<li>Que la credencial pertenezca al usuario autenticado.</li>
+<li>Que la credencial esté activa.</li>
+<li>Que el punto de acceso exista.</li>
+<li>Que el punto de acceso esté activo.</li>
+<li>Que la zona del punto esté habilitada para el partido.</li>
+<li>Que si la zona es general, cualquier credencial activa pueda ingresar.</li>
+<li>Que si la zona no es general, el tipo de acreditación tenga permiso para esa zona.</li>
+</ol>
+<p>El resultado puede ser:</p>
+<pre><code class="language-text">aprobado
+rechazado
+</code></pre>
+<p>Cada intento se registra en la tabla:</p>
+<pre><code class="language-text">registro_intentos
+</code></pre>
+<hr>
+<h3 id="doc-decisiones-importantes-del-diseno">Decisiones Importantes del Diseño</h3>
+<ul>
+<li>Los rechazos no suspenden automáticamente la credencial.</li>
+<li>Los rechazos solo se registran como intentos en <code>registro_intentos</code>.</li>
+<li>La zona general permite ingreso a cualquier tipo de acreditación activa.</li>
+<li>Las zonas restringidas dependen de la tabla pivote <code>tipo_acreditacion_zona</code>.</li>
+<li>El documento del usuario tiene un máximo de 10 caracteres.</li>
+<li>La eliminación es lógica, no se destruyen entidades.</li>
+<li>El registro de partidos requiere diferencias de al menos 3 horas</li>
+</ul>
+<hr>
+<h3 id="doc-rutas-principales">Rutas Principales</h3>
+<h4 id="doc-autenticacion">Autenticación</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/login</code></td>
+<td>Formulario de inicio de sesión</td>
+</tr>
+<tr>
+<td><code>/logout</code></td>
+<td>Cierre de sesión</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h4 id="doc-administrador-2">Administrador</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/admin/dashboard</code></td>
+<td>Panel principal del administrador</td>
+</tr>
+<tr>
+<td><code>/admin/reportes</code></td>
+<td>Reportes generales</td>
+</tr>
+<tr>
+<td><code>/admin/estadios</code></td>
+<td>Listado de estadios</td>
+</tr>
+<tr>
+<td><code>/admin/estadios/create</code></td>
+<td>Crear estadio</td>
+</tr>
+<tr>
+<td><code>/admin/partidos</code></td>
+<td>Listado de partidos</td>
+</tr>
+<tr>
+<td><code>/admin/partidos/create</code></td>
+<td>Crear partido</td>
+</tr>
+<tr>
+<td><code>/admin/tipos-acreditacion/zonas</code></td>
+<td>Configurar permisos por tipo de acreditación</td>
+</tr>
+<tr>
+<td><code>/admin/reportes/exportar-csv</code></td>
+<td>Exportar datos a .csv</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h4 id="doc-operador">Operador</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/operador/dashboard</code></td>
+<td>Panel principal del operador</td>
+</tr>
+<tr>
+<td><code>/operador/usuarios</code></td>
+<td>Listado de usuarios finales</td>
+</tr>
+<tr>
+<td><code>/operador/usuarios/create</code></td>
+<td>Registrar usuario final</td>
+</tr>
+<tr>
+<td><code>/operador/credenciales</code></td>
+<td>Listado de credenciales</td>
+</tr>
+<tr>
+<td><code>/operador/credenciales/create</code></td>
+<td>Emitir credencial</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-capturas-de-pantalla">Capturas de Pantalla</h3>
+<h4 id="doc-autenticacion-e-inicio">Autenticación e Inicio</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Página de Inicio Principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/pagina_inicio/pagina_inicio.jpg" alt="Página de inicio StadPass" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Formulario de Inicio de Sesión</th>
+<th>Formulario de Registro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/pagina_inicio/pagina_inicio-iniciar_sesion.jpg" alt="Iniciar Sesión" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/pagina_inicio/pagina_inicio-crear_cuenta.jpg" alt="Crear Cuenta" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-modulo-de-administrador">Módulo de Administrador</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Dashboard General</th>
+<th>Métricas de Acceso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-dashboard-1.jpg" alt="Dashboard General" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-dashboard-2.jpg" alt="Métricas de Acceso" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Gestión de Estadios</th>
+<th>Registro de Estadio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-estadios.jpg" alt="Gestión de Estadios" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-estadios-registrar.jpg" alt="Registrar Estadio" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Configuración de Zonas</th>
+<th>Programación de Partidos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-estadios-configurar_zonas.jpg" alt="Configurar Zonas" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-partidos-programar.jpg" alt="Programar Partido" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Gestión de Partidos</th>
+<th>Edición de Partido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-partidos.jpg" alt="Listado de Partidos" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-partidos-editar.jpg" alt="Editar Partido" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Habilitación de Zonas para Partido</th>
+<th>Configuración de Permisos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-partidos-habilitar_zonas.jpg" alt="Habilitar Zonas" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-permisos_por_tipo.jpg" alt="Permisos por Tipo de Acreditación" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Reporte General de Accesos</th>
+<th>Reporte de Credenciales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-reportes1.jpg" alt="Reporte General" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-reportes2.jpg" alt="Reporte de Credenciales" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Reporte de Intentos de Ingreso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/admin/admin-reportes3.jpg" alt="Reporte de Intentos de Ingreso" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-modulo-de-operador-de-acreditacion">Módulo de Operador de Acreditación</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Dashboard Operativo</th>
+<th>Gestión de Usuarios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/operador/operador-dashboard.jpg" alt="Dashboard Operador" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/operador/operador-usuarios.jpg" alt="Listado de Usuarios" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Registro de Usuario</th>
+<th>Edición de Usuario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/operador/operador-usuarios-registrar.jpg" alt="Registrar Usuario" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/operador/operador-usuarios-editar.jpg" alt="Editar Usuario" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Credenciales Emitidas</th>
+<th>Emisión de Credencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/operador/operador-credenciales.jpg" alt="Listado de Credenciales" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/operador/operador-credenciales-emitir.jpg" alt="Emitir Credencial" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Vista de Credencial</th>
+<th>Edición del Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/operador/operador-credenciales-ver.jpg" alt="Ver Credencial" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/operador/operador-credenciales-editar.jpg" alt="Editar Credencial" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-modulo-de-usuario-final">Módulo de Usuario Final</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Mis Credenciales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/usuario/usuario-credenciales.png" alt="Mis Credenciales" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Selección de Partido para Ingreso</th>
+<th>Simulación de Acceso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/usuario/usuario-ingresar-partido.png" alt="Seleccionar Partido" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/usuario/usuario-ingresar.png" alt="Simulación de Acceso" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Historial de Intentos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/justinsoledispa/acceso-estadio-laravel/main/screenshots/usuario/usuario-historial.png" alt="Historial de Intentos" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-validaciones-implementadas">Validaciones Implementadas</h3>
+<ul>
+<li>Redirección por rol después del login.</li>
+<li>Middleware para proteger rutas por rol.</li>
+<li>Validación de estado de credencial.</li>
+<li>Validación de punto de acceso activo.</li>
+<li>Validación de zona habilitada para el partido.</li>
+<li>Validación de zonas generales.</li>
+<li>Validación de zonas restringidas según tipo de acreditación.</li>
+<li>Validación de que todos los usuarios tengan acceso a zonas generales</li>
+<li>Registro de intentos aprobados y rechazados.</li>
+<li>Restricción de una credencial por usuario y partido.</li>
+</ul>
+<hr>
+<h3 id="doc-seccion"></h3>
+<h3 id="doc-integrantes">Integrantes</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Integrante</th>
+<th>Rol / Módulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Justin Soledispa</td>
+<td>Módulo de operador, usuario final, y reportes</td>
+</tr>
+<tr>
+<td>Xavier Cárdenas</td>
+<td>Módulo de administrador, estadios, partidos</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p>Proyecto académico — Sistema de Acreditación y Control de Acceso a Estadios · UEES · 2026</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      <a class="pager-prev" href="../../2026-1-lenguajes-de-programacion/laravel-prolog-rpg/index.html" rel="prev"><span>← Proyecto anterior</span><strong>Laravel Prolog RPG</strong></a>
+      <a class="pager-next" href="../../2026-1-lenguajes-de-programacion/abyss-diver/index.html" rel="next"><span>Siguiente proyecto →</span><strong>Abyss Diver</strong></a>
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Lenguajes de Programación</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#stadpass">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+</body>
+</html>

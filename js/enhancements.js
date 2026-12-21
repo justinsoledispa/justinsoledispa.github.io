@@ -1,7 +1,7 @@
 /* Mejoras progresivas: buscador (Ctrl+K), filtro por tecnología, ampliación
    de capturas y copiar correo. Sin este módulo todo el contenido sigue
    disponible como HTML normal. */
-import { loadCatalog, siteRoot } from './catalog.js?v=20261221';
+import { loadCatalog, siteRoot } from './catalog.js?v=202612213';
 
 const page = path => new URL(path, siteRoot).href;
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -42,7 +42,7 @@ document.addEventListener('click', async event => {
 
 /* ---------- Ampliar capturas (lightbox) ---------- */
 function mountLightbox() {
-  const images = [...document.querySelectorAll('.thumbnail-proyecto')];
+  const images = [...document.querySelectorAll('.thumbnail-proyecto, .readme img')].filter(image => !image.closest('a'));
   if (!images.length) return;
   let dialog;
   const open = image => {

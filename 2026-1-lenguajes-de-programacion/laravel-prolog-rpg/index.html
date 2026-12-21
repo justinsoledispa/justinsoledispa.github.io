@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador RPG web donde Laravel delega la lógica del juego a una base de conocimiento en SWI-Prolog: qué misiones puede aceptar cada personaje y cómo termina cada combate.">
+  <title>Laravel Prolog RPG | Justin Soledispa</title>
+  <link rel="canonical" href="https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/laravel-prolog-rpg/">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | Justin Soledispa">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="Laravel Prolog RPG | Justin Soledispa">
+  <meta property="og:description" content="Simulador RPG web donde Laravel delega la lógica del juego a una base de conocimiento en SWI-Prolog: qué misiones puede aceptar cada personaje y cómo termina cada combate.">
+  <meta property="og:url" content="https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/laravel-prolog-rpg/">
+  <meta property="og:image" content="https://justinsoledispa.github.io/img/proyectos/laravel-prolog-rpg/thumbnail.webp">
+  <meta property="og:image:alt" content="Vista previa de Laravel Prolog RPG">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Laravel Prolog RPG", "description": "Simulador RPG web donde Laravel delega la lógica del juego a una base de conocimiento en SWI-Prolog: qué misiones puede aceptar cada personaje y cómo termina cada combate.", "url": "https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/laravel-prolog-rpg/", "image": "https://justinsoledispa.github.io/img/proyectos/laravel-prolog-rpg/thumbnail.webp", "programmingLanguage": [], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Lenguajes de Programación", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/justinsoledispa/laravel-prolog-game-simulator"}
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../lenguajes-programacion.css">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v=202612213"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="Lenguajes de Programación">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/laravel-prolog-rpg.md, no este archivo. -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · 2026-1</span>
+        <h1>Laravel Prolog RPG</h1>
+        <p class="hero-subtitulo"><a href="../index.html">Lenguajes de Programación</a> · Finalizado</p>
+        <p class="hero-descripcion">Simulador RPG web donde Laravel delega la lógica del juego a una base de conocimiento en SWI-Prolog: qué misiones puede aceptar cada personaje y cómo termina cada combate.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/justinsoledispa/laravel-prolog-game-simulator" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
+      </div>
+      <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/laravel-prolog-rpg/thumbnail.webp" alt="Vista previa de Laravel Prolog RPG" width="1892" height="858"></figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      <div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> Integración Laravel + Prolog, flujo de selección de misión y validación de reglas lógicas del simulador.</div>
+      <div class="grid-conceptos proyecto-resumen">
+          <article class="concepto-card"><strong class="concepto-nombre">Problema abordado</strong><p class="concepto-desc">Validar decisiones de un RPG usando reglas lógicas en lugar de condicionales rígidos dentro del backend web.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Solución desarrollada</strong><p class="concepto-desc">Simulador Laravel donde el usuario elige personaje, misión y enemigo; SWI-Prolog evalúa requisitos y resultado de combate.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Resultado obtenido</strong><p class="concepto-desc">Aplicación web que demuestra programación lógica aplicada a decisiones interactivas y respuesta dinámica al usuario.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs"></ul>
+    </section>
+
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Documentación redactada para este portafolio a partir del código de <a href="https://github.com/justinsoledispa/laravel-prolog-game-simulator" target="_blank" rel="noopener noreferrer">justinsoledispa/laravel-prolog-game-simulator</a>.</p></div>
+      <div class="readme-layout">
+        <nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol><li><a href="#doc-como-funciona">Cómo funciona</a></li><li><a href="#doc-base-de-conocimiento">Base de conocimiento</a></li><li><a href="#doc-reglas-principales">Reglas principales</a></li><li><a href="#doc-la-consulta-del-juego">La consulta del juego</a></li><li><a href="#doc-integracion-laravel-prolog">Integración Laravel ↔ Prolog</a></li><li><a href="#doc-stack">Stack</a></li></ol></nav>
+        <article class="readme">
+
+
+<h3 id="doc-como-funciona">Cómo funciona</h3>
+<ol>
+<li>Una vista Blade muestra tres selectores: <strong>personaje</strong>, <strong>misión</strong> y <strong>enemigo</strong>. Con JavaScript, la ficha de cada uno (nivel, vida, arma, inventario, dificultad, XP) se actualiza al instante mientras se elige.</li>
+<li>Al enviar, <code>JuegoController</code> valida la selección contra listas cerradas (<code>Rule::in</code>) y arma la consulta <code>consulta_juego(Personaje, Mision, Enemigo)</code>.</li>
+<li>Laravel ejecuta <strong>SWI-Prolog</strong> por línea de comandos (<code>swipl -q -s juego.pl -g ... -t halt</code>), con los argumentos escapados con <code>escapeshellarg</code>.</li>
+<li>La respuesta de Prolog se separa en <strong>resultado de misión</strong> y <strong>resultado de combate</strong>, y cada parte se clasifica como éxito, advertencia o fallo para mostrarla en el "Reporte de batalla".</li>
+</ol>
+<h3 id="doc-base-de-conocimiento">Base de conocimiento</h3>
+<p>Los datos del juego son hechos de Prolog en <code>storage/app/prolog/juego.pl</code>.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Personaje</th>
+<th>Nivel</th>
+<th>Vida</th>
+<th>Inventario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elara</td>
+<td>5</td>
+<td>100</td>
+<td>espada, escudo, poción</td>
+</tr>
+<tr>
+<td>Kael</td>
+<td>3</td>
+<td>80</td>
+<td>arco, flechas</td>
+</tr>
+<tr>
+<td>Rin</td>
+<td>7</td>
+<td>120</td>
+<td>varita, grimorio, poción, amuleto</td>
+</tr>
+<tr>
+<td>Makise</td>
+<td>4</td>
+<td>90</td>
+<td>espada</td>
+</tr>
+<tr>
+<td>Lyra</td>
+<td>6</td>
+<td>110</td>
+<td>varita</td>
+</tr>
+<tr>
+<td>Gojo</td>
+<td>2</td>
+<td>60</td>
+<td>arco</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Misión</th>
+<th>Dificultad</th>
+<th>XP</th>
+<th>Requiere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bosque de Sombras</td>
+<td>2</td>
+<td>50</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Cueva del Dragón</td>
+<td>5</td>
+<td>120</td>
+<td>escudo, poción</td>
+</tr>
+<tr>
+<td>Torre Arcana</td>
+<td>7</td>
+<td>200</td>
+<td>grimorio, escudo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Enemigos: <strong>Slime</strong> (vida 15), <strong>Onix</strong> (vida 200) y <strong>Dragon</strong> (vida 500). Daño por arma: espada 90, arco 100 y varita 120.</p>
+<h3 id="doc-reglas-principales">Reglas principales</h3>
+<ul>
+<li><code>puede_aceptar/2</code>: el nivel del personaje debe ser mayor o igual a la dificultad de la misión.</li>
+<li><code>cumple_requisitos/2</code> y <code>requisitos_faltantes/3</code>: usan <code>forall</code> y <code>findall</code> para comprobar el inventario y listar los objetos que faltan.</li>
+<li><code>arma_principal/3</code> y <code>poder_ataque/2</code>: obtienen el daño a partir del arma del inventario.</li>
+<li><code>simular_ataque/3</code> y <code>simular_ataque_conjunto/3</code>: comparan el daño con la vida del enemigo, en ataque individual o entre dos personajes.</li>
+<li><code>xp_acumulada/2</code> y <code>sumar_niveles/2</code>: recursión sobre números y listas.</li>
+<li><code>conjugar_verbo/5</code>: concordancia gramatical (tiempo, persona y número) para redactar mensajes como "fue derrotado" o "hicieron 190 daño".</li>
+</ul>
+<h3 id="doc-la-consulta-del-juego">La consulta del juego</h3>
+<p><code>consulta_juego/3</code> decide el resultado en tres pasos:</p>
+<ol>
+<li>Si el nivel no alcanza la dificultad: <em>"no tiene nivel suficiente para la misión"</em>.</li>
+<li>Si faltan objetos requeridos: <em>"no cumple los requisitos… Le falta: …"</em>.</li>
+<li>Si no, acepta la misión y simula el combate con el arma principal: el enemigo es derrotado o sobrevive.</li>
+</ol>
+<p><strong>Ejemplos con los datos del juego</strong></p>
+<ul>
+<li>Kael · Bosque de Sombras · Slime: misión aceptada por 50 XP; el arco hace 100 de daño y el Slime es derrotado.</li>
+<li>Elara · Cueva del Dragón · Onix: misión aceptada (nivel 5, tiene escudo y poción); la espada hace 90 de daño y Onix sobrevive.</li>
+<li>Rin · Torre Arcana: nivel suficiente, pero no cumple los requisitos porque le falta el escudo.</li>
+</ul>
+<h3 id="doc-integracion-laravel-prolog">Integración Laravel ↔ Prolog</h3>
+<p>La lógica de negocio vive solo en Prolog; Laravel se encarga de la interfaz, la validación y de interpretar la salida. Separar responsabilidades así permite cambiar reglas del juego sin tocar PHP. Como la consulta se ejecuta como proceso externo, el servidor necesita SWI-Prolog instalado.</p>
+<h3 id="doc-stack">Stack</h3>
+<p>Laravel y PHP (rutas, controlador y validación), Blade y Bootstrap 5 para la interfaz, JavaScript para la vista previa dinámica, y SWI-Prolog como motor de reglas.</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      <a class="pager-prev" href="../../2026-0-estructura-de-datos/agenda/index.html" rel="prev"><span>← Proyecto anterior</span><strong>Agenda</strong></a>
+      <a class="pager-next" href="../../2026-1-lenguajes-de-programacion/stadpass/index.html" rel="next"><span>Siguiente proyecto →</span><strong>StadPass</strong></a>
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Lenguajes de Programación</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#laravel-prolog-rpg">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+</body>
+</html>

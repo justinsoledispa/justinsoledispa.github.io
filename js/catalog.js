@@ -37,9 +37,10 @@ async function build() {
   // proyecto, y los proyectos destacados listan sus tecnologías.
   const curated = new Map();
   const relate = (key, tech) => { if (!curated.has(key)) curated.set(key, new Set()); curated.get(key).add(tech); };
-  homeDoc.querySelectorAll('a.tech-node[href*="#"]').forEach(link => {
+  // Un enlace puede apuntar a materia/#id o a la página del proyecto (materia/<carpeta>/).
+  homeDoc.querySelectorAll('a.tech-node[href]').forEach(link => {
     const url = new URL(link.getAttribute('href'), root);
-    relate(`${url.pathname}${url.hash}`, text(link));
+    relate(url.hash ? `${url.pathname}${url.hash}` : url.pathname.replace(/index\.html$/, ''), text(link));
   });
   homeDoc.querySelectorAll('#destacados article[id]').forEach(article => {
     article.querySelectorAll('.lista-tecnologias li').forEach(li => {
@@ -57,14 +58,17 @@ async function build() {
     doc.querySelectorAll('article.tarjeta-proyecto[id]').forEach(article => {
       const content = text(article);
       const listed = [...article.querySelectorAll('.lista-tecnologias li')].map(text);
+      const page = article.dataset.projectUrl ? new URL(article.dataset.projectUrl, subject.url) : null;
       const linked = new Set([
         ...(curated.get(`${new URL(subject.url).pathname}#${article.id}`) || []),
+        ...(page ? curated.get(page.pathname.replace(/index\.html$/, '')) || [] : []),
         ...(curated.get(`#${article.id}`) || []),
       ]);
       const techs = [...vocabulary].filter(tech => listed.includes(tech) || linked.has(tech) || mentions(content, tech));
       projects.push({
         title: text(article.querySelector('h3')),
-        url: `${subject.url}#${article.id}`,
+        url: page ? page.href : `${subject.url}#${article.id}`,
+        anchorUrl: `${subject.url}#${article.id}`,
         subject: subject.name,
         subjectUrl: subject.url,
         period: subject.period,

@@ -19,7 +19,7 @@ if not re.fullmatch(r'[A-Za-z0-9]+', version):
 
 pattern = re.compile(r'\?v=[A-Za-z0-9]+')
 changed = 0
-for path in [*ROOT.glob('*.html'), *ROOT.glob('20*/index.html'), *ROOT.glob('js/*.js'), *ROOT.glob('css/*.css'), ROOT / 'style.css']:
+for path in [*ROOT.glob('*.html'), *ROOT.glob('20*/index.html'), *ROOT.glob('20*/*/index.html'), *ROOT.glob('js/*.js'), *ROOT.glob('css/*.css'), ROOT / 'style.css']:
     source = path.read_text(encoding='utf-8')
     updated = pattern.sub(f'?v={version}', source)
     if updated != source:

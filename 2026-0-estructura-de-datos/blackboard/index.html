@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema académico en Java con estructuras personalizadas, cálculo de notas y exportación de reportes en TXT o CSV.">
+  <title>Blackboard | Justin Soledispa</title>
+  <link rel="canonical" href="https://justinsoledispa.github.io/2026-0-estructura-de-datos/blackboard/">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | Justin Soledispa">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="Blackboard | Justin Soledispa">
+  <meta property="og:description" content="Sistema académico en Java con estructuras personalizadas, cálculo de notas y exportación de reportes en TXT o CSV.">
+  <meta property="og:url" content="https://justinsoledispa.github.io/2026-0-estructura-de-datos/blackboard/">
+  <meta property="og:image" content="https://justinsoledispa.github.io/img/proyectos/blackboard/thumbnail.webp">
+  <meta property="og:image:alt" content="Vista previa de Blackboard">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Blackboard", "description": "Sistema académico en Java con estructuras personalizadas, cálculo de notas y exportación de reportes en TXT o CSV.", "url": "https://justinsoledispa.github.io/2026-0-estructura-de-datos/blackboard/", "image": "https://justinsoledispa.github.io/img/proyectos/blackboard/thumbnail.webp", "programmingLanguage": [], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Estructura de Datos", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/jdsotomayor/proyecto_edd_blackboard"}
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../estructura-datos.css">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v=202612213"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="Estructura de Datos">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/blackboard.md, no este archivo. -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · 2026-0</span>
+        <h1>Blackboard</h1>
+        <p class="hero-subtitulo"><a href="../index.html">Estructura de Datos</a> · Finalizado</p>
+        <p class="hero-descripcion">Sistema académico en Java con estructuras personalizadas, cálculo de notas y exportación de reportes en TXT o CSV.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/jdsotomayor/proyecto_edd_blackboard" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
+      </div>
+      <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/blackboard/thumbnail.webp" alt="Vista previa de Blackboard" width="1200" height="800"></figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      <div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> Implementación de pilas para el procesamiento de calificaciones y menú de consultas en terminal.</div>
+      <div class="grid-conceptos proyecto-resumen">
+          <article class="concepto-card"><strong class="concepto-nombre">Problema abordado</strong><p class="concepto-desc">Gestionar estudiantes, actividades, entregas y calificaciones con consultas y reportes sin depender de hojas aisladas.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Solución desarrollada</strong><p class="concepto-desc">Sistema académico en Java con estructuras personalizadas, cálculo de notas y exportación de reportes en TXT o CSV.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Resultado obtenido</strong><p class="concepto-desc">Aplicación funcional para consultar rendimiento académico, calcular resultados y generar archivos de salida.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs"></ul>
+    </section>
+
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Basado en el README de <a href="https://github.com/jdsotomayor/proyecto_edd_blackboard" target="_blank" rel="noopener noreferrer">jdsotomayor/proyecto_edd_blackboard</a>.</p></div>
+      <div class="readme-layout">
+        <nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol><li><a href="#doc-descripcion">Descripción</a></li><li><a href="#doc-contexto-academico">Contexto académico</a></li><li><a href="#doc-integrantes">Integrantes</a></li><li><a href="#doc-distribucion-modular">Distribución modular</a></li><li><a href="#doc-flujo-general-del-sistema">Flujo general del sistema</a></li><li><a href="#doc-funcionalidades-principales">Funcionalidades principales</a></li><li><a href="#doc-consultas-disponibles">Consultas disponibles</a></li><li><a href="#doc-stack-tecnologico">Stack tecnológico</a></li><li><a href="#doc-archivos-csv">Archivos CSV</a></li><li><a href="#doc-capturas-del-sistema">Capturas del sistema</a></li><li><a href="#doc-reportes-generados">Reportes generados</a></li><li><a href="#doc-video-demostrativo">Video demostrativo</a></li></ol></nav>
+        <article class="readme">
+<p><strong>Blackboard</strong> es una aplicación académica desarrollada en Java y JavaFX para gestionar estudiantes, actividades, entregas, cálculos de calificaciones, consultas y reportes. El sistema carga datos desde archivos CSV, los procesa mediante estructuras de datos personalizadas y permite usar la misma lógica desde consola o desde una interfaz gráfica de escritorio.</p>
+<hr>
+<h3 id="doc-descripcion">Descripción</h3>
+<p>El proyecto simula un libro de calificaciones tipo Blackboard. La aplicación permite registrar actividades, consultar entregas, detectar casos académicos específicos y generar reportes personalizados en formato CSV o TXT.</p>
+<p>La solución no usa base de datos. Los datos principales se leen desde archivos CSV ubicados en <code>app/</code>, y el procesamiento se realiza en memoria con listas compuestas, nodos genéricos, comparadores y evaluación de fórmulas en notación posfija.</p>
+<hr>
+<h3 id="doc-contexto-academico">Contexto académico</h3>
+<p>Este proyecto fue desarrollado como entrega académica para la materia de Estructura de Datos. La implementación aplica conceptos de programación orientada a objetos, manejo de archivos y estructuras de datos propias.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Implementación en Blackboard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplicación de escritorio</td>
+<td>Interfaz JavaFX con módulos de consultas, reportes y creación de actividades.</td>
+</tr>
+<tr>
+<td>Modo consola</td>
+<td>Menús textuales para ejecutar consultas, crear actividades y generar reportes.</td>
+</tr>
+<tr>
+<td>Estructura personalizada</td>
+<td><code>ListaCompuesta</code> y <code>NodoCompuesto</code> para relacionar estudiantes, actividades y entregas.</td>
+</tr>
+<tr>
+<td>Manejo de archivos</td>
+<td>Carga de estudiantes, actividades, entregas y cálculos desde CSV.</td>
+</tr>
+<tr>
+<td>Consultas académicas</td>
+<td>Búsquedas y filtros sobre entregas, actividades, estudiantes y cálculos.</td>
+</tr>
+<tr>
+<td>Ordenamiento</td>
+<td>Comparadores personalizados mediante <code>Comparator</code>.</td>
+</tr>
+<tr>
+<td>Cálculos de notas</td>
+<td>Evaluación de fórmulas en notación posfija usando pila.</td>
+</tr>
+<tr>
+<td>Reportes</td>
+<td>Tabla personalizada exportable a CSV o TXT.</td>
+</tr>
+<tr>
+<td>Gestión de dependencias</td>
+<td>Maven con JavaFX como dependencia principal.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-integrantes">Integrantes</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Integrante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Karel González</td>
+</tr>
+<tr>
+<td>Justin Soledispa</td>
+</tr>
+<tr>
+<td>Juan Diego Sotomayor</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-distribucion-modular">Distribución modular</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo</td>
+<td>Representa estudiantes, actividades, entregas y cálculos.</td>
+</tr>
+<tr>
+<td>Carga de datos</td>
+<td>Lee archivos CSV y construye las estructuras en memoria.</td>
+</tr>
+<tr>
+<td>Estructuras de datos</td>
+<td>Implementa listas compuestas y nodos genéricos.</td>
+</tr>
+<tr>
+<td>Consultas</td>
+<td>Ejecuta filtros y búsquedas sobre actividades, entregas y estudiantes.</td>
+</tr>
+<tr>
+<td>Cálculos</td>
+<td>Evalúa fórmulas de calificación en notación posfija.</td>
+</tr>
+<tr>
+<td>Reportes</td>
+<td>Genera tablas de calificaciones y exporta resultados.</td>
+</tr>
+<tr>
+<td>Comparadores</td>
+<td>Ordena actividades, entregas y estudiantes según distintos criterios.</td>
+</tr>
+<tr>
+<td>Interfaz gráfica</td>
+<td>Presenta los módulos principales en JavaFX.</td>
+</tr>
+<tr>
+<td>Consola</td>
+<td>Permite operar el sistema desde menús textuales.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-flujo-general-del-sistema">Flujo general del sistema</h3>
+<ol>
+<li>El usuario ejecuta la clase principal <code>proyecto.Main</code>.</li>
+<li>El sistema permite elegir entre modo consola o modo gráfico.</li>
+<li>Se cargan los archivos <code>estudiantes.csv</code>, <code>actividades.csv</code>, <code>entregas.csv</code> y <code>calculos.csv</code>.</li>
+<li><code>CargadorDatos</code> crea las estructuras principales en memoria.</li>
+<li>Las entregas se asocian tanto a estudiantes como a actividades.</li>
+<li>El usuario ejecuta consultas académicas desde consola o JavaFX.</li>
+<li>El usuario puede registrar nuevas actividades, que se guardan en <code>actividades.csv</code>.</li>
+<li>El módulo de reportes permite seleccionar actividades y cálculos.</li>
+<li>El sistema calcula las notas y muestra una tabla por estudiante.</li>
+<li>El reporte puede exportarse en formato CSV o TXT.</li>
+</ol>
+<hr>
+<h3 id="doc-funcionalidades-principales">Funcionalidades principales</h3>
+<ul>
+<li>Carga de estudiantes desde CSV.</li>
+<li>Carga de actividades académicas desde CSV.</li>
+<li>Carga y asociación de entregas por estudiante y actividad.</li>
+<li>Carga de cálculos de calificación.</li>
+<li>Evaluación de fórmulas en notación posfija.</li>
+<li>Consultas sobre actividades vencidas, entregas incompletas, calificaciones y estudiantes.</li>
+<li>Detección de cálculos que no pueden ejecutarse por falta de notas.</li>
+<li>Ordenamiento de estudiantes según un cálculo definido.</li>
+<li>Creación manual de actividades desde consola o JavaFX.</li>
+<li>Generación de reportes personalizados.</li>
+<li>Exportación de reportes a CSV o TXT.</li>
+</ul>
+<hr>
+<h3 id="doc-consultas-disponibles">Consultas disponibles</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Número</th>
+<th>Consulta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Actividades cuya fecha límite ya feneció.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Actividades con entregas incompletas según cantidad de caracteres.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Actividades con calificaciones menores a un valor dado.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Entregas enviadas después de cierta fecha y aún no calificadas.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Estudiantes con porcentaje de entregas mayor a un valor dado.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Estudiantes que no han respondido actividades vencidas.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Estudiantes que tienen la misma nota en dos actividades diferentes.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cálculos que no se pueden ejecutar por falta de calificaciones.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Cálculos que involucran una actividad específica.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Ordenamiento de estudiantes según un cálculo definido.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-stack-tecnologico">Stack tecnológico</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Tecnología usada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lenguaje</td>
+<td>Java 17+</td>
+</tr>
+<tr>
+<td>Interfaz gráfica</td>
+<td>JavaFX</td>
+</tr>
+<tr>
+<td>Gestión de dependencias</td>
+<td>Maven</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>Archivos CSV</td>
+</tr>
+<tr>
+<td>Reportes</td>
+<td>CSV y TXT</td>
+</tr>
+<tr>
+<td>Paradigma</td>
+<td>Programación orientada a objetos</td>
+</tr>
+<tr>
+<td>Estructuras</td>
+<td>Lista compuesta, nodo compuesto y pila</td>
+</tr>
+<tr>
+<td>IDE sugerido</td>
+<td>IntelliJ IDEA</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-archivos-csv">Archivos CSV</h3>
+<p>El sistema espera los archivos CSV en el directorio de ejecución. Con Maven, el directorio correcto es <code>app/</code>.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>estudiantes.csv</code></td>
+<td>Registra id, nombre, apellido, edad y correo de cada estudiante.</td>
+</tr>
+<tr>
+<td><code>actividades.csv</code></td>
+<td>Registra id, nombre, fecha límite y tipo de actividad.</td>
+</tr>
+<tr>
+<td><code>entregas.csv</code></td>
+<td>Registra entregas, contenido, calificación, fecha y estado de calificación.</td>
+</tr>
+<tr>
+<td><code>calculos.csv</code></td>
+<td>Registra fórmulas de calificación en notación posfija.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ejemplo de fórmula en <code>calculos.csv</code>:</p>
+<pre><code class="language-csv">C3,Nota Final Curso,Tarea 0.3 * Proyecto 0.3 * + Examen 0.4 * +
+</code></pre>
+<hr>
+<h3 id="doc-capturas-del-sistema">Capturas del sistema</h3>
+<p>Las siguientes capturas se encuentran en la carpeta <code>capturas/</code> y documentan el flujo completo: verificación con Maven, arranque de la aplicación, consultas, creación de actividades, reportes y exportación a CSV.</p>
+<h4 id="doc-configuracion-y-arranque">Configuración y arranque</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Verificación Maven</th>
+<th>Selector de modo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Verificación Maven" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/1.png" loading="lazy" decoding="async"></td>
+<td><img alt="Selector de modo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/2.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El proyecto compila correctamente con Maven y finaliza con <code>BUILD SUCCESS</code>.</td>
+<td>La clase <code>proyecto.Main</code> se ejecuta desde Maven y permite elegir entre modo consola e interfaz gráfica.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-interfaz-grafica">Interfaz gráfica</h4>
+<p><img alt="Pantalla inicial" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/3.png" loading="lazy" decoding="async"></p>
+<p>La pantalla inicial carga los datos desde CSV y muestra el menú lateral con acceso a los módulos de consultas, reportes, creación de actividades y salida del sistema.</p>
+<h4 id="doc-consultas">Consultas</h4>
+<p>El módulo de consultas permite ejecutar filtros académicos sobre actividades, entregas, estudiantes y cálculos. En la evidencia se muestran actividades vencidas al <code>2026-06-22</code> y el ordenamiento de estudiantes por el cálculo <code>C1 - Promedio de Tareas</code>.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Actividades vencidas</th>
+<th>Ordenamiento por cálculo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Actividades vencidas" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/4.png" loading="lazy" decoding="async"></td>
+<td><img alt="Ordenamiento por cálculo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/5.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El sistema muestra solo las actividades con fecha límite anterior a la fecha actual de referencia.</td>
+<td>Los estudiantes se ordenan de forma descendente según el resultado del cálculo de promedio de tareas.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-creacion-de-actividades">Creación de actividades</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Actividad creada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Actividad creada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/6.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Se registra la actividad <code>A999 - Actividad de Evidencia</code> como tarea con fecha límite futura. La aplicación confirma el registro y guarda la actividad en <code>actividades.csv</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-reportes-y-exportacion">Reportes y exportación</h4>
+<p>El módulo de reportes permite seleccionar actividades y cálculos para construir una tabla de calificaciones por estudiante. En la evidencia se usa la actividad <code>A001 - Tarea 1</code> y el cálculo <code>C1 - Promedio de Tareas</code>.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Reporte generado</th>
+<th>Exportación confirmada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Reporte generado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/7.png" loading="lazy" decoding="async"></td>
+<td><img alt="Exportación confirmada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/8.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>La tabla muestra los estudiantes junto con la nota de la actividad seleccionada y el cálculo generado.</td>
+<td>La aplicación confirma que el archivo CSV fue generado correctamente.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Archivo exportado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Archivo exportado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/9.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>LibreOffice Calc muestra el archivo <code>reporte.csv</code> exportado desde la aplicación, con las columnas <code>Estudiante</code>, <code>A001</code> y <code>C1</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-reportes-generados">Reportes generados</h3>
+<p>El repositorio incluye ejemplos de reportes:</p>
+<pre><code class="language-text">app/reporte_calificaciones.csv
+app/reporte_calificaciones.txt
+csv/reporte_calificaciones.csv
+csv/reporte_calificaciones.txt
+</code></pre>
+<hr>
+<h3 id="doc-video-demostrativo">Video demostrativo</h3>
+<p><a href="https://drive.google.com/file/d/12ZgtqMgI5R5SIOCqYmEzz3WdIHWyEjGh/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Ver video en Google Drive</a></p>
+<hr>
+        </article>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      <a class="pager-prev" href="../../2026-0-base-de-datos-ii/enreach/index.html" rel="prev"><span>← Proyecto anterior</span><strong>ENREACH DATA WAREHOUSE/BI</strong></a>
+      <a class="pager-next" href="../../2026-0-estructura-de-datos/agenda/index.html" rel="next"><span>Siguiente proyecto →</span><strong>Agenda</strong></a>
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Estructura de Datos</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#blackboard">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+</body>
+</html>

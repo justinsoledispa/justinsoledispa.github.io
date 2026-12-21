@@ -22,11 +22,11 @@
   <link rel="stylesheet" href="./sistemas-distribuidos.css">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/18-spatial.css?v=20261221">
-  <link rel="stylesheet" href="../css/07-tecnologias.css?v=20261221">
-  <link rel="stylesheet" href="../css/19-motion.css?v=20261221">
-  <link rel="stylesheet" href="../css/21-enhancements.css?v=20261221">
-  <script src="../js/page-transitions.js?v=20261221"></script>
+  <link rel="stylesheet" href="../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../css/21-enhancements.css?v=202612213">
+  <script src="../js/page-transitions.js?v=202612213"></script>
 </head>
 <body class="pagina-materia materia-estructura-datos">
   <nav class="navbar" aria-label="Navegación principal">
@@ -94,7 +94,7 @@
       </div>
 
       <div class="grid-materias grid-proyectos grid-proyectos-doble">
-        <article id="ferrecontrol" class="tarjeta-materia tarjeta-proyecto tarjeta-proyecto-edd">
+        <article id="ferrecontrol" data-project-url="ferrecontrol/index.html" class="tarjeta-materia tarjeta-proyecto tarjeta-proyecto-edd">
           <img class="thumbnail-proyecto" src="../img/proyectos/ferrecontrol/thumbnail.webp" alt="Vista previa de FerreControl" width="1896" height="862" loading="lazy">
           <div class="materia-header">
             <span class="badge badge-finalizado">Finalizado</span>
@@ -126,17 +126,13 @@
             <li>Docker</li>
             <li>Tailscale</li>
           </ul>
-
-          <a
-            class="boton-ver-proyectos"
-            href="https://github.com/justinsoledispa/ferrecontrol-docker-app"
-            target="_blank"
-            rel="noopener noreferrer">
-            Ver repositorio del equipo
-          </a>
+          <div class="proyecto-acciones">
+            <a class="boton-ver-proyectos boton-proyecto-pagina" href="ferrecontrol/index.html">Ver proyecto</a>
+            <a class="boton-secundario" href="https://github.com/justinsoledispa/ferrecontrol-docker-app" target="_blank" rel="noopener noreferrer">Ver repositorio del equipo</a>
+          </div>
         </article>
 
-        <article id="meshtask" class="tarjeta-materia tarjeta-proyecto tarjeta-proyecto-edd">
+        <article id="meshtask" data-project-url="meshtask/index.html" class="tarjeta-materia tarjeta-proyecto tarjeta-proyecto-edd">
           <img class="thumbnail-proyecto" src="../img/proyectos/meshtask/thumbnail.webp" alt="Vista previa de MeshTask" loading="lazy" width="1400" height="620">
           <div class="materia-header">
             <span class="badge badge-finalizado">Finalizado</span>
@@ -168,14 +164,10 @@
             <li>Kubernetes</li>
             <li>Tailscale</li>
           </ul>
-
-          <a
-            class="boton-ver-proyectos"
-            href="https://github.com/justinsoledispa/meshtask-kubernetes"
-            target="_blank"
-            rel="noopener noreferrer">
-            Ver repositorio del equipo
-          </a>
+          <div class="proyecto-acciones">
+            <a class="boton-ver-proyectos boton-proyecto-pagina" href="meshtask/index.html">Ver proyecto</a>
+            <a class="boton-secundario" href="https://github.com/justinsoledispa/meshtask-kubernetes" target="_blank" rel="noopener noreferrer">Ver repositorio del equipo</a>
+          </div>
         </article>
       </div>
     </section>
@@ -277,7 +269,7 @@
   </footer>
 
   <script src="../script.js"></script>
-  <script type="module" src="../js/spatial.js?v=20261221"></script>
-  <script type="module" src="../js/enhancements.js?v=20261221"></script>
+  <script type="module" src="../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../js/enhancements.js?v=202612213"></script>
 </body>
 </html>

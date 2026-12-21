@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { CSS3DObject, CSS3DRenderer } from '../vendor/three/CSS3DRenderer.js';
-import { director, MOTION, clamp, mix } from './motion.js?v=20261221';
-import { range, ease } from './motion-config.js?v=20261221';
+import { director, MOTION, clamp, mix } from './motion.js?v=202612213';
+import { range, ease } from './motion-config.js?v=202612213';
 
 const cache=new Map();
 const slugify=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
@@ -11,7 +11,7 @@ async function documentAt(url,signal){
   const doc=new DOMParser().parseFromString(await response.text(),'text/html');cache.set(url,doc);return doc;
 }
 function fileFrom(article,url){
-  const title=article.querySelector('h3').textContent.trim(),source=new URL(url);source.hash=article.id||slugify(title);
+  const title=article.querySelector('h3').textContent.trim(),source=article.dataset.projectUrl?new URL(article.dataset.projectUrl,url):new URL(url);if(!article.dataset.projectUrl)source.hash=article.id||slugify(title);
   const image=article.querySelector('img');
   return {title,meta:article.querySelector('.badge')?.textContent.trim()||'Proyecto académico',
     description:article.querySelector('.proyecto-detalle p,p')?.textContent.trim()||'',

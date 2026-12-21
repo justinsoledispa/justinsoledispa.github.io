@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación JavaFX conectada a PostgreSQL mediante JDBC, con carga masiva desde Excel y reportes exportables a PDF.">
+  <title>ATRIUM: Centro de Emprendimiento | Justin Soledispa</title>
+  <link rel="canonical" href="https://justinsoledispa.github.io/2025-2-base-de-datos-i/atrium/">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | Justin Soledispa">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="ATRIUM: Centro de Emprendimiento | Justin Soledispa">
+  <meta property="og:description" content="Aplicación JavaFX conectada a PostgreSQL mediante JDBC, con carga masiva desde Excel y reportes exportables a PDF.">
+  <meta property="og:url" content="https://justinsoledispa.github.io/2025-2-base-de-datos-i/atrium/">
+  <meta property="og:image" content="https://justinsoledispa.github.io/img/proyectos/atrium/thumbnail.webp">
+  <meta property="og:image:alt" content="Vista previa de ATRIUM">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ATRIUM: Centro de Emprendimiento", "description": "Aplicación JavaFX conectada a PostgreSQL mediante JDBC, con carga masiva desde Excel y reportes exportables a PDF.", "url": "https://justinsoledispa.github.io/2025-2-base-de-datos-i/atrium/", "image": "https://justinsoledispa.github.io/img/proyectos/atrium/thumbnail.webp", "programmingLanguage": [], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Base de Datos I", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/jdsotomayor/proyecto_bd1_atrium"}
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../base-datos-i.css">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v=202612213"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="Base de Datos I">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/atrium-centro-de-emprendimiento.md, no este archivo. -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · 2025-2</span>
+        <h1>ATRIUM: Centro de Emprendimiento</h1>
+        <p class="hero-subtitulo"><a href="../index.html">Base de Datos I</a> · Finalizado</p>
+        <p class="hero-descripcion">Aplicación JavaFX conectada a PostgreSQL mediante JDBC, con carga masiva desde Excel y reportes exportables a PDF.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/jdsotomayor/proyecto_bd1_atrium" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
+      </div>
+      <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/atrium/thumbnail.webp" alt="Vista previa de ATRIUM" width="745" height="528"></figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      <div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> Arquitectura Java, conexión con PostgreSQL y generación de PDFs para los reportes.</div>
+      <div class="grid-conceptos proyecto-resumen">
+          <article class="concepto-card"><strong class="concepto-nombre">Problema abordado</strong><p class="concepto-desc">Organizar eventos, emprendimientos, mentorías y reportes de un centro académico sin depender de registros dispersos.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Solución desarrollada</strong><p class="concepto-desc">Aplicación JavaFX conectada a PostgreSQL mediante JDBC, con carga masiva desde Excel y reportes exportables a PDF.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Resultado obtenido</strong><p class="concepto-desc">Sistema académico funcional para consultar, registrar y reportar información del centro de emprendimiento.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs"></ul>
+    </section>
+
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Basado en el README de <a href="https://github.com/jdsotomayor/proyecto_bd1_atrium" target="_blank" rel="noopener noreferrer">jdsotomayor/proyecto_bd1_atrium</a>.</p></div>
+      <div class="readme-layout">
+        <nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol><li><a href="#doc-descripcion">Descripción</a></li><li><a href="#doc-contexto-academico">Contexto académico</a></li><li><a href="#doc-distribucion-del-trabajo">Distribución del trabajo</a></li><li><a href="#doc-flujo-general-del-sistema">Flujo general del sistema</a></li><li><a href="#doc-funcionalidades-principales">Funcionalidades principales</a></li><li><a href="#doc-modelo-relacional">Modelo relacional</a></li><li><a href="#doc-stack-tecnologico">Stack tecnológico</a></li><li><a href="#doc-capturas-del-sistema">Capturas del sistema</a></li><li><a href="#doc-archivo-excel-de-carga">Archivo Excel de carga</a></li><li><a href="#doc-verificacion-del-flujo">Verificación del flujo</a></li><li><a href="#doc-estado-del-proyecto">Estado del proyecto</a></li><li><a href="#doc-autores">Autores</a></li></ol></nav>
+        <article class="readme">
+<p><strong>ATRIUM</strong> es una aplicación de escritorio desarrollada en JavaFX para centralizar la gestión operativa y analítica de un centro de emprendimiento universitario. El sistema permite cargar información desde Excel, registrar eventos, asociar emprendimientos participantes, asignar responsables, consultar reportes por emprendimiento y exportar resultados en PDF.</p>
+<hr>
+<h3 id="doc-descripcion">Descripción</h3>
+<p>El proyecto organiza la información de emprendimientos, miembros, staff, mentorías, actividades, eventos, lugares, facultades y estudios de mercado en una base de datos PostgreSQL normalizada. Desde la interfaz gráfica, el usuario puede importar datos masivos, gestionar nuevos eventos y consultar reportes que resumen tanto el rendimiento individual de un emprendimiento como su estado operativo.</p>
+<p>ATRIUM busca reducir el manejo manual de información, mantener trazabilidad en la participación de los emprendimientos y apoyar la toma de decisiones mediante reportes generados a partir de funciones almacenadas en PostgreSQL.</p>
+<hr>
+<h3 id="doc-contexto-academico">Contexto académico</h3>
+<p>Este proyecto fue desarrollado como entrega académica para la materia de Base de Datos 1. La solución integra modelado relacional, normalización, funciones almacenadas, triggers, vistas, carga de datos y una aplicación Java conectada mediante JDBC.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Implementación en ATRIUM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplicación de escritorio</td>
+<td>Interfaz JavaFX con módulos de carga, gestión de eventos y reportes.</td>
+</tr>
+<tr>
+<td>Base de datos relacional</td>
+<td>PostgreSQL con 19 tablas principales, relaciones N:M y claves foráneas.</td>
+</tr>
+<tr>
+<td>Normalización</td>
+<td>Modelo estructurado en tercera forma normal para reducir redundancia.</td>
+</tr>
+<tr>
+<td>Lógica en base de datos</td>
+<td>Funciones almacenadas para inserciones, reportes y validaciones.</td>
+</tr>
+<tr>
+<td>Triggers</td>
+<td>Bitácora general, validación de mentorías, disponibilidad de lugar y control de coordinador.</td>
+</tr>
+<tr>
+<td>Carga masiva</td>
+<td>Importación desde Excel usando Apache POI y transacciones JDBC.</td>
+</tr>
+<tr>
+<td>Reportes</td>
+<td>Consultas analíticas desde funciones SQL y exportación a PDF con iText.</td>
+</tr>
+<tr>
+<td>Patrón de acceso a datos</td>
+<td>DAOs para encapsular la comunicación entre JavaFX y PostgreSQL.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-distribucion-del-trabajo">Distribución del trabajo</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Integrante</th>
+<th>Rol / módulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daniel Sebastián Gómez</td>
+<td>Diccionario de datos, modelo relacional y bitácora de base de datos.</td>
+</tr>
+<tr>
+<td>Karel González</td>
+<td>Normalización 3FN y lógica de carga masiva desde Excel.</td>
+</tr>
+<tr>
+<td>Justin Soledispa</td>
+<td>Arquitectura Java, conexión a base de datos, UI, PDFs y transacciones.</td>
+</tr>
+<tr>
+<td>Juan Diego Sotomayor</td>
+<td>Modelo relacional, diseño de interfaz e implementación de reportes.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-flujo-general-del-sistema">Flujo general del sistema</h3>
+<ol>
+<li>Se prepara la base <code>centro_emprendimiento</code> en PostgreSQL.</li>
+<li>La estructura relacional, funciones, triggers y vistas quedan disponibles en el esquema <code>public</code>.</li>
+<li>El usuario carga datos desde un archivo Excel con hojas separadas por entidad.</li>
+<li><code>LectorExcel</code> procesa el archivo con Apache POI y ejecuta funciones almacenadas mediante JDBC.</li>
+<li>La aplicación muestra catálogos cargados desde PostgreSQL, como lugares, coordinadores, staff y emprendimientos.</li>
+<li>El usuario registra un evento desde un formulario por pestañas.</li>
+<li>El sistema guarda el evento, asigna un coordinador y registra emprendimientos participantes.</li>
+<li>PostgreSQL mantiene las relaciones en tablas como <code>evento</code>, <code>staff_evento</code> y <code>emprendimiento_evento</code>.</li>
+<li>El módulo de reportes consulta funciones SQL para construir reportes de rendimiento y operación.</li>
+<li>El usuario exporta los reportes a PDF usando iText.</li>
+</ol>
+<hr>
+<h3 id="doc-funcionalidades-principales">Funcionalidades principales</h3>
+<ul>
+<li>Carga masiva de datos desde Excel.</li>
+<li>Validación transaccional durante la importación.</li>
+<li>Gestión de eventos con datos generales, lugar, coordinador y duración.</li>
+<li>Asociación de emprendimientos participantes a eventos.</li>
+<li>Asignación visual de staff, tareas y horas desde la interfaz.</li>
+<li>Registro del coordinador del evento en la base de datos.</li>
+<li>Reporte de rendimiento por emprendimiento.</li>
+<li>Reporte operativo de asistencias y oportunidades.</li>
+<li>Exportación de reportes en PDF.</li>
+<li>Bitácora de operaciones en tablas principales.</li>
+</ul>
+<hr>
+<h3 id="doc-modelo-relacional">Modelo relacional</h3>
+<p>El sistema trabaja con 19 tablas principales para representar el funcionamiento de un centro de emprendimiento:</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>facultad</code></td>
+<td>Registra las facultades académicas asociadas a carreras.</td>
+</tr>
+<tr>
+<td><code>carrera</code></td>
+<td>Almacena carreras vinculadas a una facultad.</td>
+</tr>
+<tr>
+<td><code>persona</code></td>
+<td>Guarda información personal base de miembros, staff, mentores y expositores.</td>
+</tr>
+<tr>
+<td><code>emprendimiento</code></td>
+<td>Contiene los datos principales del emprendimiento: sector, ciudad, estado, etapa, madurez, ventas y presupuesto.</td>
+</tr>
+<tr>
+<td><code>estudio_mercado</code></td>
+<td>Registra información de factibilidad económica, técnica y público objetivo.</td>
+</tr>
+<tr>
+<td><code>miembro</code></td>
+<td>Representa integrantes de los emprendimientos y sus horas semanales.</td>
+</tr>
+<tr>
+<td><code>perfil_academico</code></td>
+<td>Guarda matrícula, GPA, materias aprobadas y carrera del miembro.</td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>Registra personal operativo del centro y su cargo.</td>
+</tr>
+<tr>
+<td><code>mentor</code></td>
+<td>Registra mentores y especialidades.</td>
+</tr>
+<tr>
+<td><code>expositor</code></td>
+<td>Registra expositores para actividades.</td>
+</tr>
+<tr>
+<td><code>lugar</code></td>
+<td>Define ubicaciones disponibles para eventos y actividades.</td>
+</tr>
+<tr>
+<td><code>evento</code></td>
+<td>Almacena eventos con fecha, duración y lugar.</td>
+</tr>
+<tr>
+<td><code>actividad</code></td>
+<td>Registra actividades realizadas por el centro.</td>
+</tr>
+<tr>
+<td><code>mentoria</code></td>
+<td>Registra mentorías asociadas a emprendimientos.</td>
+</tr>
+<tr>
+<td><code>staff_evento</code></td>
+<td>Relaciona staff con eventos y tareas asignadas.</td>
+</tr>
+<tr>
+<td><code>emprendimiento_evento</code></td>
+<td>Relaciona emprendimientos participantes con eventos.</td>
+</tr>
+<tr>
+<td><code>emprendimiento_actividad</code></td>
+<td>Relaciona emprendimientos con actividades.</td>
+</tr>
+<tr>
+<td><code>participacion_miembro</code></td>
+<td>Registra participación de miembros en mentorías.</td>
+</tr>
+<tr>
+<td><code>bitacora</code></td>
+<td>Almacena operaciones registradas por triggers.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-stack-tecnologico">Stack tecnológico</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Tecnología usada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lenguaje</td>
+<td>Java 17+</td>
+</tr>
+<tr>
+<td>Interfaz gráfica</td>
+<td>JavaFX</td>
+</tr>
+<tr>
+<td>Estilos</td>
+<td>CSS externo</td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>Conectividad</td>
+<td>JDBC</td>
+</tr>
+<tr>
+<td>Gestión de dependencias</td>
+<td>Maven</td>
+</tr>
+<tr>
+<td>Lectura de Excel</td>
+<td>Apache POI</td>
+</tr>
+<tr>
+<td>Generación de PDF</td>
+<td>iText</td>
+</tr>
+<tr>
+<td>Patrón de diseño</td>
+<td>DAO + DTO</td>
+</tr>
+<tr>
+<td>Lógica SQL</td>
+<td>Stored functions, triggers, vistas y vistas materializadas</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-capturas-del-sistema">Capturas del sistema</h3>
+<p>Las siguientes capturas se encuentran en la carpeta <code>capturas/</code> y documentan el flujo completo: verificación del proyecto, base vacía, carga desde Excel, persistencia en PostgreSQL, reportes y exportación a PDF.</p>
+<h4 id="doc-preparacion-y-base-de-datos">Preparación y base de datos</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Verificación Maven</th>
+<th>Base vacía antes de la carga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Verificación Maven" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/1.png" loading="lazy" decoding="async"></td>
+<td><img alt="Base vacía antes de la carga" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/2.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El proyecto compila y ejecuta pruebas con Maven sin errores de dependencias.</td>
+<td>PgAdmin4 muestra la base <code>centro_emprendimiento</code> sin datos en tablas principales antes de importar el Excel.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Estructura relacional en PgAdmin4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Estructura relacional en PgAdmin4" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/3.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>La base contiene 19 tablas, funciones de trigger y vistas para consultar datos operativos y analíticos.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-inicio-de-la-aplicacion">Inicio de la aplicación</h4>
+<p><img alt="Pantalla de bienvenida" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/4.png" loading="lazy" decoding="async"></p>
+<p>La pantalla principal presenta la identidad visual de ATRIUM y el menú lateral para acceder a los módulos de gestión de eventos, reportes y carga de datos.</p>
+<h4 id="doc-carga-masiva-desde-excel">Carga masiva desde Excel</h4>
+<p>El módulo de carga permite importar datos desde Excel hacia PostgreSQL. La evidencia muestra el estado inicial, selección del archivo, confirmación de carga y estado final de la base configurada.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Módulo de carga inicial</th>
+<th>Selección del archivo Excel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Módulo de carga inicial" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/5.png" loading="lazy" decoding="async"></td>
+<td><img alt="Selección del archivo Excel" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/6.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>La carga inicial está disponible porque las tablas principales están vacías.</td>
+<td>Se selecciona el archivo <code>Centro de emprendimiento - Separado PARA INSERTAR.xlsx</code>, que contiene hojas separadas por entidad.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Carga exitosa</th>
+<th>Base configurada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Carga exitosa" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/7.png" loading="lazy" decoding="async"></td>
+<td><img alt="Base configurada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/8.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>La aplicación confirma que los datos fueron agregados correctamente.</td>
+<td>El sistema bloquea la carga base y habilita la opción para agregar más datos sin borrar lo anterior.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Datos cargados en PostgreSQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Datos cargados en PostgreSQL" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/9.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>PgAdmin4 evidencia el aumento de registros en entidades como facultad, lugar, persona, staff, emprendimiento y evento después de importar el Excel.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-gestion-de-eventos">Gestión de eventos</h4>
+<p>El registro de eventos se realiza mediante un formulario por pestañas. Primero se capturan los datos generales, luego se asocian emprendimientos participantes y finalmente se registra staff de apoyo desde la interfaz.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Datos generales del evento</th>
+<th>Emprendimientos participantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Datos generales del evento" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/10.png" loading="lazy" decoding="async"></td>
+<td><img alt="Emprendimientos participantes" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/11.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Se registra nombre, descripción, fecha, duración, lugar y coordinador del evento. Los lugares y coordinadores provienen de PostgreSQL.</td>
+<td>Se asignan emprendimientos al evento desde una lista de disponibles hacia una lista de participantes.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Staff adicional</th>
+<th>Evento guardado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Staff adicional" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/12.png" loading="lazy" decoding="async"></td>
+<td><img alt="Evento guardado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/13.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Se agregan tareas y horas para personal de apoyo desde la interfaz.</td>
+<td>La aplicación confirma que el evento fue creado con coordinador y participantes inscritos.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-persistencia-en-postgresql">Persistencia en PostgreSQL</h4>
+<p>Después de guardar el evento, PgAdmin4 permite verificar que la información fue persistida en las tablas correspondientes.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Tabla <code>evento</code></th>
+<th>Tabla <code>staff_evento</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Tabla evento" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/14.png" loading="lazy" decoding="async"></td>
+<td><img alt="Tabla staff_evento" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/15.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>El evento creado desde JavaFX aparece con nuevo <code>id_evento</code>, fecha, duración y lugar.</td>
+<td>Se registra el coordinador asignado al evento mediante la tabla intermedia de staff.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Tabla <code>emprendimiento_evento</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Tabla emprendimiento_evento" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/16.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Los emprendimientos seleccionados quedan relacionados con el evento y la observación <code>Inscrito Inicial</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-reportes-y-exportacion-pdf">Reportes y exportación PDF</h4>
+<p>Los reportes se generan desde funciones almacenadas que consultan vistas materializadas. En las capturas se usa el emprendimiento <strong>HoyoTech</strong> para mostrar datos de rendimiento y estado operativo.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Reporte de rendimiento</th>
+<th>PDF de rendimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Reporte de rendimiento" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/17.png" loading="lazy" decoding="async"></td>
+<td><img alt="PDF de rendimiento" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/18.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Muestra líder académico, factibilidad, ventas, eventos, actividades, mentorías y nivel de madurez.</td>
+<td>El reporte exportado presenta la misma información en formato PDF con diseño institucional.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Reporte operativo</th>
+<th>PDF operativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Reporte operativo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/19.png" loading="lazy" decoding="async"></td>
+<td><img alt="PDF operativo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd1_atrium/main/capturas/20.png" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Resume estado del emprendimiento, últimas interacciones, horas acumuladas y oportunidades no aprovechadas.</td>
+<td>El PDF operativo muestra el desglose de horas, recencia de actividades y estado de asistencia.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-archivo-excel-de-carga">Archivo Excel de carga</h3>
+<p>Para probar el módulo de carga desde la interfaz se utiliza:</p>
+<pre><code class="language-text">xlsx/Centro de emprendimiento - Separado PARA INSERTAR.xlsx
+</code></pre>
+<p>Este archivo contiene hojas con nombres compatibles con el cargador, entre ellas <code>facultad</code>, <code>estudio_mercado</code>, <code>persona</code>, <code>lugar</code>, <code>emprendimiento</code>, <code>carrera</code>, <code>mentor</code>, <code>expositor</code>, <code>staff</code>, <code>miembro</code>, <code>perfil_academico</code>, <code>actividad</code>, <code>evento</code>, <code>staff_evento</code>, <code>emprendimiento_actividad</code>, <code>emprendimiento_evento</code>, <code>mentoria</code> y <code>participacion_miembro</code>.</p>
+<hr>
+<h3 id="doc-verificacion-del-flujo">Verificación del flujo</h3>
+<p>Para comprobar el funcionamiento principal:</p>
+<ol>
+<li>Ejecutar <code>mvn test</code> desde <code>app</code>.</li>
+<li>Verificar en PgAdmin4 que la base exista y tenga el esquema cargado.</li>
+<li>Abrir ATRIUM desde terminal o IntelliJ IDEA.</li>
+<li>Entrar al módulo <code>Carga CSV</code>.</li>
+<li>Importar el archivo <code>xlsx/Centro de emprendimiento - Separado PARA INSERTAR.xlsx</code>.</li>
+<li>Confirmar en PgAdmin4 que las tablas tienen registros.</li>
+<li>Entrar a <code>Gestión Eventos</code>.</li>
+<li>Crear un evento con lugar, coordinador y emprendimientos participantes.</li>
+<li>Verificar en PostgreSQL las tablas <code>evento</code>, <code>staff_evento</code> y <code>emprendimiento_evento</code>.</li>
+<li>Entrar a <code>Reportes</code>.</li>
+<li>Consultar el reporte de rendimiento de <code>HoyoTech</code>.</li>
+<li>Consultar el reporte operativo de <code>HoyoTech</code>.</li>
+<li>Exportar ambos reportes a PDF.</li>
+</ol>
+<hr>
+<h3 id="doc-estado-del-proyecto">Estado del proyecto</h3>
+<p>El proyecto cuenta con un flujo funcional de carga masiva, gestión de eventos, persistencia en PostgreSQL, reportes analíticos y generación de PDFs. Como mejoras futuras se podrían considerar persistir el staff adicional agregado en la pestaña visual, crear un script separado solo para esquema, externalizar credenciales a variables de entorno y agregar pruebas automatizadas para los DAOs.</p>
+<hr>
+<h3 id="doc-autores">Autores</h3>
+<p>Proyecto desarrollado por:</p>
+<ul>
+<li>Daniel Sebastián Gómez</li>
+<li>Karel González</li>
+<li>Justin Soledispa</li>
+<li>Juan Diego Sotomayor</li>
+</ul>
+<hr>
+<p><em>Proyecto académico — Base de Datos 1 · Universidad Espíritu Santo (UEES) · 2025</em></p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      <a class="pager-next" href="../../2026-0-base-de-datos-ii/enreach/index.html" rel="next"><span>Siguiente proyecto →</span><strong>ENREACH DATA WAREHOUSE/BI</strong></a>
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Base de Datos I</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#atrium-centro-de-emprendimiento">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+</body>
+</html>

@@ -22,11 +22,11 @@
   <link rel="stylesheet" href="./base-datos-i.css">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/18-spatial.css?v=20261221">
-  <link rel="stylesheet" href="../css/07-tecnologias.css?v=20261221">
-  <link rel="stylesheet" href="../css/19-motion.css?v=20261221">
-  <link rel="stylesheet" href="../css/21-enhancements.css?v=20261221">
-  <script src="../js/page-transitions.js?v=20261221"></script>
+  <link rel="stylesheet" href="../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../css/21-enhancements.css?v=202612213">
+  <script src="../js/page-transitions.js?v=202612213"></script>
 </head>
 <body>
   <nav class="navbar" aria-label="Navegación principal">
@@ -94,7 +94,7 @@
       </div>
 
       <div class="grid-materias grid-proyectos">
-        <article id="atrium-centro-de-emprendimiento" class="tarjeta-materia tarjeta-proyecto">
+        <article id="atrium-centro-de-emprendimiento" data-project-url="atrium/index.html" class="tarjeta-materia tarjeta-proyecto">
           <img class="thumbnail-proyecto" src="../img/proyectos/atrium/thumbnail.webp" alt="Vista previa de ATRIUM" width="745" height="528" loading="lazy">
           <div class="materia-header">
             <span class="badge badge-finalizado">Finalizado</span>
@@ -119,14 +119,10 @@
               <p>Sistema académico funcional para consultar, registrar y reportar información del centro de emprendimiento.</p>
             </div>
           </div>
-
-          <a
-            class="boton-ver-proyectos"
-            href="https://github.com/juandifrost17/proyecto_bd1_atrium"
-            target="_blank"
-            rel="noopener noreferrer">
-            Ver repositorio del equipo
-          </a>
+          <div class="proyecto-acciones">
+            <a class="boton-ver-proyectos boton-proyecto-pagina" href="atrium/index.html">Ver proyecto</a>
+            <a class="boton-secundario" href="https://github.com/jdsotomayor/proyecto_bd1_atrium" target="_blank" rel="noopener noreferrer">Ver repositorio del equipo</a>
+          </div>
         </article>
       </div>
     </section>
@@ -182,7 +178,7 @@
   </footer>
 
   <script src="../script.js"></script>
-  <script type="module" src="../js/spatial.js?v=20261221"></script>
-  <script type="module" src="../js/enhancements.js?v=20261221"></script>
+  <script type="module" src="../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../js/enhancements.js?v=202612213"></script>
 </body>
 </html>

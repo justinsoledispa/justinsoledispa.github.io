@@ -29,18 +29,41 @@ class Document(HTMLParser):
 
 
 def links(source):
-    return re.findall(r'(?:href|src)=["\']([^"\']+)', source)
+    # La versión de caché (?v=) cambia con tools/bump_version.py; no forma parte del recurso.
+    return [re.sub(r'\?v=[A-Za-z0-9]+$', '', url) for url in re.findall(r'(?:href|src)=["\']([^"\']+)', source)]
 
 
 def articles(source):
     return re.findall(r'<article\b[\s\S]*?</article>', source)
 
 
+# Repositorios de compañeros que cambiaron de dueño en GitHub.
+RENAMED_OWNERS = {'github.com/juandifrost17/': 'github.com/jdsotomayor/'}
+
+
+def renamed(url):
+    for old, new in RENAMED_OWNERS.items():
+        url = url.replace(old, new)
+    return url
+
+
 def comparable_article(article):
+    # Lo que agrega tools/build_projects.py no altera el contenido académico.
+    article = re.sub(r'\s+data-project-url="[^"]+"', '', article)
+    article = re.sub(r'<a class="boton-ver-proyectos boton-proyecto-pagina"[^>]*>.*?</a>', '', article, flags=re.S)
+    article = re.sub(r'<div class="proyecto-acciones">(.*?)</div>', r'\1', article, flags=re.S)
+    article = article.replace('class="boton-secundario" href="https://github.com', 'class="boton-ver-proyectos" href="https://github.com')
+    article = renamed(article)
+    # Enlaces a materias/proyectos: ahora pueden ir a la página del proyecto en vez del anclaje.
+    article = re.sub(r'href="(?:\.\./)?20[^"]*"', 'href=""', article)
+    # Indicador visual del periodo en curso (no es contenido académico).
+    article = re.sub(r'\s+data-current\b', '', article)
+    article = re.sub(r'\s*<span class="tree-period-status">[^<]*</span>', '', article)
     article = re.sub(r'\s+id="[^"]+"', '', article)
     article = re.sub(r'\s+data-portfolio-metric="[^"]+"', '', article)
     article = re.sub(r'>\s+<', '><', article)
     article = re.sub(r'\s+', ' ', article).strip()
+    article = re.sub(r'\s*([<>])\s*', r'\1', article)
     article = article.replace('https://www.linkedin.com/in/justinsoledispa/', 'https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/')
     article = article.replace('>Ver proyectos</a>', '>Página ↗</a>')
     if 'metrica-portafolio' in article:
@@ -90,10 +113,17 @@ for relative, baseline in manifest.items():
             errors.append(f'{relative}: original academic article was altered')
         else:
             preserved += 1
-    missing = set(baseline['links']) - set(doc.links)
+    unversioned = lambda urls: {re.sub(r'\?v=[A-Za-z0-9]+$', '', url) for url in urls}
+    current_links = unversioned(doc.links)
+    missing = unversioned(baseline['links']) - current_links
     for url in missing:
         if url == 'https://www.linkedin.com/in/justinsoledispa/':
             continue  # Replaced by the profile URL requested by the user.
+        if renamed(url) in current_links:
+            continue  # Mismo repositorio con su dueño actual.
+        anchor = re.fullmatch(r'(?:\.\./)?(20[^/]+)/index\.html#(.+)', url)
+        if anchor and f'id="{anchor.group(2)}"' in (ROOT / anchor.group(1) / 'index.html').read_text(encoding='utf-8'):
+            continue  # El enlace ahora va a la página del proyecto; el anclaje sigue existiendo.
         errors.append(f'{relative}: original resource or URL removed: {url}')
     for id_, count in Counter(doc.ids).items():
         if count > 1:
@@ -124,7 +154,7 @@ for module in (ROOT / 'js').glob('*.js'):
 
 # New pages have no Git baseline yet, so validate their structure and local paths
 # without comparing them to previously published content.
-for page in [*ROOT.glob('*.html'), *ROOT.glob('20*/index.html')]:
+for page in [*ROOT.glob('*.html'), *ROOT.glob('20*/index.html'), *ROOT.glob('20*/*/index.html')]:
     relative = page.relative_to(ROOT).as_posix()
     if relative in manifest:
         continue
@@ -152,6 +182,16 @@ for page in [*ROOT.glob('*.html'), *ROOT.glob('20*/index.html')]:
             errors.append(f'{relative}: missing local resource {url}')
         checked += 1
 
+# Cada tarjeta de proyecto enlaza a su página generada.
+project_pages = 0
+for page in ROOT.glob('20*/index.html'):
+    for id_, target in re.findall(r'<article id="([^"]+)"[^>]*\sdata-project-url="([^"]+)"', page.read_text(encoding='utf-8')):
+        project_pages += 1
+        if not (page.parent / target).resolve().exists():
+            errors.append(f'{page.parent.name}/index.html: el proyecto {id_} no tiene página ({target}); ejecuta tools/build_projects.py')
+    for id_ in re.findall(r'<article id="([^"]+)"(?![^>]*data-project-url)[^>]*tarjeta-proyecto', page.read_text(encoding='utf-8')):
+        errors.append(f'{page.parent.name}/index.html: el proyecto {id_} no tiene página; ejecuta tools/build_projects.py')
+
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'PASS: {len(manifest)} baseline pages, {preserved} original articles preserved, {checked} local references valid.')
+print(f'PASS: {len(manifest)} baseline pages, {preserved} original articles preserved, {project_pages} project pages, {checked} local references valid.')

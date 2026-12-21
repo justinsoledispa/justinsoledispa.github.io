@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Analizar señales sanitarias y ambientales para explorar riesgos posteriores a eventos de inundación; las estimaciones no son diagnósticos médicos ni cuentan con validación clínica.">
+  <title>AfterRain | Justin Soledispa</title>
+  <link rel="canonical" href="https://justinsoledispa.github.io/2026-2-procesamiento-masivo-de-datos/afterrain/">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | Justin Soledispa">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="AfterRain | Justin Soledispa">
+  <meta property="og:description" content="Analizar señales sanitarias y ambientales para explorar riesgos posteriores a eventos de inundación; las estimaciones no son diagnósticos médicos ni cuentan con validación clínica.">
+  <meta property="og:url" content="https://justinsoledispa.github.io/2026-2-procesamiento-masivo-de-datos/afterrain/">
+  <meta property="og:image" content="https://justinsoledispa.github.io/img/proyectos/afterrain/thumbnail.webp">
+  <meta property="og:image:alt" content="Captura real del dashboard AfterRain en escritorio">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "AfterRain", "description": "Analizar señales sanitarias y ambientales para explorar riesgos posteriores a eventos de inundación; las estimaciones no son diagnósticos médicos ni cuentan con validación clínica.", "url": "https://justinsoledispa.github.io/2026-2-procesamiento-masivo-de-datos/afterrain/", "image": "https://justinsoledispa.github.io/img/proyectos/afterrain/thumbnail.webp", "programmingLanguage": ["Python", "Apache Spark", "Spark MLlib", "Apache Kafka", "Hadoop / HDFS", "Docker", "Streamlit", "Plotly", "Parquet"], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Procesamiento Masivo de Datos", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/josehidalgoc-cpu/PMD---Data-Engineering"}
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v=202612213"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="Procesamiento Masivo de Datos">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/afterrain.md, no este archivo. -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · 2026-2</span>
+        <h1>AfterRain</h1>
+        <p class="hero-subtitulo"><a href="../index.html">Procesamiento Masivo de Datos</a> · Prototipo académico · experimental</p>
+        <p class="hero-descripcion">Analizar señales sanitarias y ambientales para explorar riesgos posteriores a eventos de inundación; las estimaciones no son diagnósticos médicos ni cuentan con validación clínica.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
+      </div>
+      <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/afterrain/thumbnail.webp" alt="Captura real del dashboard AfterRain en escritorio" width="1400" height="972"></figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      <div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> Desarrollo e integración del componente de machine learning con Random Forest y Gradient-Boosted Trees (Spark MLlib), evaluación temporal y preparación de salidas para el flujo de streaming. También desarrollé el dashboard en Streamlit y Plotly para explorar mapas, rankings y series.</div>
+      <div class="grid-conceptos proyecto-resumen">
+          <article class="concepto-card"><strong class="concepto-nombre">Problema abordado</strong><p class="concepto-desc">Analizar señales sanitarias y ambientales para explorar riesgos posteriores a eventos de inundación; las estimaciones no son diagnósticos médicos ni cuentan con validación clínica.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Arquitectura del equipo</strong><p class="concepto-desc">El flujo general integra extracción y procesamiento con Spark, almacenamiento HDFS en Parquet, mensajería Kafka y consumo mediante streaming y dashboard. La infraestructura distribuida corresponde al trabajo colectivo.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Alcance</strong><p class="concepto-desc">Visualización de predicciones experimentales para dengue y leptospirosis en horizontes semanales. Los resultados se presentan como apoyo exploratorio y no como recomendación clínica.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs"><li><a href="../../proyectos.html?tech=Python#por-tecnologia">Python</a></li><li><a href="../../proyectos.html?tech=Apache%20Spark#por-tecnologia">Apache Spark</a></li><li><a href="../../proyectos.html?tech=Spark%20MLlib#por-tecnologia">Spark MLlib</a></li><li><a href="../../proyectos.html?tech=Apache%20Kafka#por-tecnologia">Apache Kafka</a></li><li><a href="../../proyectos.html?tech=Hadoop%20%2F%20HDFS#por-tecnologia">Hadoop / HDFS</a></li><li><a href="../../proyectos.html?tech=Docker#por-tecnologia">Docker</a></li><li><a href="../../proyectos.html?tech=Streamlit#por-tecnologia">Streamlit</a></li><li><a href="../../proyectos.html?tech=Plotly#por-tecnologia">Plotly</a></li><li><a href="../../proyectos.html?tech=Parquet#por-tecnologia">Parquet</a></li></ul>
+    </section>
+
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Basado en el README de <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering" target="_blank" rel="noopener noreferrer">josehidalgoc-cpu/PMD---Data-Engineering</a>.</p></div>
+      <div class="readme-layout">
+        
+        <article class="readme">
+<p>Integración del trabajo de <strong>José Luis (Data Engineering)</strong> y <strong>Justin (ML, streaming y dashboard)</strong> sobre el historial oficial de <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering" target="_blank" rel="noopener noreferrer">PMD---Data-Engineering</a>. Unidad: provincia × semana epidemiológica; dengue y leptospirosis, horizontes de 2, 3 y 4 semanas.</p>
+<h3 id="doc-flujo-y-persistencia">Flujo y persistencia</h3>
+<pre><code class="language-mermaid">flowchart LR
+  R[Fuentes versionadas: MSP, CHIRPS, ERA5, SAR, población] --&gt; B[Extracción y batch Spark]
+  B --&gt; H[HDFS: Parquet provincial semanal]
+  H --&gt; M[MLlib: Random Forest y GBT]
+  H --&gt; P[Replay Kafka: casos-reportados y clima]
+  M --&gt; S[Spark Structured Streaming]
+  P --&gt; S
+  S --&gt; K[Kafka: alertas-riesgo]
+  S --&gt; D[AfterRain: mapa, ranking y series]
+</code></pre>
+<p>Hadoop 3.3.6, Kafka 3.8.0 KRaft, Spark 3.5.3 / Scala 2.12 / Java 17; conector <code>spark-sql-kafka-0-10_2.12:3.5.3</code>. Los datos procesados son Parquet Snappy, particionados por <code>anio</code> y <code>semana_epidemiologica</code>.</p>
+<ul>
+<li><code>/raw</code>: fuentes publicadas; no se vuelven a descargar. Las extracciones anteriores se preservan durante la transición.</li>
+<li><code>/processed/_sources/&lt;huella&gt;</code>: tablas y serie MSP con control de calidad; no sobrescriben los CSV fuente.</li>
+<li><code>/processed/historico-semanal-versiones/&lt;huella&gt;</code>: versiones del histórico; la ruta contractual <code>/processed/historico-semanal</code> expone el histórico activo. Se archiva el histórico anterior.</li>
+<li><code>/processed/_metadata</code>: manifiestos, nulos, cobertura provincial/semanal y validación.</li>
+<li><code>/models/real-a08ba63-&lt;huellas&gt;</code>: modelos y manifiesto. La huella depende de datos y código; los antiguos <code>real-a08ba63-v1</code> se conservan y no se seleccionan automáticamente.</li>
+<li><code>outputs/</code>, <code>models/</code>, <code>.ivy2/</code>, checkpoints y SQLite son regenerables e ignorados por Git. Estados y checkpoints se separan por versión y modo.</li>
+</ul>
+<h3 id="doc-datos-y-limites">Datos y límites</h3>
+<p>El commit oficial <code>a08ba63</code> incluye 378 PDF MSP, series/tablas extraídas, CHIRPS, Open-Meteo, Sentinel-1, población y cartografía de las 24 provincias. La <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/blob/main/docs/evidencias/fuentes-repositorio.json" target="_blank" rel="noopener noreferrer">auditoría de fuentes</a> registra hashes, cobertura, columnas y nulos. Los originales de <code>data/</code> se conservan sin modificaciones.</p>
+<p>Open-Meteo aporta 61.488 filas diarias, sin nulos climáticos (2019-12-01–2026-12-05), muestreadas en una capital por provincia. Sentinel-1 aporta 8.688 filas semanales: 7.378 porcentajes y 1.310 nulos; solo se aceptan valores con cobertura ≥60%. <strong>Su denominador es el área observada elegible, no el área provincial completa.</strong> El modelo lo denomina <code>agua_estancada_area_elegible_pct_t</code>; no se declara cumplida la variable provincial exacta del enunciado. Ver la <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/blob/main/contratos/ADENDA_FUENTES_REALES.md" target="_blank" rel="noopener noreferrer">aclaración contractual</a>.</p>
+<p>Los incrementos de casos proceden de tablas reconciliadas y gráficos calibrados de los PDF existentes. Huecos y revisiones negativas permanecen nulos. HTTP Last-Modified no se acepta como publicación: las fechas de disponibilidad desconocidas permanecen nulas. Calendario: convención domingo–sábado del módulo original, pendiente de verificación oficial completa.</p>
+<p>La evaluación es <strong>retrospectiva</strong>, incluye clima/SAR contemporáneos observados hasta la semana de origen y usa una referencia poblacional 2022 constante. No demuestra operación histórica as-of; la máscara JRC de agua permanente tampoco es una versión histórica de cada origen. <code>as_of</code> excluye valores con disponibilidad desconocida o futura.</p>
+<p>RF y GBT se comparan en 2024, entrenando con objetivos anteriores; el ganador se reajusta con objetivos hasta 2024 y se evalúa una sola vez en 2025–2026. Se purgan etiquetas que alcancen el primer origen de validación/test; imputadores ajustados dentro de cada corte. Recall es prioritario porque omitir brotes impide priorizar intervención, pero se reportan también precisión, F1, AUC y matrices de confusión. Scores y niveles son experimentales, sin calibración sanitaria.</p>
+<h3 id="doc-pruebas-y-entrega">Pruebas y entrega</h3>
+<pre><code class="language-bash">docker compose --profile tests run --build --rm tests
+</code></pre>
+<p>La suite de pruebas se ejecuta en una imagen aislada basada en el runtime Spark del proyecto. Los filtros, mapa, ranking y series se validan adicionalmente con Streamlit AppTest y navegador. <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/blob/main/docs/AUDITORIA_FINAL.md" target="_blank" rel="noopener noreferrer">Auditoría final</a>, <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/blob/main/docs/INFORME_INTEGRACION_FINAL.md" target="_blank" rel="noopener noreferrer">integración</a>, <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/blob/main/docs/GUIA_DEMOSTRACION.md" target="_blank" rel="noopener noreferrer">demostración</a> y <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/blob/main/docs/enunciado-original.txt" target="_blank" rel="noopener noreferrer">enunciado original</a>.</p>
+<p>Los informes de preintegración conservan el contexto de su fecha; sus afirmaciones sobre fuentes ausentes quedan sustituidas por esta auditoría del repositorio oficial. <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/blob/main/docs/historico/README_Data_Engineering_a08ba63.md" target="_blank" rel="noopener noreferrer">README original de José Luis</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      <a class="pager-prev" href="../../2026-1-analisis-de-algoritmos/propagacion-malware/index.html" rel="prev"><span>← Proyecto anterior</span><strong>Propagación de Malware en un Servidor mediante Grafos</strong></a>
+      <a class="pager-next" href="../../2026-2-desarrollo-de-aplicaciones-web/spare/index.html" rel="next"><span>Siguiente proyecto →</span><strong>SPARE · Sistema de Planificación Académica y Reservas de Espacios</strong></a>
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Procesamiento Masivo de Datos</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#afterrain">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+</body>
+</html>

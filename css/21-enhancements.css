@@ -139,13 +139,13 @@
 
 /* ---------- Periodo en curso ---------- */
 .tree-period-status {
-  padding: .15rem .45rem; border: 1px solid var(--lime); color: var(--lime);
+  padding: .15rem .45rem; border: 1px solid var(--cyan); color: var(--cyan);
   font: 700 .66rem/1.3 var(--font-mono); letter-spacing: .08em;
 }
 .tree-period[data-current] .tree-period-node { animation: current-pulse 2.2s ease-in-out infinite; }
 @keyframes current-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 18%, transparent); }
-  50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--lime) 0%, transparent), 0 0 14px color-mix(in srgb, var(--lime) 55%, transparent); }
+  0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--cyan) 18%, transparent); }
+  50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--cyan) 0%, transparent), 0 0 14px color-mix(in srgb, var(--cyan) 55%, transparent); }
 }
 
 /* ---------- Aparición de tarjetas ligada al scroll (solo CSS) ---------- */
@@ -182,3 +182,10 @@
   .thumbnail-proyecto, .tarjeta-materia:hover .thumbnail-proyecto { transition: none; transform: none; }
   ::view-transition-group(subject-title) { animation: none; }
 }
+
+/* ---------- Acciones de la tarjeta de proyecto (Ver proyecto / Repositorio) ---------- */
+.proyecto-acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-top: .25rem; }
+.proyecto-acciones > a { margin: 0; }
+/* Enlaces internos: flecha de avance en vez de la de enlace externo (↗). */
+.boton-proyecto-pagina::after,
+.hero-acciones a.boton-ver-proyectos[href^="#"]::after { content: "→"; }

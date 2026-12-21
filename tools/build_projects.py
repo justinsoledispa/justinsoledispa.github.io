@@ -1,0 +1,619 @@
+"""Genera una página por proyecto a partir de su README en GitHub.
+
+Uso (desde la raíz del repositorio, con las dependencias de tools/requirements.txt):
+    py tools/build_projects.py            descarga los README y genera las páginas
+    py tools/build_projects.py --offline  usa solo la caché local (tools/.cache)
+
+Fuente de verdad: los <article class="... tarjeta-proyecto"> de cada página de
+materia. De ahí se leen título, miniatura, tecnologías, aporte y repositorio.
+
+Contenido editable a mano: content/proyectos/<id>.md (nunca se sobrescribe).
+    ---
+    resumen: Texto para la cabecera y la meta description
+    aporte: Sobrescribe "Mi aporte"
+    carpeta: nombre corto de la carpeta/URL (por defecto, el id de la tarjeta)
+    ocultar_secciones: [Licencia, Autores]
+    usar_readme: false
+    ---
+    Markdown opcional que reemplaza al README.
+
+Genera <periodo>-<materia>/<id>/index.html, agrega el botón "Ver proyecto" en
+las tarjetas, actualiza enlaces del inicio y reescribe sitemap.xml.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import sys
+import unicodedata
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+try:
+    import markdown
+    import nh3
+except ImportError:  # pragma: no cover - mensaje para quien lo ejecuta
+    raise SystemExit('Faltan dependencias: py -m pip install -r tools/requirements.txt')
+
+ROOT = Path(os.path.abspath(__file__)).parents[1]
+CACHE = ROOT / 'tools' / '.cache' / 'readmes'
+CONTENT = ROOT / 'content' / 'proyectos'
+BASE = 'https://justinsoledispa.github.io/'
+AUTHOR = 'Justin Soledispa'
+LINKEDIN = 'https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/'
+
+# Secciones del README que sobran en un portafolio (se comparan sin tildes ni mayúsculas).
+SECCIONES_EXCLUIDAS = [
+    'instalacion', 'installation', 'setup', 'requisitos', 'prerrequisitos', 'como ejecutar',
+    'getting started', 'uso local', 'ejecucion', 'arranque', 'desarrollo local',
+    'variables de entorno', 'usuarios demo', 'estructura del repositorio', 'estructura del proyecto',
+    'verificacion obligatoria', 'clonar el repositorio', 'contributing', 'code of conduct',
+    'security vulnerabilities', 'license', 'licencia',
+]
+BADGE = re.compile(r'shields\.io|badge\.svg|/workflows/|badgen\.net|img\.shields', re.I)
+
+warnings: list[str] = []
+
+
+def warn(message: str) -> None:
+    warnings.append(message)
+    print(f'  ! {message}')
+
+
+def plain(value: str) -> str:
+    value = unicodedata.normalize('NFD', value)
+    return ''.join(c for c in value if unicodedata.category(c) != 'Mn').lower()
+
+
+def strip_tags(value: str) -> str:
+    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', value))).strip()
+
+
+def slugify(value: str) -> str:
+    return re.sub(r'[^a-z0-9]+', '-', plain(value)).strip('-') or 'seccion'
+
+
+def esc(value: str) -> str:
+    return html.escape(value, quote=True)
+
+
+# ---------------------------------------------------------------------------
+# Lectura del sitio
+# ---------------------------------------------------------------------------
+
+def read(path: Path) -> str:
+    return path.read_text(encoding='utf-8')
+
+
+def write(path: Path, text: str) -> bool:
+    if path.exists() and read(path) == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf-8', newline='')
+    return True
+
+
+def site_version() -> str:
+    match = re.search(r'\?v=([A-Za-z0-9]+)', read(ROOT / 'index.html'))
+    return match.group(1) if match else '1'
+
+
+def subjects() -> list[dict]:
+    """Materias en el orden de proyectos.html (cronológico)."""
+    source = read(ROOT / 'proyectos.html')
+    result = []
+    for card in re.findall(r'<article class="tarjeta-materia"[^>]*>.*?</article>', source, re.S):
+        folder = re.search(r'href="(20[^"/]+)/index\.html"', card).group(1)
+        result.append({
+            'folder': folder,
+            'name': strip_tags(re.search(r'<h3>(.*?)</h3>', card, re.S).group(1)),
+            'period': strip_tags(re.search(r'<span class="semestre">(.*?)</span>', card, re.S).group(1)),
+        })
+    return result
+
+
+def projects_of(subject: dict) -> list[dict]:
+    page = ROOT / subject['folder'] / 'index.html'
+    source = read(page)
+    found = []
+    for match in re.finditer(r'<article id="([^"]+)"([^>]*class="[^"]*tarjeta-proyecto[^"]*"[^>]*)>(.*?)</article>', source, re.S):
+        id_, body = match.group(1), match.group(3)
+        img = re.search(r'<img[^>]*class="thumbnail-proyecto"[^>]*>', body)
+        attr = lambda tag, name: (re.search(rf'\s{name}="([^"]*)"', tag) or [None, ''])[1] if tag else ''
+        details = [(strip_tags(h), p.strip()) for h, p in re.findall(r'<div>\s*<h4>(.*?)</h4>\s*<p>(.*?)</p>\s*</div>', body, re.S)]
+        repo = re.search(r'href="(https://github\.com/[^"/]+/[^"/#?]+)"', body)
+        aporte = next((p for h, p in details if 'aporte' in plain(h) or 'contribucion' in plain(h)), '')
+        found.append({
+            'id': id_,
+            'slug': front_matter(CONTENT / f'{id_}.md')[0].get('carpeta') or id_,
+            'subject': subject,
+            'title': strip_tags(re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S).group(1)),
+            'status': strip_tags((re.search(r'<span class="badge[^"]*">(.*?)</span>', body, re.S) or [None, ''])[1]),
+            'image': attr(img.group(0) if img else None, 'src').removeprefix('../'),
+            'image_alt': attr(img.group(0) if img else None, 'alt'),
+            'image_w': attr(img.group(0) if img else None, 'width'),
+            'image_h': attr(img.group(0) if img else None, 'height'),
+            'details': [(h, p) for h, p in details if p != aporte],
+            'aporte': aporte,
+            'techs': [strip_tags(t) for t in re.findall(r'<li>(.*?)</li>', (re.search(r'<ul class="lista-tecnologias[^"]*">(.*?)</ul>', body, re.S) or [None, ''])[1], re.S)],
+            'repo': repo.group(1) if repo else '',
+        })
+    return found
+
+
+def front_matter(path: Path) -> tuple[dict, str]:
+    if not path.exists():
+        return {}, ''
+    text = read(path)
+    meta: dict = {}
+    match = re.match(r'---\n(.*?)\n---\n?(.*)', text, re.S)
+    if not match:
+        return {}, text
+    for line in match.group(1).splitlines():
+        if ':' not in line:
+            continue
+        key, value = (part.strip() for part in line.split(':', 1))
+        if value.startswith('[') and value.endswith(']'):
+            meta[key] = [item.strip().strip('"\'') for item in value[1:-1].split(',') if item.strip()]
+        elif value.lower() in ('true', 'false'):
+            meta[key] = value.lower() == 'true'
+        else:
+            meta[key] = value.strip('"\'')
+    return meta, match.group(2).strip()
+
+
+# ---------------------------------------------------------------------------
+# README: descarga, caché y limpieza
+# ---------------------------------------------------------------------------
+
+def github(url: str, raw: bool = False) -> bytes:
+    headers = {'User-Agent': 'portfolio-build-script', 'Accept': 'application/vnd.github.raw' if raw else 'application/vnd.github+json'}
+    if os.environ.get('GITHUB_TOKEN'):
+        headers['Authorization'] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as response:
+        return response.read()
+
+
+def fetch_readme(repo_url: str, offline: bool) -> tuple[str, dict] | None:
+    owner, name = urlsplit(repo_url).path.strip('/').split('/')[:2]
+    key = f'{owner}__{name}'
+    text_path, meta_path = CACHE / f'{key}.md', CACHE / f'{key}.json'
+    if not offline:
+        try:
+            info = json.loads(github(f'https://api.github.com/repos/{owner}/{name}'))
+            readme = github(f'https://api.github.com/repos/{info["full_name"]}/readme', raw=True).decode('utf-8')
+            meta = {'full_name': info['full_name'], 'branch': info['default_branch']}
+            CACHE.mkdir(parents=True, exist_ok=True)
+            # Se guarda con el nombre pedido y con el actual (repos renombrados).
+            for cache_key in {key, info['full_name'].replace('/', '__')}:
+                write(CACHE / f'{cache_key}.md', readme)
+                write(CACHE / f'{cache_key}.json', json.dumps(meta, indent=2) + '\n')
+        except (urllib.error.URLError, KeyError, ValueError) as error:
+            warn(f'No se pudo descargar el README de {owner}/{name} ({error}); se usa la caché si existe.')
+    if text_path.exists() and meta_path.exists():
+        return read(text_path), json.loads(read(meta_path))
+    return None
+
+
+def repair_fences(lines: list[str]) -> list[str]:
+    """Cierra bloques de código que el README dejó abiertos.
+
+    Si dentro de un bloque aparece un separador '---' seguido de un título
+    Markdown, el bloque se olvidó de cerrar: se cierra antes del separador."""
+    out, fence = [], None
+    for index, line in enumerate(lines):
+        if fence and line.strip() == '---':
+            following = next((l for l in lines[index + 1:] if l.strip()), '')
+            if re.match(r'#{1,6}\s', following):
+                out.append(fence)
+                fence = None
+        marker = re.match(r'\s*(`{3,}|~{3,})(.*)$', line)
+        if marker:
+            if fence is None:
+                fence = marker.group(1)
+            elif marker.group(1).startswith(fence) and not marker.group(2).strip():
+                fence = None
+        out.append(line)
+    if fence:
+        out.append(fence)
+    return out
+
+
+def split_sections(lines: list[str]) -> list[tuple[int, str, list[str]]]:
+    """Divide en (nivel, título, líneas), ignorando '#' dentro de bloques de código."""
+    sections, fence = [(0, '', [])], None
+    for line in lines:
+        marker = re.match(r'\s*(`{3,}|~{3,})(.*)$', line)
+        if marker:
+            if fence is None:
+                fence = marker.group(1)
+            elif marker.group(1).startswith(fence) and not marker.group(2).strip():
+                fence = None
+            sections[-1][2].append(line)
+            continue
+        heading = None if fence else re.match(r'(#{1,6})\s+(.*?)\s*#*\s*$', line)
+        if heading:
+            sections.append((len(heading.group(1)), heading.group(2), [line]))
+        else:
+            sections[-1][2].append(line)
+    return sections
+
+
+def clean_markdown(text: str, title: str, hidden: list[str]) -> tuple[str, list[str]]:
+    removed = []
+    lines = text.replace('\r\n', '\n').split('\n')
+    # Cabecera decorativa: bloques <p align>, logos y badges antes del primer contenido.
+    while lines and (not lines[0].strip() or BADGE.search(lines[0]) or re.match(r'\s*</?p[\s>]|\s*<a [^>]*>\s*<img', lines[0])):
+        lines.pop(0)
+    lines = [line for line in lines if not (BADGE.search(line) and re.fullmatch(r'\s*(\[?!\[[^\]]*\]\([^)]*\)\]?(\([^)]*\))?\s*|<a[^>]*>\s*<img[^>]*>\s*</a>\s*)+', line))]
+
+    sections = split_sections(repair_fences(lines))
+    excluded = [plain(item) for item in [*SECCIONES_EXCLUIDAS, *hidden]]
+    kept, skip_level = [], None
+    first_heading = True
+    for level, heading, body in sections:
+        name = plain(re.sub(r'^[^\w¿¡]+', '', heading))
+        if skip_level is not None and level > skip_level:
+            continue
+        skip_level = None
+        if level and first_heading and level == 1:
+            first_heading = False
+            kept.append((0, '', body[1:]))  # el título lo pone la página
+            continue
+        first_heading = first_heading and not level
+        if level and (name == plain(title) or plain(title) in name and len(name) < len(plain(title)) + 12):
+            kept.append((0, '', body[1:]))
+            continue
+        if level and any(name == item or name.startswith(item + ' ') or name.startswith(item) for item in excluded):
+            removed.append(re.sub(r'^[^\w¿¡]+', '', heading).strip())
+            skip_level = level
+            continue
+        kept.append((level, heading, body))
+
+    levels = [level for level, _, _ in kept if level]
+    shift = 3 - min(levels) if levels else 0  # la documentación vive bajo un h2 de la página
+    out = []
+    for level, heading, body in kept:
+        if level:
+            clean_title = re.sub(r'^[^\w¿¡`]+', '', heading).strip()
+            out.append('#' * min(6, level + shift) + ' ' + clean_title)
+            out.extend(body[1:])
+        else:
+            out.extend(body)
+    return '\n'.join(out).strip() + '\n', removed
+
+
+ALLOWED_TAGS = {
+    'a', 'abbr', 'b', 'blockquote', 'br', 'code', 'dd', 'del', 'details', 'div', 'dl', 'dt', 'em',
+    'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'img', 'kbd', 'li', 'ol', 'p', 'pre', 'span', 'strong', 'sub',
+    'summary', 'sup', 'table', 'tbody', 'td', 'tfoot', 'th', 'thead', 'tr', 'ul',
+}
+ALLOWED_ATTRS = {
+    'a': {'href', 'title'}, 'img': {'src', 'alt', 'width', 'height', 'title'},
+    'td': {'colspan', 'rowspan', 'align'}, 'th': {'colspan', 'rowspan', 'align'},
+    'code': {'class'}, 'h3': {'id'}, 'h4': {'id'}, 'h5': {'id'}, 'h6': {'id'},
+}
+
+
+def render_readme(text: str, meta: dict) -> tuple[str, list[tuple[str, str]]]:
+    body = markdown.markdown(text, extensions=['tables', 'fenced_code', 'sane_lists'], output_format='html')
+    body = re.sub(r'<h([12])\b', r'<h3', body)
+    body = re.sub(r'</h([12])>', r'</h3>', body)
+    raw_base = f"https://raw.githubusercontent.com/{meta['full_name']}/{meta['branch']}/"
+    blob_base = f"https://github.com/{meta['full_name']}/blob/{meta['branch']}/"
+
+    def absolute(match: re.Match) -> str:
+        attr, quote, url = match.group(1), match.group(2), html.unescape(match.group(3))
+        if re.match(r'[a-z][a-z0-9+.-]*:|//|#', url, re.I):
+            return match.group(0)
+        base = raw_base if attr == 'src' else blob_base
+        return f'{attr}={quote}{esc(urljoin(base, url.lstrip("./") if url.startswith("./") else url))}{quote}'
+
+    body = re.sub(r'\b(src|href)=(["\'])(.*?)\2', absolute, body)
+    body = nh3.clean(body, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS, link_rel=None,
+                     url_schemes={'http', 'https', 'mailto'})
+
+    toc, used = [], {'inicio', 'resumen', 'documentacion', 'contenido'}
+
+    def heading_id(match: re.Match) -> str:
+        level, inner = match.group(1), match.group(2)
+        base = 'doc-' + slugify(strip_tags(inner))
+        id_, n = base, 2
+        while id_ in used:
+            id_, n = f'{base}-{n}', n + 1
+        used.add(id_)
+        if level == '3' and len(strip_tags(inner)) <= 60:  # un párrafo usado como título no entra al índice
+            toc.append((id_, strip_tags(inner)))
+        return f'<h{level} id="{id_}">{inner}</h{level}>'
+
+    body = re.sub(r'<h([3-6])(?: id="[^"]*")?>(.*?)</h\1>', heading_id, body, flags=re.S)
+    body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener noreferrer"', body)
+
+    def image(match: re.Match) -> str:
+        tag = re.sub(r'\s(width|height)="(?!\d+")[^"]*"', '', match.group(0))
+        return tag[:-1].rstrip('/ ') + ' loading="lazy" decoding="async">'
+
+    body = re.sub(r'<img\b[^>]*>', image, body)
+    body = re.sub(r'<table>', '<div class="readme-tabla"><table>', body).replace('</table>', '</table></div>')
+    return body, toc
+
+
+# ---------------------------------------------------------------------------
+# Plantilla
+# ---------------------------------------------------------------------------
+
+NAV = '''  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="''' + LINKEDIN + '''" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>'''
+
+
+def page(project: dict, previous: dict | None, following: dict | None, version: str) -> str:
+    subject = project['subject']
+    folder = subject['folder']
+    meta, override = front_matter(CONTENT / f"{project['id']}.md")
+    summary = meta.get('resumen') or strip_tags(next((p for h, p in project['details'] if 'solucion' in plain(h)), project['details'][0][1] if project['details'] else project['title']))
+    aporte = meta.get('aporte') or project['aporte']
+    url = f"{BASE}{folder}/{project['slug']}/"
+    image_url = BASE + project['image'] if project['image'] else BASE + 'img/og-cover.jpg'
+
+    readme_html, toc, source_note, removed = '', [], '', []
+    if override:
+        readme_html, toc = render_readme(clean_markdown(override, project['title'], meta.get('ocultar_secciones', []))[0], {'full_name': 'justinsoledispa/justinsoledispa.github.io', 'branch': 'main'})
+        source_note = 'Documentación redactada para este portafolio'
+        if project['repo']:
+            repo_name = urlsplit(project['repo']).path.strip('/')
+            source_note += f' a partir del código de <a href="{esc(project["repo"])}" target="_blank" rel="noopener noreferrer">{esc(repo_name)}</a>'
+        source_note += '.'
+    elif project['repo'] and meta.get('usar_readme', True):
+        fetched = fetch_readme(project['repo'], ARGS.offline)
+        if fetched:
+            text, repo_meta = fetched
+            cleaned, removed = clean_markdown(text, project['title'], meta.get('ocultar_secciones', []))
+            readme_html, toc = render_readme(cleaned, repo_meta)
+            repo_url = f"https://github.com/{repo_meta['full_name']}"
+            source_note = f'Basado en el README de <a href="{esc(repo_url)}" target="_blank" rel="noopener noreferrer">{esc(repo_meta["full_name"])}</a>.'
+            if repo_url.lower() != project['repo'].lower():
+                RENAMES[project['repo']] = repo_url
+                project['repo'] = repo_url
+        else:
+            warn(f"{project['title']}: sin README disponible; la página usa solo el contenido de la tarjeta.")
+    REPORT.append((project['title'], removed, bool(readme_html)))
+
+    subject_css = next((p.name for p in (ROOT / folder).glob('*.css')), None)
+    css = [f'<link rel="stylesheet" href="../../style.css">']
+    if subject_css:
+        css.append(f'<link rel="stylesheet" href="../{subject_css}">')
+    css += [f'<link rel="stylesheet" href="../../css/{name}?v={version}">' for name in ('18-spatial.css', '07-tecnologias.css', '19-motion.css', '21-enhancements.css', '22-proyecto.css')]
+
+    ld = {
+        '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': project['title'], 'description': summary,
+        'url': url, 'image': image_url, 'programmingLanguage': project['techs'],
+        'author': {'@type': 'Person', 'name': AUTHOR, 'url': BASE},
+        'isPartOf': {'@type': 'Course', 'name': subject['name'], 'provider': {'@type': 'CollegeOrUniversity', 'name': 'Universidad de Especialidades Espíritu Santo (UEES)'}},
+    }
+    if project['repo']:
+        ld['codeRepository'] = project['repo']
+
+    details = '\n'.join(
+        f'          <article class="concepto-card"><strong class="concepto-nombre">{esc(h)}</strong><p class="concepto-desc">{p}</p></article>'
+        for h, p in project['details'])
+    techs = ''.join(f'<li><a href="../../proyectos.html?tech={esc(urllib_quote(t))}#por-tecnologia">{esc(t)}</a></li>' for t in project['techs'])
+    toc_html = ''
+    if len(toc) >= 4:
+        toc_html = '<nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol>' + ''.join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc) + '</ol></nav>'
+    pager = []
+    for kind, other, label in (('prev', previous, '← Proyecto anterior'), ('next', following, 'Siguiente proyecto →')):
+        if other:
+            href = f"../../{other['subject']['folder']}/{other['slug']}/index.html"
+            pager.append(f'<a class="pager-{kind}" href="{href}" rel="{kind}"><span>{label}</span><strong>{esc(other["title"])}</strong></a>')
+    repo_button = f'<a class="boton-secundario" href="{esc(project["repo"])}" target="_blank" rel="noopener noreferrer">Repositorio ↗</a>' if project['repo'] else ''
+    image_html = (f'<figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../{esc(project["image"])}" alt="{esc(project["image_alt"])}"'
+                  + (f' width="{project["image_w"]}" height="{project["image_h"]}"' if project['image_w'] else '') + '></figure>') if project['image'] else ''
+    docs = ''
+    if readme_html:
+        docs = f'''
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">{source_note}</p></div>
+      <div class="readme-layout">
+        {toc_html}
+        <article class="readme">
+{readme_html}
+        </article>
+      </div>
+    </section>
+'''
+
+    title = f"{project['title']} | {AUTHOR}"
+    return f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{esc(summary)}">
+  <title>{esc(title)}</title>
+  <link rel="canonical" href="{url}">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | {AUTHOR}">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(summary)}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{image_url}">
+  <meta property="og:image:alt" content="{esc(project['image_alt'] or project['title'])}">
+  <script type="application/ld+json">
+  {json.dumps(ld, ensure_ascii=False)}
+  </script>
+
+  {(chr(10) + '  ').join(css)}
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v={version}"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="{esc(subject['name'])}">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/{project['id']}.md, no este archivo. -->
+{NAV}
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · {esc(subject['period'])}</span>
+        <h1>{esc(project['title'])}</h1>
+        <p class="hero-subtitulo"><a href="../index.html">{esc(subject['name'])}</a>{' · ' + esc(project['status']) if project['status'] else ''}</p>
+        <p class="hero-descripcion">{esc(summary)}</p>
+        <div class="hero-acciones">{'<a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a>' if readme_html else '<a class="boton-ver-proyectos" href="#resumen">Ver resumen</a>'}{repo_button}</div>
+      </div>
+      {image_html}
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      {f'<div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> {aporte}</div>' if aporte else ''}
+      <div class="grid-conceptos proyecto-resumen">
+{details}
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs">{techs}</ul>
+    </section>
+{docs}
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      {(chr(10) + '      ').join(pager)}
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>{esc(subject['name'])}</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#{esc(project['id'])}">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 {AUTHOR}.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v={version}"></script>
+  <script type="module" src="../../js/enhancements.js?v={version}"></script>
+</body>
+</html>
+'''
+
+
+def urllib_quote(value: str) -> str:
+    from urllib.parse import quote
+    return quote(value, safe='')
+
+
+# ---------------------------------------------------------------------------
+# Integración con el resto del sitio
+# ---------------------------------------------------------------------------
+
+def link_cards(subject: dict, projects: list[dict]) -> None:
+    """Agrega 'Ver proyecto →' y data-project-url en las tarjetas de la materia."""
+    path = ROOT / subject['folder'] / 'index.html'
+    source = original = read(path)
+    for project in projects:
+        id_, slug = project['id'], project['slug']
+        pattern = re.compile(rf'(<article id="{re.escape(id_)}")([^>]*>)(.*?)(</article>)', re.S)
+        match = pattern.search(source)
+        head, attrs, body, end = match.groups()
+        if 'data-project-url=' not in attrs:
+            attrs = f' data-project-url="{slug}/index.html"' + attrs
+        if 'boton-proyecto-pagina' not in body:
+            button = f'<a class="boton-ver-proyectos boton-proyecto-pagina" href="{slug}/index.html">Ver proyecto</a>'
+            repo = re.search(r'\s*<a\s+class="boton-ver-proyectos"\s+href="https://github\.com[^>]*>.*?</a>', body, re.S)
+            if repo:
+                repo_html = re.sub(r'>\s+|\s+</a>', lambda m: '>' if m.group(0).startswith('>') else '</a>', ' '.join(repo.group(0).split())).replace('class="boton-ver-proyectos"', 'class="boton-secundario"', 1)
+                body = body[:repo.start()] + f'\n          <div class="proyecto-acciones">\n            {button}\n            {repo_html}\n          </div>\n        ' + body[repo.end():].lstrip()
+            else:
+                body = body.rstrip() + f'\n          <div class="proyecto-acciones">\n            {button}\n          </div>\n        '
+        source = source[:match.start()] + head + attrs + body + end + source[match.end():]
+    if write(path, apply_renames(source)) or source != original:
+        print(f'  tarjetas: {subject["folder"]}/index.html')
+
+
+def apply_renames(source: str) -> str:
+    for old, new in RENAMES.items():
+        source = source.replace(f'href="{old}"', f'href="{new}"')
+    return source
+
+
+def update_site_links(all_projects: list[dict]) -> None:
+    """Enlaces del inicio y de proyectos.html: materia/#id -> materia/id/."""
+    for name in ('index.html', 'proyectos.html', 'logros.html'):
+        path = ROOT / name
+        source = read(path)
+        for project in all_projects:
+            folder, id_ = project['subject']['folder'], project['id']
+            source = source.replace(f'href="{folder}/index.html#{id_}"', f'href="{folder}/{project["slug"]}/index.html"')
+        if write(path, apply_renames(source)):
+            print(f'  enlaces: {name}')
+
+
+def write_sitemap(all_projects: list[dict], subject_list: list[dict]) -> None:
+    urls = [BASE, BASE + 'proyectos.html', BASE + 'logros.html']
+    for subject in subject_list:
+        urls.append(f"{BASE}{subject['folder']}/")
+        urls += [f"{BASE}{subject['folder']}/{p['slug']}/" for p in all_projects if p['subject'] is subject]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    xml += ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n'
+    if write(ROOT / 'sitemap.xml', xml):
+        print('  sitemap.xml')
+
+
+RENAMES: dict[str, str] = {}
+REPORT: list[tuple[str, list[str], bool]] = []
+
+
+def main() -> None:
+    version = site_version()
+    subject_list = subjects()
+    all_projects = [project for subject in subject_list for project in projects_of(subject)]
+    print(f'{len(all_projects)} proyectos en {len(subject_list)} materias.')
+    generated = []
+    for index, project in enumerate(all_projects):
+        previous = all_projects[index - 1] if index else None
+        following = all_projects[index + 1] if index + 1 < len(all_projects) else None
+        out = ROOT / project['subject']['folder'] / project['slug'] / 'index.html'
+        content = page(project, previous, following, version)
+        state = 'actualizada' if write(out, content) else 'sin cambios'
+        generated.append(out)
+        print(f"  {out.relative_to(ROOT).as_posix()} ({state})")
+    for subject in subject_list:
+        link_cards(subject, [p for p in all_projects if p['subject'] is subject])
+    update_site_links(all_projects)
+    write_sitemap(all_projects, subject_list)
+
+    print('\nResumen')
+    for title, removed, has_readme in REPORT:
+        origin = 'README' if has_readme else 'solo tarjeta'
+        print(f"  - {title}: {origin}" + (f"; secciones quitadas: {', '.join(removed)}" if removed else ''))
+    for old, new in RENAMES.items():
+        print(f'  Repositorio renombrado: {old} -> {new}')
+    if warnings:
+        print(f'\n{len(warnings)} aviso(s); revisa los mensajes con "!".')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--offline', action='store_true', help='usar solo la caché de README (sin red)')
+    ARGS = parser.parse_args()
+    sys.stdout.reconfigure(encoding='utf-8')
+    main()

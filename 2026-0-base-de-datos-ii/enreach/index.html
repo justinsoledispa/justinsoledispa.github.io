@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Data Warehouse en PostgreSQL con ETL en Pentaho Spoon, modelo dimensional Kimball, API REST Spring Boot y dashboards React.">
+  <title>ENREACH DATA WAREHOUSE/BI | Justin Soledispa</title>
+  <link rel="canonical" href="https://justinsoledispa.github.io/2026-0-base-de-datos-ii/enreach/">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portafolio académico | Justin Soledispa">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="ENREACH DATA WAREHOUSE/BI | Justin Soledispa">
+  <meta property="og:description" content="Data Warehouse en PostgreSQL con ETL en Pentaho Spoon, modelo dimensional Kimball, API REST Spring Boot y dashboards React.">
+  <meta property="og:url" content="https://justinsoledispa.github.io/2026-0-base-de-datos-ii/enreach/">
+  <meta property="og:image" content="https://justinsoledispa.github.io/img/proyectos/enreach/thumbnail.webp">
+  <meta property="og:image:alt" content="Vista previa de Enreach">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ENREACH DATA WAREHOUSE/BI", "description": "Data Warehouse en PostgreSQL con ETL en Pentaho Spoon, modelo dimensional Kimball, API REST Spring Boot y dashboards React.", "url": "https://justinsoledispa.github.io/2026-0-base-de-datos-ii/enreach/", "image": "https://justinsoledispa.github.io/img/proyectos/enreach/thumbnail.webp", "programmingLanguage": [], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Base de Datos II", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/jdsotomayor/proyecto_bd2_enreach"}
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../base-datos-ii.css">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="../../js/page-transitions.js?v=202612213"></script>
+</head>
+<body class="pagina-materia pagina-proyecto" data-subject="Base de Datos II">
+  <!-- Generado por tools/build_projects.py: edita content/proyectos/enreach-data-warehouse-bi.md, no este archivo. -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="../../index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="navbar-toggle-icon" aria-hidden="true"></span></button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="../../index.html">Inicio</a><a class="activo" href="../../proyectos.html" aria-current="page">Proyectos</a><a href="../../logros.html">Logros</a><a href="../../index.html#contacto">Contacto</a>
+      <a href="https://github.com/justinsoledispa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero hero-materia hero-proyecto">
+    <div class="hero-layout">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta" data-num="00">PROYECTO · 2026-0</span>
+        <h1>ENREACH DATA WAREHOUSE/BI</h1>
+        <p class="hero-subtitulo"><a href="../index.html">Base de Datos II</a> · Finalizado</p>
+        <p class="hero-descripcion">Data Warehouse en PostgreSQL con ETL en Pentaho Spoon, modelo dimensional Kimball, API REST Spring Boot y dashboards React.</p>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/jdsotomayor/proyecto_bd2_enreach" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
+      </div>
+      <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/enreach/thumbnail.webp" alt="Vista previa de Enreach" width="1883" height="935"></figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="resumen" class="seccion-info seccion-amplia" aria-labelledby="titulo-resumen">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="01">RESUMEN</span><h2 id="titulo-resumen">El proyecto en breve</h2></div>
+      <div class="aporte-proyecto aporte-destacado"><strong>Mi aporte:</strong> Desarrollo de la Vista Partner, reportes analíticos, consultas SQL y conexión de datos para el dashboard.</div>
+      <div class="grid-conceptos proyecto-resumen">
+          <article class="concepto-card"><strong class="concepto-nombre">Problema abordado</strong><p class="concepto-desc">Consolidar información operacional de facturación, cobranza, uso de servicios y comportamiento de clientes para análisis BI.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Solución desarrollada</strong><p class="concepto-desc">Data Warehouse en PostgreSQL con ETL en Pentaho Spoon, modelo dimensional Kimball, API REST Spring Boot y dashboards React.</p></article>
+          <article class="concepto-card"><strong class="concepto-nombre">Resultado obtenido</strong><p class="concepto-desc">Tres vistas analíticas para Enreach, partners y clientes con KPIs y reportes de operación, cartera y uso.</p></article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="seccion-info seccion-amplia" aria-labelledby="titulo-tecnologias">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="02">TECNOLOGÍAS</span><h2 id="titulo-tecnologias">Stack</h2><p>Toca una tecnología para ver otros proyectos que la usan.</p></div>
+      <ul class="proyecto-techs"></ul>
+    </section>
+
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Basado en el README de <a href="https://github.com/jdsotomayor/proyecto_bd2_enreach" target="_blank" rel="noopener noreferrer">jdsotomayor/proyecto_bd2_enreach</a>.</p></div>
+      <div class="readme-layout">
+        <nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol><li><a href="#doc-descripcion">Descripción</a></li><li><a href="#doc-flujo-del-proyecto">Flujo del Proyecto</a></li><li><a href="#doc-stack-tecnologico">Stack Tecnológico</a></li><li><a href="#doc-modelo-dimensional">Modelo Dimensional</a></li><li><a href="#doc-cobertura-analitica">Cobertura Analítica</a></li><li><a href="#doc-rutas-de-la-aplicacion">Rutas de la Aplicación</a></li><li><a href="#doc-api-rest">API REST</a></li><li><a href="#doc-capturas-de-pantalla">Capturas de Pantalla</a></li><li><a href="#doc-integrantes">Integrantes</a></li></ol></nav>
+        <article class="readme">
+<blockquote>
+<p>Implementación y consumo de un Data Warehouse para el sistema de telecomunicaciones Enreach (PBX/UCaaS).</p>
+</blockquote>
+<hr>
+<h3 id="doc-descripcion">Descripción</h3>
+<p>Este proyecto diseña, construye y consume un <strong>Data Warehouse</strong> a partir del modelo operacional de Enreach. La información se procesa mediante transformaciones ETL, se carga en un modelo dimensional y se expone en una aplicación web con tres dashboards analíticos: <strong>Vista Enreach</strong>, <strong>Vista Partner</strong> y <strong>Vista Cliente</strong>.</p>
+<p>La solución permite consultar indicadores de facturación, cobranza, uso de servicios, calidad operativa, mensajería, llamadas, vencimientos contractuales y comportamiento de clientes dentro del ecosistema Enreach.</p>
+<hr>
+<h3 id="doc-flujo-del-proyecto">Flujo del Proyecto</h3>
+<pre><code class="language-text">OLTP PostgreSQL
+   ↓
+ETL Pentaho Spoon
+   ↓
+Data Warehouse PostgreSQL
+   ↓
+Funciones SQL analíticas
+   ↓
+API REST Spring Boot
+   ↓
+Frontend React + Vite
+</code></pre>
+<hr>
+<h3 id="doc-stack-tecnologico">Stack Tecnológico</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Capa / Módulo</th>
+<th>Tecnología</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base operacional</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>ETL</td>
+<td>Pentaho Spoon</td>
+</tr>
+<tr>
+<td>Data Warehouse</td>
+<td>PostgreSQL 16 · Modelo dimensional Kimball</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Java 17 · Spring Boot 3.2.4 · Spring Data JPA</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>React 18 · Vite 7 · React Router · Recharts</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-modelo-dimensional">Modelo Dimensional</h3>
+<p><strong>Tablas de hechos:</strong></p>
+<ul>
+<li><code>fact_facturacion</code></li>
+<li><code>fact_llamada</code></li>
+<li><code>fact_mensaje</code></li>
+</ul>
+<p><strong>Dimensiones principales:</strong></p>
+<ul>
+<li><code>dim_tiempo</code></li>
+<li><code>dim_cliente</code></li>
+<li><code>dim_partner</code></li>
+<li><code>dim_plan_producto</code></li>
+<li><code>dim_contrato</code></li>
+<li><code>dim_acuerdo</code></li>
+<li><code>dim_cola</code></li>
+<li><code>dim_usuario</code></li>
+<li><code>dim_grupo</code></li>
+<li><code>dim_estado_pago</code></li>
+</ul>
+<hr>
+<h3 id="doc-cobertura-analitica">Cobertura Analítica</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Vista</th>
+<th>Enfoque</th>
+<th>KPIs</th>
+<th>Reportes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enreach</td>
+<td>Vista ejecutiva global del negocio</td>
+<td>6</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Partner</td>
+<td>Gestión comercial y operativa del canal</td>
+<td>6</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Control operativo del tenant/cliente</td>
+<td>6</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-rutas-de-la-aplicacion">Rutas de la Aplicación</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Landing page de acceso al sistema</td>
+</tr>
+<tr>
+<td><code>/enreach</code></td>
+<td>Dashboard ejecutivo Enreach</td>
+</tr>
+<tr>
+<td><code>/partner/:id</code></td>
+<td>Dashboard analítico por partner</td>
+</tr>
+<tr>
+<td><code>/cliente/:id</code></td>
+<td>Dashboard analítico por cliente</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-api-rest">API REST</h3>
+<p>La API del backend se expone bajo la ruta base:</p>
+<pre><code class="language-text">/api/dashboard
+</code></pre>
+<p>Controladores principales:</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Ruta base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enreach</td>
+<td><code>/api/dashboard/enreach</code></td>
+</tr>
+<tr>
+<td>Partner</td>
+<td><code>/api/dashboard/partner</code></td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td><code>/api/dashboard/cliente</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-capturas-de-pantalla">Capturas de Pantalla</h3>
+<p>Las capturas se encuentran en la carpeta:</p>
+<pre><code class="language-text">screenshots/
+</code></pre>
+<h4 id="doc-landing-page">Landing Page</h4>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Portada principal</th>
+<th>Selección de nivel de análisis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/landing_page1.png" alt="Landing page principal de Enreach Data Warehouse" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/landing_page2.png" alt="Landing page con selección de vista Enreach, Partner y Cliente" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-vista-enreach">Vista Enreach</h4>
+<p>Dashboard ejecutivo para monitorear el comportamiento global del negocio, incluyendo facturación, cobranza, revenue, demanda, llamadas, mensajería y vencimientos de acuerdos.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Dashboard ejecutivo</th>
+<th>Facturación y cobranza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/enreach/1.png" alt="Vista Enreach con KPIs ejecutivos y gráfico de facturación" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/enreach/2.png" alt="Vista Enreach con reporte de facturado vs cobrado" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Tendencia y riesgo financiero</th>
+<th>Revenue por país</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/enreach/3.png" alt="Vista Enreach con tendencia de facturación anual y riesgo financiero" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/enreach/4.png" alt="Vista Enreach con riesgo financiero y revenue por país" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Demanda horaria y canalización</th>
+<th>Salud de mensajería</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/enreach/5.png" alt="Vista Enreach con demanda horaria y canalización de llamadas" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/enreach/6.png" alt="Vista Enreach con salud de mensajería" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Detalle granular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/enreach/7.png" alt="Vista Enreach con detalle granular, scorecard y vencimientos de acuerdos" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-vista-partner">Vista Partner</h4>
+<p>Dashboard orientado al análisis de cada partner, con indicadores de facturación, cobranza, cartera, uso contratado, crecimiento de clientes, llamadas, mensajería y vencimientos de contratos.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Dashboard del partner</th>
+<th>Selector de partner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/partner/1.png" alt="Vista Partner con KPIs y reporte de facturación por cliente" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/partner/2.png" alt="Vista Partner con selector desplegable de partners" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Facturación por cliente</th>
+<th>Aging de cartera y uso del plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/partner/3.png" alt="Vista Partner con facturado vs cobrado por cliente" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/partner/4.png" alt="Vista Partner con aging de cartera y uso real vs plan" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Crecimiento, llamadas y mensajería</th>
+<th>Calidad de mensajería</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/partner/5.png" alt="Vista Partner con crecimiento de clientes, deterioro de llamadas y calidad de mensajería" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/partner/6.png" alt="Vista Partner con gráfico de calidad de mensajería" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Mesa operativa</th>
+<th>Vencimientos de contratos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/partner/7.png" alt="Vista Partner con mesa operativa de clientes" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/partner/8.png" alt="Vista Partner con tabla de vencimientos de contratos" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="doc-vista-cliente">Vista Cliente</h4>
+<p>Dashboard para analizar un cliente específico, con métricas de comunicación, costos, capacidad, saturación horaria, embudo de contacto, estado de pagos, colaboración y usuarios con mayor no contestación.</p>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Dashboard del cliente</th>
+<th>Selector de cliente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/cliente/1.png" alt="Vista Cliente con KPIs y tendencia de comunicaciones" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/cliente/2.png" alt="Vista Cliente con selector desplegable de clientes" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Tendencias y costos</th>
+<th>Capacidad y saturación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/cliente/3.png" alt="Vista Cliente con tendencia de comunicaciones y costo por interacción" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/cliente/4.png" alt="Vista Cliente con uso vs capacidad y saturación horaria" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Embudo de contacto</th>
+<th>Estado de pagos y colaboración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/cliente/5.png" alt="Vista Cliente con saturación horaria y embudo de contacto por filial" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/cliente/6.png" alt="Vista Cliente con estado de pagos, grupos de colaboración y usuarios no contestación" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Usuarios con mayor no contestación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://raw.githubusercontent.com/jdsotomayor/proyecto_bd2_enreach/main/screenshots/cliente/7.png" alt="Vista Cliente con usuarios con mayor no contestación" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="doc-integrantes">Integrantes</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Integrante</th>
+<th>Rol / Módulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Karel González</td>
+<td>Vista Enreach</td>
+</tr>
+<tr>
+<td>Justin Soledispa</td>
+<td>Vista Partner</td>
+</tr>
+<tr>
+<td>Juan Diego Sotomayor</td>
+<td>Vista Cliente</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p><em>Proyecto académico — Base de Datos 2 · Universidad Espíritu Santo (UEES) · 2026</em></p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+      <a class="pager-prev" href="../../2025-2-base-de-datos-i/atrium/index.html" rel="prev"><span>← Proyecto anterior</span><strong>ATRIUM: Centro de Emprendimiento</strong></a>
+      <a class="pager-next" href="../../2026-0-estructura-de-datos/blackboard/index.html" rel="next"><span>Siguiente proyecto →</span><strong>Blackboard</strong></a>
+    </nav>
+
+    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
+      <div class="panel-info panel-contacto">
+        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
+        <h2>Base de Datos II</h2>
+        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
+        <a class="boton-contacto" href="../index.html#enreach-data-warehouse-bi">← Volver a la materia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="../../script.js"></script>
+  <script type="module" src="../../js/spatial.js?v=202612213"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+</body>
+</html>
