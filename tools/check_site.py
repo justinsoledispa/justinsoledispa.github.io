@@ -109,7 +109,8 @@ for relative, baseline in manifest.items():
         if parsed.scheme or parsed.netloc or not parsed.path:
             continue
         target = (ROOT / unquote(parsed.path.lstrip('/'))) if parsed.path.startswith('/') else page.parent / unquote(parsed.path)
-        if not target.exists():
+        # resolve() normaliza '..' y evita falsos negativos con rutas largas en Windows.
+        if not target.resolve().exists():
             errors.append(f'{relative}: missing local resource {url}')
         checked += 1
 
@@ -118,7 +119,7 @@ for module in (ROOT / 'js').glob('*.js'):
     for path in re.findall(r'(?:from\s*|import\()["\']([^"\']+)', source):
         # Browser cache-busting query strings do not form part of the local filename.
         local_path = urlsplit(path).path
-        if path.startswith('.') and not (module.parent / local_path).exists():
+        if path.startswith('.') and not (module.parent / local_path).resolve().exists():
             errors.append(f'{module.name}: missing import {path}')
 
 # New pages have no Git baseline yet, so validate their structure and local paths
@@ -146,7 +147,8 @@ for page in [*ROOT.glob('*.html'), *ROOT.glob('20*/index.html')]:
         if parsed.scheme or parsed.netloc or not parsed.path:
             continue
         target = (ROOT / unquote(parsed.path.lstrip('/'))) if parsed.path.startswith('/') else page.parent / unquote(parsed.path)
-        if not target.exists():
+        # resolve() normaliza '..' y evita falsos negativos con rutas largas en Windows.
+        if not target.resolve().exists():
             errors.append(f'{relative}: missing local resource {url}')
         checked += 1
 

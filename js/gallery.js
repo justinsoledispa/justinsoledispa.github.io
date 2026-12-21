@@ -1,7 +1,7 @@
-import * as THREE from '../vendor/three/three.module.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { CSS3DObject, CSS3DRenderer } from '../vendor/three/CSS3DRenderer.js';
-import { director, MOTION, clamp, mix } from './motion.js?rev=phase15';
-import { range, ease } from './motion-config.js?rev=phase15';
+import { director, MOTION, clamp, mix } from './motion.js?v=20261221';
+import { range, ease } from './motion-config.js?v=20261221';
 
 const cache=new Map();
 const slugify=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');

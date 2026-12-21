@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="La página solicitada no existe en el portafolio de Justin Soledispa.">
+  <meta name="robots" content="noindex">
+  <title>Página no encontrada | Justin Soledispa</title>
+  <meta name="theme-color" content="#101018">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/21-enhancements.css?v=20261221">
+  <script src="/js/page-transitions.js?v=20261221"></script>
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    .not-found { min-height: calc(100vh - var(--nav-height)); display: grid; align-items: center; }
+    .not-found-terminal { font-family: var(--font-mono); color: var(--muted); border: 1px solid var(--line); background: var(--panel); padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; max-width: 34rem; overflow-wrap: anywhere; }
+    .not-found-terminal span { color: var(--lime); }
+    .not-found .hero-contenido { min-width: 0; }
+    .not-found h1 { font-size: clamp(2.1rem, 10vw, 5.5rem); overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar-logo" href="/index.html">Justin Soledispa</a>
+    <button class="navbar-toggle" type="button" aria-controls="navbar-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+      <span class="navbar-toggle-icon" aria-hidden="true"></span>
+    </button>
+    <div class="navbar-links" id="navbar-menu">
+      <a href="/index.html">Inicio</a>
+      <a href="/proyectos.html">Proyectos</a>
+      <a href="/logros.html">Logros</a>
+      <a href="/index.html#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero not-found">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta">ERROR 404</span>
+        <h1>Ruta no encontrada</h1>
+        <p class="hero-subtitulo">Este directorio no existe en el archivo.</p>
+        <p class="not-found-terminal" aria-label="Ruta solicitada"><span>~/justin$</span> cd <span data-path></span><br>cd: no existe el archivo o directorio</p>
+        <div class="hero-acciones">
+          <a class="boton-ver-proyectos" href="/index.html">Volver al inicio</a>
+          <a class="boton-secundario" href="/proyectos.html">Ver proyectos</a>
+        </div>
+      </div>
+    </header>
+  </main>
+
+  <footer>
+    <p>© 2026 Justin Soledispa.</p>
+  </footer>
+  <script src="/script.js"></script>
+  <script>
+    document.querySelector('[data-path]').textContent = decodeURIComponent(location.pathname).slice(0, 120);
+  </script>
+  <script type="module" src="/js/enhancements.js?v=20261221"></script>
+</body>
+</html>

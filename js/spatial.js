@@ -1,7 +1,7 @@
 /* Progressive enhancement: all original HTML stays navigable without this module. */
 const rootURL = new URL('../', import.meta.url);
-import { director, mountEditorial, motion } from './motion.js?rev=phase15';
-import { mountAcademic } from './academic.js?rev=phase15';
+import { director, mountEditorial, motion } from './motion.js?v=20261221';
+import { mountAcademic } from './academic.js?v=20261221';
 export { motion };
 const home = new URL('index.html', rootURL).href;
 const projects = new URL('proyectos.html', rootURL).href;
@@ -67,7 +67,7 @@ if (core) {
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
     observer.disconnect();
-  import('./core.js?rev=phase15').then(module => module.mountCore(core)).catch(error => {
+  import('./core.js?v=20261221').then(module => module.mountCore(core)).catch(error => {
       console.warn('El diagrama conserva su ilustración estática.', error);
       document.querySelector('.home-sequence')?.classList.add('is-static');
     });
@@ -81,7 +81,7 @@ if (gallery) {
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
     observer.disconnect();
-    import('./gallery.js?rev=phase15').then(module => module.mountGallery(gallery)).catch(error => {
+    import('./gallery.js?v=20261221').then(module => module.mountGallery(gallery)).catch(error => {
       console.warn('La galería usa la navegación convencional.', error);
       gallery.querySelector('.spatial-message').innerHTML = '<p>La vista espacial no está disponible en este navegador.</p><a href="#' + (gallery.dataset.spatialGallery === 'logros' ? 'certificaciones' : gallery.dataset.spatialGallery === 'subject' ? 'proyectos' : 'materias') + '">Ir al contenido completo ↓</a>';
     });

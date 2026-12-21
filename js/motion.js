@@ -1,4 +1,4 @@
-import { MOTION, clamp, mix, ease } from './motion-config.js?rev=phase15';
+import { MOTION, clamp, mix, ease } from './motion-config.js?v=20261221';
 export { MOTION, clamp, mix, ease };
 const preference=matchMedia('(prefers-reduced-motion: reduce)');
 export const motion={reduced:preference.matches};
