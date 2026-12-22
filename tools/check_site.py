@@ -54,6 +54,9 @@ def comparable_article(article):
     # Lo que agrega tools/build_projects.py no altera el contenido académico.
     article = re.sub(r'\s+data-project-url="[^"]+"', '', article)
     article = re.sub(r'<a class="boton-ver-proyectos boton-proyecto-pagina"[^>]*>.*?</a>', '', article, flags=re.S)
+    # Los destacados del inicio cambiaron su botón de GitHub por la página del proyecto;
+    # el repositorio sigue enlazado desde esa página.
+    article = re.sub(r'<a\s+class="boton-ver-proyectos"\s+href="https://github\.com/[^"]*"[^>]*>\s*Ver repositorio del equipo\s*</a>', '', article, flags=re.S)
     article = re.sub(r'<div class="proyecto-acciones">(.*?)</div>', r'\1', article, flags=re.S)
     article = article.replace('class="boton-secundario" href="https://github.com', 'class="boton-ver-proyectos" href="https://github.com')
     article = renamed(article)
@@ -135,6 +138,9 @@ for relative, baseline in manifest.items():
         anchor = re.fullmatch(r'(?:\.\./)?(20[^/]+)/index\.html#(.+)', url)
         if anchor and f'id="{anchor.group(2)}"' in (ROOT / anchor.group(1) / 'index.html').read_text(encoding='utf-8'):
             continue  # El enlace ahora va a la página del proyecto; el anclaje sigue existiendo.
+        if relative == 'index.html' and url.startswith('https://github.com/') and any(
+                f'href="{renamed(url)}"' in page.read_text(encoding='utf-8') for page in ROOT.glob('20*/*/index.html')):
+            continue  # El destacado abre la página del proyecto, que enlaza este repositorio.
         errors.append(f'{relative}: original resource or URL removed: {url}')
     for id_, count in Counter(doc.ids).items():
         if count > 1:
