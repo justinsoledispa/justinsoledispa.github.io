@@ -19,15 +19,15 @@
   {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "SPARE · Sistema de Planificación Académica y Reservas de Espacios", "description": "Gestión académica, planificación de cursos, horarios, reservas, aprobaciones y reportería.", "url": "https://justinsoledispa.github.io/2026-2-desarrollo-de-aplicaciones-web/spare/", "image": "https://justinsoledispa.github.io/img/proyectos/spare/malla-arquitectura-2026.webp", "programmingLanguage": ["Angular 21", "NestJS 11", "TypeScript 5", "PostgreSQL 16", "Docker Compose", "Nginx", "Tailwind 4", "JWT"], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Desarrollo de Aplicaciones Web", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}}
   </script>
 
-  <link rel="stylesheet" href="../../style.css?v=202612233">
-  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612233">
-  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612233">
-  <link rel="stylesheet" href="../../css/19-motion.css?v=202612233">
-  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612233">
-  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612233">
+  <link rel="stylesheet" href="../../style.css?v=202612245">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612245">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612245">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612245">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612245">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612245">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script src="../../js/page-transitions.js?v=202612233"></script>
+  <script src="../../js/page-transitions.js?v=202612245"></script>
 </head>
 <body class="pagina-materia pagina-proyecto" data-subject="Desarrollo de Aplicaciones Web">
   <!-- Generado por tools/build_projects.py: edita content/proyectos/spare.md, no este archivo. -->
@@ -47,7 +47,7 @@
         <h1>SPARE · Sistema de Planificación Académica y Reservas de Espacios</h1>
         <p class="hero-subtitulo"><a href="../index.html">Desarrollo de Aplicaciones Web</a> <span class="badge badge-finalizado proyecto-estado">Proyecto integrador · UEES</span></p>
         <p class="hero-descripcion">Gestión académica, planificación de cursos, horarios, reservas, aprobaciones y reportería.</p>
-        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#resumen">Ver resumen</a></div>
+        <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a></div>
       </div>
       <figure class="proyecto-portada"><img class="thumbnail-proyecto" src="../../img/proyectos/spare/malla-arquitectura-2026.webp" alt="SPARE: vista de la malla Arquitectura 2026 con materias organizadas por año y nivel" width="1400" height="1137"></figure>
     </div>
@@ -69,25 +69,72 @@
       <ul class="proyecto-techs"><li><a href="../../proyectos.html?tech=Angular%2021#por-tecnologia">Angular 21</a></li><li><a href="../../proyectos.html?tech=NestJS%2011#por-tecnologia">NestJS 11</a></li><li><a href="../../proyectos.html?tech=TypeScript%205#por-tecnologia">TypeScript 5</a></li><li><a href="../../proyectos.html?tech=PostgreSQL%2016#por-tecnologia">PostgreSQL 16</a></li><li><a href="../../proyectos.html?tech=Docker%20Compose#por-tecnologia">Docker Compose</a></li><li><a href="../../proyectos.html?tech=Nginx#por-tecnologia">Nginx</a></li><li><a href="../../proyectos.html?tech=Tailwind%204#por-tecnologia">Tailwind 4</a></li><li><a href="../../proyectos.html?tech=JWT#por-tecnologia">JWT</a></li></ul>
     </section>
 
-    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
-      <a class="pager-prev" href="../../2026-2-procesamiento-masivo-de-datos/afterrain/index.html" rel="prev"><span>← Proyecto anterior</span><strong>AfterRain</strong></a>
-    </nav>
+    <section id="documentacion" class="seccion-info seccion-amplia" aria-labelledby="titulo-documentacion">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="03">DOCUMENTACIÓN</span><h2 id="titulo-documentacion">Documentación del proyecto</h2><p class="readme-fuente">Documentación redactada a partir de la página de la materia. El repositorio del curso es privado, por eso no se enlaza.</p></div>
+      <div class="readme-layout">
+        <nav class="readme-indice" aria-label="Contenido de la documentación"><p>En esta página</p><ol><li><a href="#doc-que-es">Qué es</a></li><li><a href="#doc-modulos">Módulos</a></li><li><a href="#doc-conceptos-aplicados">Conceptos aplicados</a></li><li><a href="#doc-arquitectura">Arquitectura</a></li><li><a href="#doc-datos-y-reportes">Datos y reportes</a></li></ol></nav>
+        <article class="readme">
 
-    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
-      <div class="panel-info panel-contacto">
-        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
-        <h2>Desarrollo de Aplicaciones Web</h2>
-        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
-        <a class="boton-contacto" href="../index.html#spare">← Volver a la materia</a>
+
+<h3 id="doc-que-es">Qué es</h3>
+<p>SPARE centraliza la planificación de la oferta académica, el armado de horarios, las reservas de espacios y la generación de reportes de la UEES. El proyecto integró <strong>cinco grupos de trabajo</strong> en una plataforma común.</p>
+<h3 id="doc-modulos">Módulos</h3>
+<p>Gestión académica, planificación de cursos, horarios, reservas, aprobaciones y reportería.</p>
+<h3 id="doc-conceptos-aplicados">Conceptos aplicados</h3>
+<ul>
+<li><strong>Planificación de oferta:</strong> organización de cursos, paralelos y docentes a partir de mallas académicas y períodos.</li>
+<li><strong>Modelado de horarios:</strong> configuración de jornadas y bloques de duración variable, con validación de cruces y bloqueos.</li>
+<li><strong>Reservas y aprobaciones:</strong> solicitudes de espacios sujetas a reglas de disponibilidad, recursos y estados de aprobación.</li>
+<li><strong>Reportería institucional:</strong> reportes de ocupación, carga docente, cursos, materias compartidas y reservas, exportables en PDF.</li>
+</ul>
+<h3 id="doc-arquitectura">Arquitectura</h3>
+<div class="readme-tabla"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Tecnologías</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplicación web</td>
+<td>Angular 21 · TypeScript 5 · Tailwind 4</td>
+</tr>
+<tr>
+<td>Servicios y datos</td>
+<td>Cinco APIs NestJS 11 integradas mediante un gateway · PostgreSQL 16 compartido con esquemas separados por servicio · JWT</td>
+</tr>
+<tr>
+<td>Despliegue local</td>
+<td>Docker Compose · Nginx</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="doc-datos-y-reportes">Datos y reportes</h3>
+<p>El proyecto incorpora los horarios públicos de la UEES de 2026 y genera reportes y horarios exportables en PDF, además de exportaciones SIAC.</p>
+        </article>
       </div>
     </section>
+
+    <section class="seccion-info seccion-amplia proyecto-contexto" aria-labelledby="titulo-contexto">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="04">CONTINUAR</span><h2 id="titulo-contexto">Seguir explorando</h2></div>
+      <div class="contexto-grid">
+        <div class="contexto-grupo"><h3>Materia</h3><a class="contexto-enlace" href="../index.html#spare">← Desarrollo de Aplicaciones Web</a><p>Periodo 2026-2: conceptos, tecnologías y el resto de su archivo.</p></div>
+        <div class="contexto-grupo"><h3>Comparten tecnología</h3><ul><li><a class="contexto-enlace" href="../../2025-2-base-de-datos-i/atrium/index.html">ATRIUM: Centro de Emprendimiento</a><span>PostgreSQL 16</span></li><li><a class="contexto-enlace" href="../../2026-0-base-de-datos-ii/enreach/index.html">ENREACH DATA WAREHOUSE/BI</a><span>PostgreSQL 16</span></li></ul></div>
+        <div class="contexto-grupo"><h3>Código</h3><p>El repositorio del curso es privado y no se publica.</p></div>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Recorrido por todos los proyectos">
+      <a class="pager-prev" href="../../2026-2-procesamiento-masivo-de-datos/afterrain/index.html" rel="prev"><span>← Proyecto anterior</span><strong>AfterRain</strong></a>
+    </nav>
   </main>
 
   <footer>
     <p>© 2026 Justin Soledispa.</p>
   </footer>
   <script src="../../script.js"></script>
-  <script type="module" src="../../js/spatial.js?v=202612233"></script>
-  <script type="module" src="../../js/enhancements.js?v=202612233"></script>
+  <script type="module" src="../../js/spatial.js?v=202612245"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612245"></script>
 </body>
 </html>

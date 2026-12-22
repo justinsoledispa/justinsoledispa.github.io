@@ -19,15 +19,15 @@
   {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Blackboard", "description": "Sistema académico en Java con estructuras personalizadas, cálculo de notas y exportación de reportes en TXT o CSV.", "url": "https://justinsoledispa.github.io/2026-0-estructura-de-datos/blackboard/", "image": "https://justinsoledispa.github.io/img/proyectos/blackboard/thumbnail.webp", "programmingLanguage": ["Pila", "Java", "JavaFX", "Maven", "CSV"], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Estructura de Datos", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/jdsotomayor/proyecto_edd_blackboard"}
   </script>
 
-  <link rel="stylesheet" href="../../style.css?v=202612233">
-  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612233">
-  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612233">
-  <link rel="stylesheet" href="../../css/19-motion.css?v=202612233">
-  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612233">
-  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612233">
+  <link rel="stylesheet" href="../../style.css?v=202612245">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612245">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612245">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612245">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612245">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612245">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script src="../../js/page-transitions.js?v=202612233"></script>
+  <script src="../../js/page-transitions.js?v=202612245"></script>
 </head>
 <body class="pagina-materia pagina-proyecto" data-subject="Estructura de Datos">
   <!-- Generado por tools/build_projects.py: edita content/proyectos/blackboard.md, no este archivo. -->
@@ -357,98 +357,19 @@
 <h3 id="doc-capturas-del-sistema">Capturas del sistema</h3>
 <p>Las siguientes capturas se encuentran en la carpeta <code>capturas/</code> y documentan el flujo completo: verificación con Maven, arranque de la aplicación, consultas, creación de actividades, reportes y exportación a CSV.</p>
 <h4 id="doc-configuracion-y-arranque">Configuración y arranque</h4>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Verificación Maven</th>
-<th>Selector de modo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Verificación Maven" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/1.png" loading="lazy" decoding="async"></td>
-<td><img alt="Selector de modo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/2.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>El proyecto compila correctamente con Maven y finaliza con <code>BUILD SUCCESS</code>.</td>
-<td>La clase <code>proyecto.Main</code> se ejecuta desde Maven y permite elegir entre modo consola e interfaz gráfica.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria"><figure><img alt="Verificación Maven" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/1.png" width="4096" height="2240" loading="lazy" decoding="async"><figcaption><strong>Verificación Maven</strong> El proyecto compila correctamente con Maven y finaliza con <code>BUILD SUCCESS</code>.</figcaption></figure><figure><img alt="Selector de modo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/2.png" width="4096" height="2240" loading="lazy" decoding="async"><figcaption><strong>Selector de modo</strong> La clase <code>proyecto.Main</code> se ejecuta desde Maven y permite elegir entre modo consola e interfaz gráfica.</figcaption></figure></div>
 <h4 id="doc-interfaz-grafica">Interfaz gráfica</h4>
-<p><img alt="Pantalla inicial" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/3.png" loading="lazy" decoding="async"></p>
+<p><img alt="Pantalla inicial" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/3.png" width="3072" height="1664" loading="lazy" decoding="async"></p>
 <p>La pantalla inicial carga los datos desde CSV y muestra el menú lateral con acceso a los módulos de consultas, reportes, creación de actividades y salida del sistema.</p>
 <h4 id="doc-consultas">Consultas</h4>
 <p>El módulo de consultas permite ejecutar filtros académicos sobre actividades, entregas, estudiantes y cálculos. En la evidencia se muestran actividades vencidas al <code>2026-06-22</code> y el ordenamiento de estudiantes por el cálculo <code>C1 - Promedio de Tareas</code>.</p>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Actividades vencidas</th>
-<th>Ordenamiento por cálculo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Actividades vencidas" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/4.png" loading="lazy" decoding="async"></td>
-<td><img alt="Ordenamiento por cálculo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/5.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>El sistema muestra solo las actividades con fecha límite anterior a la fecha actual de referencia.</td>
-<td>Los estudiantes se ordenan de forma descendente según el resultado del cálculo de promedio de tareas.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria"><figure><img alt="Actividades vencidas" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/4.png" width="3072" height="1664" loading="lazy" decoding="async"><figcaption><strong>Actividades vencidas</strong> El sistema muestra solo las actividades con fecha límite anterior a la fecha actual de referencia.</figcaption></figure><figure><img alt="Ordenamiento por cálculo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/5.png" width="3072" height="1664" loading="lazy" decoding="async"><figcaption><strong>Ordenamiento por cálculo</strong> Los estudiantes se ordenan de forma descendente según el resultado del cálculo de promedio de tareas.</figcaption></figure></div>
 <h4 id="doc-creacion-de-actividades">Creación de actividades</h4>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Actividad creada</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Actividad creada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/6.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>Se registra la actividad <code>A999 - Actividad de Evidencia</code> como tarea con fecha límite futura. La aplicación confirma el registro y guarda la actividad en <code>actividades.csv</code>.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria readme-galeria-unica"><figure><img alt="Actividad creada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/6.png" width="1920" height="1038" loading="lazy" decoding="async"><figcaption><strong>Actividad creada</strong> Se registra la actividad <code>A999 - Actividad de Evidencia</code> como tarea con fecha límite futura. La aplicación confirma el registro y guarda la actividad en <code>actividades.csv</code>.</figcaption></figure></div>
 <h4 id="doc-reportes-y-exportacion">Reportes y exportación</h4>
 <p>El módulo de reportes permite seleccionar actividades y cálculos para construir una tabla de calificaciones por estudiante. En la evidencia se usa la actividad <code>A001 - Tarea 1</code> y el cálculo <code>C1 - Promedio de Tareas</code>.</p>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Reporte generado</th>
-<th>Exportación confirmada</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Reporte generado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/7.png" loading="lazy" decoding="async"></td>
-<td><img alt="Exportación confirmada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/8.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>La tabla muestra los estudiantes junto con la nota de la actividad seleccionada y el cálculo generado.</td>
-<td>La aplicación confirma que el archivo CSV fue generado correctamente.</td>
-</tr>
-</tbody>
-</table></div>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Archivo exportado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Archivo exportado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/9.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>LibreOffice Calc muestra el archivo <code>reporte.csv</code> exportado desde la aplicación, con las columnas <code>Estudiante</code>, <code>A001</code> y <code>C1</code>.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria"><figure><img alt="Reporte generado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/7.png" width="3072" height="1664" loading="lazy" decoding="async"><figcaption><strong>Reporte generado</strong> La tabla muestra los estudiantes junto con la nota de la actividad seleccionada y el cálculo generado.</figcaption></figure><figure><img alt="Exportación confirmada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/8.png" width="1920" height="1038" loading="lazy" decoding="async"><figcaption><strong>Exportación confirmada</strong> La aplicación confirma que el archivo CSV fue generado correctamente.</figcaption></figure></div>
+<div class="readme-galeria readme-galeria-unica"><figure><img alt="Archivo exportado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_blackboard/main/capturas/9.png" width="1920" height="1038" loading="lazy" decoding="async"><figcaption><strong>Archivo exportado</strong> LibreOffice Calc muestra el archivo <code>reporte.csv</code> exportado desde la aplicación, con las columnas <code>Estudiante</code>, <code>A001</code> y <code>C1</code>.</figcaption></figure></div>
 <hr>
 <h3 id="doc-reportes-generados">Reportes generados</h3>
 <p>El repositorio incluye ejemplos de reportes:</p>
@@ -465,26 +386,27 @@ csv/reporte_calificaciones.txt
       </div>
     </section>
 
-    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+    <section class="seccion-info seccion-amplia proyecto-contexto" aria-labelledby="titulo-contexto">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="04">CONTINUAR</span><h2 id="titulo-contexto">Seguir explorando</h2></div>
+      <div class="contexto-grid">
+        <div class="contexto-grupo"><h3>Materia</h3><a class="contexto-enlace" href="../index.html#blackboard">← Estructura de Datos</a><p>Periodo 2026-0: conceptos, tecnologías y el resto de su archivo.</p></div>
+        <div class="contexto-grupo"><h3>Misma materia</h3><ul><li><a class="contexto-enlace" href="../../2026-0-estructura-de-datos/agenda/index.html">Agenda</a></li></ul></div>
+        <div class="contexto-grupo"><h3>Comparten tecnología</h3><ul><li><a class="contexto-enlace" href="../../2025-2-base-de-datos-i/atrium/index.html">ATRIUM: Centro de Emprendimiento</a><span>Java, JavaFX</span></li></ul></div>
+        <div class="contexto-grupo"><h3>Código</h3><a class="contexto-enlace contexto-externo" href="https://github.com/jdsotomayor/proyecto_edd_blackboard" target="_blank" rel="noopener noreferrer">Repositorio en GitHub ↗<span class="visually-hidden"> (se abre en otra pestaña)</span></a><p>jdsotomayor/proyecto_edd_blackboard</p></div>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Recorrido por todos los proyectos">
       <a class="pager-prev" href="../../2026-0-base-de-datos-ii/enreach/index.html" rel="prev"><span>← Proyecto anterior</span><strong>ENREACH DATA WAREHOUSE/BI</strong></a>
       <a class="pager-next" href="../../2026-0-estructura-de-datos/agenda/index.html" rel="next"><span>Siguiente proyecto →</span><strong>Agenda</strong></a>
     </nav>
-
-    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
-      <div class="panel-info panel-contacto">
-        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
-        <h2>Estructura de Datos</h2>
-        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
-        <a class="boton-contacto" href="../index.html#blackboard">← Volver a la materia</a>
-      </div>
-    </section>
   </main>
 
   <footer>
     <p>© 2026 Justin Soledispa.</p>
   </footer>
   <script src="../../script.js"></script>
-  <script type="module" src="../../js/spatial.js?v=202612233"></script>
-  <script type="module" src="../../js/enhancements.js?v=202612233"></script>
+  <script type="module" src="../../js/spatial.js?v=202612245"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612245"></script>
 </body>
 </html>

@@ -19,15 +19,15 @@
   {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Agenda", "description": "Aplicación Java de escritorio con carga/exportación CSV, árbol de prefijos y estructuras de prioridad.", "url": "https://justinsoledispa.github.io/2026-0-estructura-de-datos/agenda/", "image": "https://justinsoledispa.github.io/img/proyectos/agenda/thumbnail.webp", "programmingLanguage": ["Árbol de prefijos", "Heap", "CSV", "JavaFX"], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Estructura de Datos", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/jdsotomayor/proyecto_edd_agenda"}
   </script>
 
-  <link rel="stylesheet" href="../../style.css?v=202612233">
-  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612233">
-  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612233">
-  <link rel="stylesheet" href="../../css/19-motion.css?v=202612233">
-  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612233">
-  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612233">
+  <link rel="stylesheet" href="../../style.css?v=202612245">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612245">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612245">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612245">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612245">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612245">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script src="../../js/page-transitions.js?v=202612233"></script>
+  <script src="../../js/page-transitions.js?v=202612245"></script>
 </head>
 <body class="pagina-materia pagina-proyecto" data-subject="Estructura de Datos">
   <!-- Generado por tools/build_projects.py: edita content/proyectos/agenda.md, no este archivo. -->
@@ -317,126 +317,19 @@
 <h3 id="doc-capturas-del-sistema">Capturas del sistema</h3>
 <p>Las capturas se encuentran en la carpeta <code>capturas/</code> y documentan el flujo completo de ejecución: verificación con Maven, selector de modo, carga de datos, visualización, búsquedas, registro, eliminación, exportación y revisión del CSV generado.</p>
 <h4 id="doc-configuracion-y-arranque">Configuración y arranque</h4>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Verificación Maven</th>
-<th>Selector de modo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Verificación Maven" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/1.png" loading="lazy" decoding="async"></td>
-<td><img alt="Selector de modo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/2.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>El proyecto compila correctamente desde Maven con <code>mvn test</code> y finaliza con <code>BUILD SUCCESS</code>.</td>
-<td>La aplicación se ejecuta con <code>mvn javafx:run</code> y muestra el selector inicial entre modo consola e interfaz gráfica.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria"><figure><img alt="Verificación Maven" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/1.png" width="4096" height="2240" loading="lazy" decoding="async"><figcaption><strong>Verificación Maven</strong> El proyecto compila correctamente desde Maven con <code>mvn test</code> y finaliza con <code>BUILD SUCCESS</code>.</figcaption></figure><figure><img alt="Selector de modo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/2.png" width="4096" height="2240" loading="lazy" decoding="async"><figcaption><strong>Selector de modo</strong> La aplicación se ejecuta con <code>mvn javafx:run</code> y muestra el selector inicial entre modo consola e interfaz gráfica.</figcaption></figure></div>
 <p>La evidencia de consola se limita al selector de modo porque el video demostrativo ya muestra el uso completo de ambas modalidades.</p>
 <h4 id="doc-interfaz-grafica">Interfaz gráfica</h4>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Pantalla inicial</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Pantalla inicial" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/3.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>Al seleccionar el modo gráfico se abre la ventana principal con el mensaje de bienvenida y el menú lateral de funcionalidades.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria readme-galeria-unica"><figure><img alt="Pantalla inicial" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/3.png" width="4096" height="2240" loading="lazy" decoding="async"><figcaption><strong>Pantalla inicial</strong> Al seleccionar el modo gráfico se abre la ventana principal con el mensaje de bienvenida y el menú lateral de funcionalidades.</figcaption></figure></div>
 <h4 id="doc-carga-de-contactos">Carga de contactos</h4>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Módulo de carga</th>
-<th>Selector de archivo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Módulo de carga" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/4.png" loading="lazy" decoding="async"></td>
-<td><img alt="Selector de archivo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/5.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>El módulo <code>Cargar CSV</code> permite seleccionar un archivo externo con contactos.</td>
-<td>El selector del sistema permite elegir <code>app/contactos.csv</code> como archivo de entrada.</td>
-</tr>
-</tbody>
-</table></div>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Carga completada</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Carga completada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/6.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>Después de seleccionar el archivo, la aplicación confirma la carga y muestra la cantidad de contactos válidos agregados a la agenda.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria"><figure><img alt="Módulo de carga" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/4.png" width="4096" height="2240" loading="lazy" decoding="async"><figcaption><strong>Módulo de carga</strong> El módulo <code>Cargar CSV</code> permite seleccionar un archivo externo con contactos.</figcaption></figure><figure><img alt="Selector de archivo" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/5.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Selector de archivo</strong> El selector del sistema permite elegir <code>app/contactos.csv</code> como archivo de entrada.</figcaption></figure></div>
+<div class="readme-galeria readme-galeria-unica"><figure><img alt="Carga completada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/6.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Carga completada</strong> Después de seleccionar el archivo, la aplicación confirma la carga y muestra la cantidad de contactos válidos agregados a la agenda.</figcaption></figure></div>
 <h4 id="doc-mostrar-contactos">Mostrar contactos</h4>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Lista de contactos</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Lista de contactos" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/7.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>El módulo <code>Mostrar</code> lista todos los contactos registrados, incluyendo nombre, apellido, apodo, teléfonos y correo.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria readme-galeria-unica"><figure><img alt="Lista de contactos" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/7.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Lista de contactos</strong> El módulo <code>Mostrar</code> lista todos los contactos registrados, incluyendo nombre, apellido, apodo, teléfonos y correo.</figcaption></figure></div>
 <h4 id="doc-buscar-contactos">Buscar contactos</h4>
 <p>El módulo de búsqueda acepta prefijos de nombre, apellido o apodo. Las capturas muestran búsquedas con prefijos que generan varios resultados y evidencian el uso del árbol de prefijos.</p>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Búsqueda por prefijo <code>Lu</code></th>
-<th>Búsqueda por prefijo <code>An</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Búsqueda Lu" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/8.png" loading="lazy" decoding="async"></td>
-<td><img alt="Búsqueda An" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/9.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>Con el prefijo <code>Lu</code>, aparecen coincidencias como <code>Luapellido</code>, <code>Luapodo</code>, <code>Luis</code>, <code>Lucho</code> y <code>Luisiana</code>.</td>
-<td>Con el prefijo <code>An</code>, aparecen contactos como <code>Ana</code>, <code>Andrea</code> y <code>Andres</code>.</td>
-</tr>
-</tbody>
-</table></div>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Búsqueda con orden actualizado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Búsqueda con orden actualizado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/10.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>Al repetir búsquedas, los resultados pueden reorganizarse según la frecuencia usada por el comparador de resultados.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria"><figure><img alt="Búsqueda Lu" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/8.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Búsqueda por prefijo Lu</strong> Con el prefijo <code>Lu</code>, aparecen coincidencias como <code>Luapellido</code>, <code>Luapodo</code>, <code>Luis</code>, <code>Lucho</code> y <code>Luisiana</code>.</figcaption></figure><figure><img alt="Búsqueda An" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/9.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Búsqueda por prefijo An</strong> Con el prefijo <code>An</code>, aparecen contactos como <code>Ana</code>, <code>Andrea</code> y <code>Andres</code>.</figcaption></figure></div>
+<div class="readme-galeria readme-galeria-unica"><figure><img alt="Búsqueda con orden actualizado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/10.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Búsqueda con orden actualizado</strong> Al repetir búsquedas, los resultados pueden reorganizarse según la frecuencia usada por el comparador de resultados.</figcaption></figure></div>
 <p>Campos a llenar:</p>
 <div class="readme-tabla"><table>
 <thead>
@@ -457,39 +350,8 @@
 </tbody>
 </table></div>
 <h4 id="doc-registrar-contacto">Registrar contacto</h4>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Formulario de registro</th>
-<th>Registro confirmado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Formulario de registro" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/11.png" loading="lazy" decoding="async"></td>
-<td><img alt="Registro confirmado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/13.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>El módulo <code>Registrar</code> muestra campos para nombre, apellido, apodo, celular, teléfono convencional y correo.</td>
-<td>Después de validar los datos, la aplicación confirma que el contacto fue guardado con éxito.</td>
-</tr>
-</tbody>
-</table></div>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Formulario completado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Formulario completado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/12.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>La captura muestra un contacto de prueba antes de guardarlo en la agenda.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria"><figure><img alt="Formulario de registro" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/11.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Formulario de registro</strong> El módulo <code>Registrar</code> muestra campos para nombre, apellido, apodo, celular, teléfono convencional y correo.</figcaption></figure><figure><img alt="Registro confirmado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/13.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Registro confirmado</strong> Después de validar los datos, la aplicación confirma que el contacto fue guardado con éxito.</figcaption></figure></div>
+<div class="readme-galeria readme-galeria-unica"><figure><img alt="Formulario completado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/12.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Formulario completado</strong> La captura muestra un contacto de prueba antes de guardarlo en la agenda.</figcaption></figure></div>
 <p>Datos sugeridos para llenar:</p>
 <div class="readme-tabla"><table>
 <thead>
@@ -527,39 +389,8 @@
 </table></div>
 <p>Después de guardar, puede ir a <code>Buscar</code> y usar el prefijo <code>Sof</code> para comprobar que el contacto fue indexado.</p>
 <h4 id="doc-eliminar-contacto">Eliminar contacto</h4>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Búsqueda para eliminar</th>
-<th>Confirmación de eliminación</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Búsqueda para eliminar" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/14.png" loading="lazy" decoding="async"></td>
-<td><img alt="Confirmación de eliminación" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/15.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>El módulo <code>Eliminar</code> busca contactos por prefijo y muestra el botón <code>✕</code> para seleccionar el registro que se desea borrar.</td>
-<td>Antes de eliminar, la aplicación muestra una alerta de confirmación para evitar borrados accidentales.</td>
-</tr>
-</tbody>
-</table></div>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Eliminación aplicada</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Eliminación aplicada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/16.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>Luego de aceptar la confirmación, el contacto deja de aparecer en los resultados de búsqueda.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria"><figure><img alt="Búsqueda para eliminar" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/14.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Búsqueda para eliminar</strong> El módulo <code>Eliminar</code> busca contactos por prefijo y muestra el botón <code>✕</code> para seleccionar el registro que se desea borrar.</figcaption></figure><figure><img alt="Confirmación de eliminación" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/15.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Confirmación de eliminación</strong> Antes de eliminar, la aplicación muestra una alerta de confirmación para evitar borrados accidentales.</figcaption></figure></div>
+<div class="readme-galeria readme-galeria-unica"><figure><img alt="Eliminación aplicada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/16.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Eliminación aplicada</strong> Luego de aceptar la confirmación, el contacto deja de aparecer en los resultados de búsqueda.</figcaption></figure></div>
 <p>Ejemplo recomendado:</p>
 <div class="readme-tabla"><table>
 <thead>
@@ -576,24 +407,7 @@
 </tbody>
 </table></div>
 <p>Use <code>Sof</code> si primero registró el contacto de prueba. Así evita eliminar datos originales del CSV.</p>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>Pantalla de exportación</th>
-<th>Exportación confirmada</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="Pantalla de exportación" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/17.png" loading="lazy" decoding="async"></td>
-<td><img alt="Exportación confirmada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/18.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>El módulo <code>Exportar CSV</code> permite escribir un nombre de archivo, elegir una ubicación o guardar en la ruta predeterminada.</td>
-<td>Después de guardar, la interfaz confirma la ruta del archivo CSV generado.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria"><figure><img alt="Pantalla de exportación" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/17.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Pantalla de exportación</strong> El módulo <code>Exportar CSV</code> permite escribir un nombre de archivo, elegir una ubicación o guardar en la ruta predeterminada.</figcaption></figure><figure><img alt="Exportación confirmada" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/18.png" width="2560" height="1352" loading="lazy" decoding="async"><figcaption><strong>Exportación confirmada</strong> Después de guardar, la interfaz confirma la ruta del archivo CSV generado.</figcaption></figure></div>
 <p>Campos a llenar:</p>
 <div class="readme-tabla"><table>
 <thead>
@@ -611,21 +425,7 @@
 </table></div>
 <p>El sistema agregará automáticamente la extensión <code>.csv</code> si no se escribe.</p>
 <h4 id="doc-archivo-exportado">Archivo exportado</h4>
-<div class="readme-tabla"><table>
-<thead>
-<tr>
-<th>CSV exportado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="CSV exportado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/19.png" loading="lazy" decoding="async"></td>
-</tr>
-<tr>
-<td>El archivo exportado puede abrirse en LibreOffice Calc, Excel o un editor de texto. La evidencia muestra las columnas <code>Nombre</code>, <code>Apellido</code>, <code>Apodo</code>, <code>TelefonoMovil</code>, <code>TelefonoConvencional</code> y <code>Correo</code>.</td>
-</tr>
-</tbody>
-</table></div>
+<div class="readme-galeria readme-galeria-unica"><figure><img alt="CSV exportado" src="https://raw.githubusercontent.com/jdsotomayor/proyecto_edd_agenda/main/capturas/19.png" width="4096" height="2240" loading="lazy" decoding="async"><figcaption><strong>CSV exportado</strong> El archivo exportado puede abrirse en LibreOffice Calc, Excel o un editor de texto. La evidencia muestra las columnas <code>Nombre</code>, <code>Apellido</code>, <code>Apodo</code>, <code>TelefonoMovil</code>, <code>TelefonoConvencional</code> y <code>Correo</code>.</figcaption></figure></div>
 <hr>
 <h3 id="doc-video-demostrativo">Video demostrativo</h3>
 <p><a href="https://drive.google.com/file/d/1pkAjwHis2M52pK_sd8N4e11F7yS_xJBv/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Ver video en Google Drive</a></p>
@@ -634,26 +434,27 @@
       </div>
     </section>
 
-    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+    <section class="seccion-info seccion-amplia proyecto-contexto" aria-labelledby="titulo-contexto">
+      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="04">CONTINUAR</span><h2 id="titulo-contexto">Seguir explorando</h2></div>
+      <div class="contexto-grid">
+        <div class="contexto-grupo"><h3>Materia</h3><a class="contexto-enlace" href="../index.html#agenda">← Estructura de Datos</a><p>Periodo 2026-0: conceptos, tecnologías y el resto de su archivo.</p></div>
+        <div class="contexto-grupo"><h3>Misma materia</h3><ul><li><a class="contexto-enlace" href="../../2026-0-estructura-de-datos/blackboard/index.html">Blackboard</a></li></ul></div>
+        <div class="contexto-grupo"><h3>Comparten tecnología</h3><ul><li><a class="contexto-enlace" href="../../2025-2-base-de-datos-i/atrium/index.html">ATRIUM: Centro de Emprendimiento</a><span>JavaFX</span></li></ul></div>
+        <div class="contexto-grupo"><h3>Código</h3><a class="contexto-enlace contexto-externo" href="https://github.com/jdsotomayor/proyecto_edd_agenda" target="_blank" rel="noopener noreferrer">Repositorio en GitHub ↗<span class="visually-hidden"> (se abre en otra pestaña)</span></a><p>jdsotomayor/proyecto_edd_agenda</p></div>
+      </div>
+    </section>
+
+    <nav class="materia-pager seccion-amplia" aria-label="Recorrido por todos los proyectos">
       <a class="pager-prev" href="../../2026-0-estructura-de-datos/blackboard/index.html" rel="prev"><span>← Proyecto anterior</span><strong>Blackboard</strong></a>
       <a class="pager-next" href="../../2026-1-lenguajes-de-programacion/laravel-prolog-rpg/index.html" rel="next"><span>Siguiente proyecto →</span><strong>Laravel Prolog RPG</strong></a>
     </nav>
-
-    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
-      <div class="panel-info panel-contacto">
-        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
-        <h2>Estructura de Datos</h2>
-        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
-        <a class="boton-contacto" href="../index.html#agenda">← Volver a la materia</a>
-      </div>
-    </section>
   </main>
 
   <footer>
     <p>© 2026 Justin Soledispa.</p>
   </footer>
   <script src="../../script.js"></script>
-  <script type="module" src="../../js/spatial.js?v=202612233"></script>
-  <script type="module" src="../../js/enhancements.js?v=202612233"></script>
+  <script type="module" src="../../js/spatial.js?v=202612245"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612245"></script>
 </body>
 </html>
