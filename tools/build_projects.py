@@ -493,7 +493,46 @@ NAV = '''  <nav class="navbar" aria-label="Navegación principal">
   </nav>'''
 
 
-def page(project: dict, previous: dict | None, following: dict | None, version: str) -> str:
+def tech_key(name: str) -> str:
+    """'PostgreSQL 16' y 'PostgreSQL' cuentan como la misma tecnología."""
+    return re.sub(r'\s+\d[\w.]*$', '', name.strip()).lower()
+
+
+def context_nav(project: dict, all_projects: list[dict]) -> str:
+    """Bloque final: materia, proyectos hermanos, proyectos con tecnologías en común y repositorio."""
+    subject = project['subject']
+    link = lambda other: f"../../{other['subject']['folder']}/{other['slug']}/index.html"
+    groups = [f'''<div class="contexto-grupo"><h3>Materia</h3><a class="contexto-enlace" href="../index.html#{esc(project['id'])}">← {esc(subject['name'])}</a><p>Periodo {esc(subject['period'])}: conceptos, tecnologías y el resto de su archivo.</p></div>''']
+    siblings = [o for o in all_projects if o['subject'] is subject and o is not project]
+    if siblings:
+        items = ''.join(f'<li><a class="contexto-enlace" href="{link(o)}">{esc(o["title"])}</a></li>' for o in siblings)
+        groups.append(f'<div class="contexto-grupo"><h3>Misma materia</h3><ul>{items}</ul></div>')
+    own = {tech_key(t): t for t in project['techs']}
+    related = []
+    for other in all_projects:
+        if other is project or other['subject'] is subject:
+            continue
+        shared = [own[k] for k in dict.fromkeys(tech_key(t) for t in other['techs']) if k in own]
+        if shared:
+            related.append((len(shared), other, shared))
+    related.sort(key=lambda r: -r[0])
+    if related:
+        items = ''.join(f'<li><a class="contexto-enlace" href="{link(o)}">{esc(o["title"])}</a><span>{esc(", ".join(shared))}</span></li>'
+                        for _n, o, shared in related[:3])
+        groups.append(f'<div class="contexto-grupo"><h3>Comparten tecnología</h3><ul>{items}</ul></div>')
+    if project['repo']:
+        repo_name = urlsplit(project['repo']).path.strip('/')
+        code = (f'<a class="contexto-enlace contexto-externo" href="{esc(project["repo"])}" target="_blank" rel="noopener noreferrer">'
+                f'Repositorio en GitHub ↗<span class="visually-hidden"> (se abre en otra pestaña)</span></a><p>{esc(repo_name)}</p>')
+    else:
+        code = '<p>El repositorio del curso es privado y no se publica.</p>'
+    groups.append(f'<div class="contexto-grupo"><h3>Código</h3>{code}</div>')
+    return ('<section class="seccion-info seccion-amplia proyecto-contexto" aria-labelledby="titulo-contexto">\n'
+            '      <div class="encabezado-seccion"><span class="etiqueta-seccion" data-num="04">CONTINUAR</span><h2 id="titulo-contexto">Seguir explorando</h2></div>\n'
+            '      <div class="contexto-grid">\n        ' + '\n        '.join(groups) + '\n      </div>\n    </section>')
+
+
+def page(project: dict, previous: dict | None, following: dict | None, version: str, all_projects: list[dict]) -> str:
     subject = project['subject']
     folder = subject['folder']
     meta, override = front_matter(CONTENT / f"{project['id']}.md")
@@ -628,18 +667,11 @@ def page(project: dict, previous: dict | None, following: dict | None, version: 
       <ul class="proyecto-techs">{techs}</ul>
     </section>
 {docs}
-    <nav class="materia-pager seccion-amplia" aria-label="Navegación entre proyectos">
+    {context_nav(project, all_projects)}
+
+    <nav class="materia-pager seccion-amplia" aria-label="Recorrido por todos los proyectos">
       {(chr(10) + '      ').join(pager)}
     </nav>
-
-    <section class="seccion-info seccion-volver" aria-label="Volver a la materia">
-      <div class="panel-info panel-contacto">
-        <span class="etiqueta-seccion" data-num="04">REGRESO</span>
-        <h2>{esc(subject['name'])}</h2>
-        <p>Vuelve a la materia para ver sus conceptos, tecnologías y el resto de proyectos.</p>
-        <a class="boton-contacto" href="../index.html#{esc(project['id'])}">← Volver a la materia</a>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -729,7 +761,7 @@ def main() -> None:
         previous = all_projects[index - 1] if index else None
         following = all_projects[index + 1] if index + 1 < len(all_projects) else None
         out = ROOT / project['subject']['folder'] / project['slug'] / 'index.html'
-        content = page(project, previous, following, version)
+        content = page(project, previous, following, version, all_projects)
         state = 'actualizada' if write(out, content) else 'sin cambios'
         generated.append(out)
         print(f"  {out.relative_to(ROOT).as_posix()} ({state})")
