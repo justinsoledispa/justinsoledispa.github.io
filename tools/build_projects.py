@@ -430,6 +430,104 @@ def mermaid_svg(source: str) -> str | None:
             '</svg><figcaption>Diagrama generado a partir del bloque Mermaid del README.</figcaption></figure>')
 
 
+SIZE_CACHE = Path(__file__).resolve().parent / '.cache' / 'image-sizes.json'
+_sizes: dict | None = None
+
+
+def parse_image_size(data: bytes) -> tuple[int, int] | None:
+    """Ancho y alto leídos de la cabecera de un PNG, JPEG, GIF o WebP."""
+    import struct
+    if data[:8] == b'\x89PNG\r\n\x1a\n' and len(data) >= 24:
+        return struct.unpack('>II', data[16:24])
+    if data[:6] in (b'GIF87a', b'GIF89a'):
+        return struct.unpack('<HH', data[6:10])
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        kind = data[12:16]
+        if kind == b'VP8 ':
+            w, h = struct.unpack('<HH', data[26:30]); return w & 0x3FFF, h & 0x3FFF
+        if kind == b'VP8L':
+            b = data[21:25]; return 1 + (((b[1] & 0x3F) << 8) | b[0]), 1 + (((b[3] & 0xF) << 10) | (b[2] << 2) | ((b[1] & 0xC0) >> 6))
+        if kind == b'VP8X':
+            return 1 + int.from_bytes(data[24:27], 'little'), 1 + int.from_bytes(data[27:30], 'little')
+    if data[:2] == b'\xff\xd8':
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1; continue
+            marker = data[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                h, w = struct.unpack('>HH', data[i + 5:i + 9]); return w, h
+            i += 2 + struct.unpack('>H', data[i + 2:i + 4])[0]
+    return None
+
+
+def image_size(url: str) -> tuple[int, int] | None:
+    """Tamaño de una imagen remota, guardado en caché para no descargarla en cada ejecución."""
+    global _sizes
+    if _sizes is None:
+        _sizes = json.loads(SIZE_CACHE.read_text(encoding='utf-8')) if SIZE_CACHE.exists() else {}
+    if url in _sizes:
+        return tuple(_sizes[url]) if _sizes[url] else None
+    if ARGS.offline or not url.startswith('https://'):
+        return None
+    size = None
+    for limit in (65535, 1048575):  # algunos JPEG guardan metadatos largos antes del tamaño
+        try:
+            request = urllib.request.Request(url, headers={'Range': f'bytes=0-{limit}', 'User-Agent': 'portfolio-build'})
+            with urllib.request.urlopen(request, timeout=20) as response:
+                size = parse_image_size(response.read(limit + 1))
+        except OSError:
+            break
+        if size:
+            break
+    _sizes[url] = list(size) if size else None
+    SIZE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    SIZE_CACHE.write_text(json.dumps(_sizes, indent=1, sort_keys=True), encoding='utf-8')
+    return size
+
+
+def table_to_gallery(table: str) -> str | None:
+    """Una tabla de README que solo ordena capturas pasa a ser una galería de figuras con leyenda.
+
+    Filas de imágenes y filas de texto se aceptan; el texto describe las capturas de la fila anterior.
+    Cualquier otra forma de tabla se deja como estaba.
+    """
+    cell = r'<(t[hd])[^>]*>(.*?)</\1>'
+    headers = [strip_tags(c).strip() for _t, c in re.findall(cell, (re.search(r'<thead>(.*?)</thead>', table, re.S) or [None, ''])[1], re.S)]
+    rows = [[c.strip() for _t, c in re.findall(cell, row, re.S)] for row in re.findall(r'<tr>(.*?)</tr>', (re.search(r'<tbody>(.*?)</tbody>', table, re.S) or [None, ''])[1], re.S)]
+    only_image = lambda c: re.fullmatch(r'(?:<a [^>]*>)?\s*<img [^>]*>\s*(?:</a>)?', c) is not None
+    if not rows or not any(all(only_image(c) for c in r if c) and any(r) for r in rows):
+        return None
+    figures, last_row = [], []
+    for r_index, row in enumerate(rows):
+        if any('<img' in c for c in row):
+            if not all(only_image(c) or not c for c in row):
+                return None
+            last_row = []
+            for col, c in enumerate(row):
+                if not c:
+                    continue
+                alt = html.unescape((re.search(r'alt="([^"]*)"', c) or [None, ''])[1])
+                title = headers[col] if col < len(headers) and headers[col] and not any(f['col'] == col for f in figures) else alt
+                figure = {'col': col, 'img': re.sub(r'</?a[^>]*>', '', c), 'title': title, 'text': ''}
+                figures.append(figure)
+                last_row.append(figure)
+        else:
+            if not last_row:
+                return None
+            for col, c in enumerate(row):
+                target = next((f for f in last_row if f['col'] == col), None)
+                if c and target:
+                    target['text'] = c
+                elif c:
+                    return None
+    out = []
+    for f in figures:
+        caption = (f'<strong>{esc(f["title"])}</strong>' if f['title'] else '') + (f' {f["text"]}' if f['text'] else '')
+        out.append(f'<figure>{f["img"]}' + (f'<figcaption>{caption.strip()}</figcaption>' if caption else '') + '</figure>')
+    return f'<div class="readme-galeria{" readme-galeria-unica" if len(out) == 1 else ""}">' + ''.join(out) + '</div>'
+
+
 def render_readme(text: str, meta: dict) -> tuple[str, list[tuple[str, str]]]:
     body = markdown.markdown(text, extensions=['tables', 'fenced_code', 'sane_lists'], output_format='html')
     body = re.sub(r'<h([12])\b', r'<h3', body)
@@ -472,10 +570,15 @@ def render_readme(text: str, meta: dict) -> tuple[str, list[tuple[str, str]]]:
 
     def image(match: re.Match) -> str:
         tag = re.sub(r'\s(width|height)="(?!\d+")[^"]*"', '', match.group(0))
+        src = html.unescape((re.search(r'src="([^"]*)"', tag) or [None, ''])[1])
+        size = image_size(src) if 'width=' not in tag else None
+        if size:  # con ancho y alto el navegador reserva el espacio y la página no salta al cargar
+            tag = tag[:-1].rstrip('/ ') + f' width="{size[0]}" height="{size[1]}">'
         return tag[:-1].rstrip('/ ') + ' loading="lazy" decoding="async">'
 
     body = re.sub(r'<img\b[^>]*>', image, body)
     body = re.sub(r'<table>', '<div class="readme-tabla"><table>', body).replace('</table>', '</table></div>')
+    body = re.sub(r'<div class="readme-tabla"><table>.*?</table></div>', lambda m: table_to_gallery(m.group(0)) or m.group(0), body, flags=re.S)
     return body, toc
 
 

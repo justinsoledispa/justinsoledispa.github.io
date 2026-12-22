@@ -147,3 +147,34 @@
 .contexto-enlace:hover, .contexto-enlace:focus-visible { color: var(--lime); text-decoration-color: var(--lime); }
 .proyecto-contexto + .materia-pager { margin-top: 0; }
 
+/* Capturas del README: galería de figuras con la misma proporción y leyenda */
+.readme-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin: 0 0 1.4rem;
+}
+.readme-galeria figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.readme-galeria img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--black);
+  cursor: zoom-in;
+}
+.readme-galeria-unica { grid-template-columns: minmax(0, 1fr); }
+.readme-galeria-unica img { aspect-ratio: auto; max-height: 70vh; }
+.readme-galeria figcaption { padding: .75rem .9rem .85rem; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.readme-galeria figcaption strong { display: block; margin-bottom: .2rem; color: var(--text); font-size: .92rem; }
+.readme > p > img:only-child { cursor: zoom-in; }
+
