@@ -104,3 +104,6 @@
 .readme-diagrama .diagrama-etiqueta { fill: var(--muted); font-size: 10.5px; }
 .readme-diagrama figcaption { margin-top: .8rem; color: var(--muted); font-family: var(--font-mono, monospace); font-size: .75rem; }
 
+/* Estado del proyecto en la cabecera: mismo badge que en la tarjeta de la materia */
+.hero-proyecto .hero-subtitulo { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
+.hero-proyecto .proyecto-estado { margin-bottom: 0; font-size: .78rem; }

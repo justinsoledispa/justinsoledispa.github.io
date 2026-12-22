@@ -47,6 +47,9 @@ def renamed(url):
     return url
 
 
+APPROVED_STATUS = {'Prototipo académico · experimental': 'Finalizado'}  # AfterRain
+
+
 def comparable_article(article):
     # Lo que agrega tools/build_projects.py no altera el contenido académico.
     article = re.sub(r'\s+data-project-url="[^"]+"', '', article)
@@ -108,6 +111,9 @@ for relative, baseline in manifest.items():
             preserved += 1
             continue
         # Stable project anchors and harmless HTML formatting do not alter content.
+        # Cambios de estado aprobados: el texto del badge no es contenido académico.
+        for old_status, new_status in APPROVED_STATUS.items():
+            original = original.replace(f'>{old_status}</span>', f'>{new_status}</span>')
         original_comparable = comparable_article(original)
         # Agregar la lista de tecnologías a una tarjeta que no la tenía se permite;
         # modificar una lista existente sigue contando como alteración.

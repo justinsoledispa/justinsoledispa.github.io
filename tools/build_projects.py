@@ -134,6 +134,7 @@ def projects_of(subject: dict) -> list[dict]:
             'subject': subject,
             'title': strip_tags(re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S).group(1)),
             'status': strip_tags((re.search(r'<span class="badge[^"]*">(.*?)</span>', body, re.S) or [None, ''])[1]),
+            'status_class': (re.search(r'<span class="(badge[^"]*)">', body) or [None, 'badge'])[1],
             'image': attr(img.group(0) if img else None, 'src').removeprefix('../'),
             'image_alt': attr(img.group(0) if img else None, 'alt'),
             'image_w': attr(img.group(0) if img else None, 'width'),
@@ -603,7 +604,7 @@ def page(project: dict, previous: dict | None, following: dict | None, version: 
       <div class="hero-contenido">
         <span class="hero-etiqueta" data-num="00">PROYECTO · {esc(subject['period'])}</span>
         <h1>{esc(project['title'])}</h1>
-        <p class="hero-subtitulo"><a href="../index.html">{esc(subject['name'])}</a>{' · ' + esc(project['status']) if project['status'] else ''}</p>
+        <p class="hero-subtitulo"><a href="../index.html">{esc(subject['name'])}</a>{f' <span class="{esc(project["status_class"])} proyecto-estado">{esc(project["status"])}</span>' if project['status'] else ''}</p>
         <p class="hero-descripcion">{esc(summary)}</p>
         <div class="hero-acciones">{'<a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a>' if readme_html else '<a class="boton-ver-proyectos" href="#resumen">Ver resumen</a>'}{repo_button}</div>
       </div>
