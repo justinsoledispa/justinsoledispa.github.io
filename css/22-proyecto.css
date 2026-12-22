@@ -178,3 +178,5 @@
 .readme-galeria figcaption strong { display: block; margin-bottom: .2rem; color: var(--text); font-size: .92rem; }
 .readme > p > img:only-child { cursor: zoom-in; }
 
+/* Enlaces externos dentro de la documentación: se abren en otra pestaña */
+.readme a[target="_blank"]::after { content: " ↗"; font-size: .8em; text-decoration: none; display: inline-block; margin-left: .1em; }

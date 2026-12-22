@@ -44,8 +44,9 @@ document.addEventListener('click', async event => {
 function mountLightbox() {
   const images = [...document.querySelectorAll('.thumbnail-proyecto, .readme img')].filter(image => !image.closest('a'));
   if (!images.length) return;
-  let dialog;
+  let dialog, opener;
   const open = image => {
+    opener = image;
     if (!dialog) {
       dialog = create('dialog', { className: 'lightbox' });
       dialog.setAttribute('aria-label', 'Imagen ampliada');
@@ -53,12 +54,15 @@ function mountLightbox() {
       close.addEventListener('click', () => dialog.close());
       dialog.append(close, create('img', { className: 'lightbox-image', alt: '' }), create('p', { className: 'lightbox-caption' }));
       dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
       document.body.append(dialog);
     }
     const big = dialog.querySelector('img');
     big.src = image.currentSrc || image.src;
     big.alt = image.alt;
-    dialog.querySelector('.lightbox-caption').textContent = image.alt;
+    // En las galerías del README la leyenda de la figura describe mejor la captura que el alt.
+    const caption = image.closest('figure')?.querySelector('figcaption')?.textContent.trim();
+    dialog.querySelector('.lightbox-caption').textContent = caption || image.alt;
     dialog.showModal();
   };
   images.forEach(image => {
@@ -190,7 +194,7 @@ function mountCommandPalette() {
   let entries = staticEntries;
   let results = [];
   let selected = 0;
-  let dialog, input, list;
+  let dialog, input, list, returnFocus;
 
   const index = catalog => {
     entries = [
@@ -258,15 +262,19 @@ function mountCommandPalette() {
       if (event.key === 'ArrowDown') { event.preventDefault(); if (results.length) highlight((selected + 1) % results.length); }
       else if (event.key === 'ArrowUp') { event.preventDefault(); if (results.length) highlight((selected - 1 + results.length) % results.length); }
       else if (event.key === 'Enter' && results[selected]) { event.preventDefault(); go(results[selected]); }
+      // En un campo de búsqueda, Escape solo borraría el texto: aquí cierra el buscador de una vez.
+      else if (event.key === 'Escape') { event.preventDefault(); dialog.close(); }
     });
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+    // El foco vuelve a donde estaba al abrir (el botón o, con Ctrl+K, el elemento activo).
+    dialog.addEventListener('close', () => (returnFocus?.isConnected ? returnFocus : trigger).focus({ preventScroll: true }));
     document.body.append(dialog);
   };
 
   const open = () => {
     if (!dialog) build();
     if (dialog.open) return;
+    returnFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : trigger;
     input.value = '';
     search();
     dialog.showModal();

@@ -40,8 +40,16 @@
     transition.finished.finally(() => { element.style.viewTransitionName = ''; });
   };
 
+  /* Si el navegador cancela la transición (por ejemplo al volver con la caché
+     de historial), su promesa "ready" se rechaza; no es un error del sitio. */
+  const quiet = transition => {
+    if (!transition) return;
+    for (const promise of [transition.ready, transition.updateCallbackDone, transition.finished]) promise?.catch(() => {});
+  };
+
   addEventListener('pageswap', event => {
     const to = event.activation?.entry?.url;
+    quiet(event.viewTransition);
     if (!event.viewTransition || !to) return;
     if (isChild(location.href, to)) mark(cardTitleFor(to), event.viewTransition);
     else if (isChild(to, location.href)) mark(document.querySelector('h1'), event.viewTransition);
@@ -49,6 +57,7 @@
 
   addEventListener('pagereveal', event => {
     const from = navigation?.activation?.from?.url;
+    quiet(event.viewTransition);
     if (!event.viewTransition || !from) return;
     if (isChild(from, location.href)) mark(document.querySelector('h1'), event.viewTransition);
     else if (isChild(location.href, from)) mark(cardTitleFor(from), event.viewTransition);
