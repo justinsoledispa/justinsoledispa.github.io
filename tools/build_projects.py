@@ -510,6 +510,8 @@ def page(project: dict, previous: dict | None, following: dict | None, version: 
             repo_name = urlsplit(project['repo']).path.strip('/')
             source_note += f' a partir del código de <a href="{esc(project["repo"])}" target="_blank" rel="noopener noreferrer">{esc(repo_name)}</a>'
         source_note += '.'
+        if meta.get('fuente'):
+            source_note = esc(meta['fuente'])
     elif project['repo'] and meta.get('usar_readme', True):
         fetched = fetch_readme(project['repo'], ARGS.offline)
         if fetched:
