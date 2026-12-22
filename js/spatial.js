@@ -36,14 +36,21 @@ function navigation() {
   nav.append(separator, current);
   bar.append(nav); document.querySelector('.navbar')?.after(bar);
   const dock = document.createElement('div'); dock.className = 'system-dock';
-  dock.innerHTML = '<span data-dock-status>Scroll / explorar</span><progress max="100" value="0" aria-label="Progreso de lectura"></progress>';
+  dock.innerHTML = '<span data-dock-status>Explorado 0%</span><progress max="100" value="0" aria-label="Progreso de lectura"></progress>';
   document.body.append(dock);
+  const status=dock.querySelector('[data-dock-status]'), meter=dock.querySelector('progress');
+  let dockState='reading', percent=0;
+  const showStatus=()=>{status.textContent=dockState==='reading'?`Explorado ${percent}%`:dockState==='loading'?'Abriendo directorio':'Recorriendo';};
   director.subscribe(({state,location})=>{
     current.textContent=location.replace('~/justin/','')||'inicio';
-    dock.querySelector('[data-dock-status]').textContent=state==='reading'?'Scroll / explorar':state==='loading'?'Abriendo directorio':'Recorriendo';
+    dockState=state;showStatus();
   });
   director.add({element:document.body,always:true,update(){
-    dock.querySelector('progress').value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);return false;
+    const value=Math.min(100,Math.max(0,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+    meter.value=value;
+    const rounded=Math.round(value);
+    if(rounded!==percent){percent=rounded;showStatus();}  // el texto solo cambia cuando cambia el número entero
+    return false;
   }});
   const trace=document.createElement('div');trace.className='experience-trace';trace.setAttribute('aria-hidden','true');
   trace.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 0V38l2 2v25l-2 2v33"/><path d="M96 0v65l-2 2v33"/></svg>';
