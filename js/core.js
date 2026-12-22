@@ -1,5 +1,5 @@
-import { director, clamp, mix } from './motion.js?v=202612233';
-import { range, ease } from './motion-config.js?v=202612233';
+import { director, clamp, mix } from './motion.js?v=202612245';
+import { range, ease } from './motion-config.js?v=202612245';
 
 /** Isometric SVG plate stack; the same vector remains readable without JavaScript. */
 export async function mountCore(host) {
