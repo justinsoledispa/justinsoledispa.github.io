@@ -19,15 +19,15 @@
   {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "AfterRain", "description": "Analizar señales sanitarias y ambientales para explorar riesgos posteriores a eventos de inundación; las estimaciones no son diagnósticos médicos ni cuentan con validación clínica.", "url": "https://justinsoledispa.github.io/2026-2-procesamiento-masivo-de-datos/afterrain/", "image": "https://justinsoledispa.github.io/img/proyectos/afterrain/thumbnail.webp", "programmingLanguage": ["Python", "Apache Spark", "Spark MLlib", "Apache Kafka", "Hadoop / HDFS", "Docker", "Streamlit", "Plotly", "Parquet"], "author": {"@type": "Person", "name": "Justin Soledispa", "url": "https://justinsoledispa.github.io/"}, "isPartOf": {"@type": "Course", "name": "Procesamiento Masivo de Datos", "provider": {"@type": "CollegeOrUniversity", "name": "Universidad de Especialidades Espíritu Santo (UEES)"}}, "codeRepository": "https://github.com/josehidalgoc-cpu/PMD---Data-Engineering"}
   </script>
 
-  <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612213">
-  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612213">
-  <link rel="stylesheet" href="../../css/19-motion.css?v=202612213">
-  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612213">
-  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612213">
+  <link rel="stylesheet" href="../../style.css?v=202612233">
+  <link rel="stylesheet" href="../../css/18-spatial.css?v=202612233">
+  <link rel="stylesheet" href="../../css/07-tecnologias.css?v=202612233">
+  <link rel="stylesheet" href="../../css/19-motion.css?v=202612233">
+  <link rel="stylesheet" href="../../css/21-enhancements.css?v=202612233">
+  <link rel="stylesheet" href="../../css/22-proyecto.css?v=202612233">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script src="../../js/page-transitions.js?v=202612213"></script>
+  <script src="../../js/page-transitions.js?v=202612233"></script>
 </head>
 <body class="pagina-materia pagina-proyecto" data-subject="Procesamiento Masivo de Datos">
   <!-- Generado por tools/build_projects.py: edita content/proyectos/afterrain.md, no este archivo. -->
@@ -45,7 +45,7 @@
       <div class="hero-contenido">
         <span class="hero-etiqueta" data-num="00">PROYECTO · 2026-2</span>
         <h1>AfterRain</h1>
-        <p class="hero-subtitulo"><a href="../index.html">Procesamiento Masivo de Datos</a> · Prototipo académico · experimental</p>
+        <p class="hero-subtitulo"><a href="../index.html">Procesamiento Masivo de Datos</a> <span class="badge badge-finalizado proyecto-estado">Finalizado</span></p>
         <p class="hero-descripcion">Analizar señales sanitarias y ambientales para explorar riesgos posteriores a eventos de inundación; las estimaciones no son diagnósticos médicos ni cuentan con validación clínica.</p>
         <div class="hero-acciones"><a class="boton-ver-proyectos" href="#documentacion">Ver documentación</a><a class="boton-secundario" href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></div>
       </div>
@@ -76,16 +76,7 @@
         <article class="readme">
 <p>Integración del trabajo de <strong>José Luis (Data Engineering)</strong> y <strong>Justin (ML, streaming y dashboard)</strong> sobre el historial oficial de <a href="https://github.com/josehidalgoc-cpu/PMD---Data-Engineering" target="_blank" rel="noopener noreferrer">PMD---Data-Engineering</a>. Unidad: provincia × semana epidemiológica; dengue y leptospirosis, horizontes de 2, 3 y 4 semanas.</p>
 <h3 id="doc-flujo-y-persistencia">Flujo y persistencia</h3>
-<pre><code class="language-mermaid">flowchart LR
-  R[Fuentes versionadas: MSP, CHIRPS, ERA5, SAR, población] --&gt; B[Extracción y batch Spark]
-  B --&gt; H[HDFS: Parquet provincial semanal]
-  H --&gt; M[MLlib: Random Forest y GBT]
-  H --&gt; P[Replay Kafka: casos-reportados y clima]
-  M --&gt; S[Spark Structured Streaming]
-  P --&gt; S
-  S --&gt; K[Kafka: alertas-riesgo]
-  S --&gt; D[AfterRain: mapa, ranking y series]
-</code></pre>
+<figure class="readme-diagrama" style="--diagrama-ancho: 320px"><svg viewBox="-1 -1 320 601" role="img" aria-labelledby="diagrama-titulo diagrama-desc"><title id="diagrama-titulo">Diagrama de flujo</title><desc id="diagrama-desc">Fuentes versionadas: MSP, CHIRPS, ERA5, SAR, población → Extracción y batch Spark; Extracción y batch Spark → HDFS: Parquet provincial semanal; HDFS: Parquet provincial semanal → MLlib: Random Forest y GBT; HDFS: Parquet provincial semanal → Replay Kafka: casos-reportados y clima; MLlib: Random Forest y GBT → Spark Structured Streaming; Replay Kafka: casos-reportados y clima → Spark Structured Streaming; Spark Structured Streaming → Kafka: alertas-riesgo; Spark Structured Streaming → AfterRain: mapa, ranking y series</desc><defs><marker id="diagrama-punta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z"/></marker></defs><path class="diagrama-flecha" d="M159 84 C159 104 159 104 159 124" marker-end="url(#diagrama-punta)"/><path class="diagrama-flecha" d="M159 184 C159 204 159 204 159 224" marker-end="url(#diagrama-punta)"/><path class="diagrama-flecha" d="M159 284 C159 304 75 304 75 324" marker-end="url(#diagrama-punta)"/><path class="diagrama-flecha" d="M159 284 C159 304 243 304 243 324" marker-end="url(#diagrama-punta)"/><path class="diagrama-flecha" d="M75 399 C75 419 159 419 159 439" marker-end="url(#diagrama-punta)"/><path class="diagrama-flecha" d="M243 399 C243 419 159 419 159 439" marker-end="url(#diagrama-punta)"/><path class="diagrama-flecha" d="M159 499 C159 519 75 519 75 539" marker-end="url(#diagrama-punta)"/><path class="diagrama-flecha" d="M159 499 C159 519 243 519 243 539" marker-end="url(#diagrama-punta)"/><g class="diagrama-nodo"><rect x="84" y="0" width="150" height="84"/><text text-anchor="middle"><tspan x="159" y="24">Fuentes</tspan><tspan x="159" y="38">versionadas: MSP,</tspan><tspan x="159" y="54">CHIRPS, ERA5, SAR,</tspan><tspan x="159" y="68">población</tspan></text></g><g class="diagrama-nodo"><rect x="84" y="130" width="150" height="54"/><text text-anchor="middle"><tspan x="159" y="154">Extracción y batch</tspan><tspan x="159" y="168">Spark</tspan></text></g><g class="diagrama-nodo"><rect x="84" y="230" width="150" height="54"/><text text-anchor="middle"><tspan x="159" y="254">HDFS: Parquet</tspan><tspan x="159" y="268">provincial semanal</tspan></text></g><g class="diagrama-nodo"><rect x="0" y="330" width="150" height="69"/><text text-anchor="middle"><tspan x="75" y="361">MLlib: Random</tspan><tspan x="75" y="376">Forest y GBT</tspan></text></g><g class="diagrama-nodo"><rect x="168" y="330" width="150" height="69"/><text text-anchor="middle"><tspan x="243" y="354">Replay Kafka:</tspan><tspan x="243" y="368">casos-reportados y</tspan><tspan x="243" y="384">clima</tspan></text></g><g class="diagrama-nodo"><rect x="84" y="445" width="150" height="54"/><text text-anchor="middle"><tspan x="159" y="468">Spark Structured</tspan><tspan x="159" y="484">Streaming</tspan></text></g><g class="diagrama-nodo diagrama-nodo-final"><rect x="0" y="545" width="150" height="54"/><text text-anchor="middle"><tspan x="75" y="568">Kafka:</tspan><tspan x="75" y="584">alertas-riesgo</tspan></text></g><g class="diagrama-nodo diagrama-nodo-final"><rect x="168" y="545" width="150" height="54"/><text text-anchor="middle"><tspan x="243" y="568">AfterRain: mapa,</tspan><tspan x="243" y="584">ranking y series</tspan></text></g></svg><figcaption>Diagrama generado a partir del bloque Mermaid del README.</figcaption></figure>
 <p>Hadoop 3.3.6, Kafka 3.8.0 KRaft, Spark 3.5.3 / Scala 2.12 / Java 17; conector <code>spark-sql-kafka-0-10_2.12:3.5.3</code>. Los datos procesados son Parquet Snappy, particionados por <code>anio</code> y <code>semana_epidemiologica</code>.</p>
 <ul>
 <li><code>/raw</code>: fuentes publicadas; no se vuelven a descargar. Las extracciones anteriores se preservan durante la transición.</li>
@@ -129,7 +120,7 @@
     <p>© 2026 Justin Soledispa.</p>
   </footer>
   <script src="../../script.js"></script>
-  <script type="module" src="../../js/spatial.js?v=202612213"></script>
-  <script type="module" src="../../js/enhancements.js?v=202612213"></script>
+  <script type="module" src="../../js/spatial.js?v=202612233"></script>
+  <script type="module" src="../../js/enhancements.js?v=202612233"></script>
 </body>
 </html>
