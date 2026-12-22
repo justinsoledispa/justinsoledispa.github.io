@@ -208,3 +208,7 @@ footer p { max-width: var(--max-width); margin-inline: auto; font-size: 13px; }
   .hero, .seccion-amplia { min-height: 0; padding-block: 25px; break-inside: avoid; }
   .reveal { opacity: 1; transform: none; animation: none; }
 }
+
+/* Proyecto representativo en las tarjetas de la galería: cyan, igual que en las tarjetas de materia */
+.spatial-card .spatial-card-reference { color: var(--cyan); font: 14px/1.45 var(--font-mono); }
+.system-dock [data-dock-status] { font-variant-numeric: tabular-nums; }

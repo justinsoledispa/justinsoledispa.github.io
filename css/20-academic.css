@@ -67,8 +67,7 @@
 .stack-capa-lista li::before { content: none; }
 .tech-node { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--cyan); font: 14px/1.35 var(--font-mono); text-decoration: none; transition: color var(--motion-feedback, .18s), background-color var(--motion-feedback, .18s), border-color var(--motion-feedback, .18s); }
 .tech-node:hover,.tech-node:focus-visible { border-color: var(--lime); background: var(--black); color: var(--lime); outline: 2px solid transparent; }
-.tech-node:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.spatial-card-reference { color: var(--lime) !important; font: 14px/1.45 var(--font-mono) !important; }
+.tech-node:focus-visible { outline:var(--focus-ring); outline-offset: 2px; }
 .flat-list-heading { grid-column: 1 / -1; max-width: 760px; margin-bottom: 8px; }
 .flat-list-heading h2 { margin-bottom: 8px; font-size: clamp(26px, 3vw, 40px); }
 .flat-list-heading p { color: var(--muted); }
