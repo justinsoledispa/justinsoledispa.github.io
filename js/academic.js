@@ -1,5 +1,5 @@
-import { director, clamp } from './motion.js?v=202612213';
-import { range, ease } from './motion-config.js?v=202612213';
+import { director, clamp } from './motion.js?v=202612233';
+import { range, ease } from './motion-config.js?v=202612233';
 
 const relations = [
   ['frontend', 'backend', 'frontend-backend'],
