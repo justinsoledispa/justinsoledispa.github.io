@@ -300,6 +300,135 @@ ALLOWED_ATTRS = {
 }
 
 
+MERMAID_EDGE = re.compile(r'^([A-Za-z_]\w*)(?:\[([^\]]*)\])?\s*-->\s*(?:\|([^|]*)\|\s*)?([A-Za-z_]\w*)(?:\[([^\]]*)\])?;?$')
+MERMAID_NODE = re.compile(r'^([A-Za-z_]\w*)\[([^\]]*)\];?$')
+
+
+def wrap_label(label: str, width: int = 19) -> list[str]:
+    lines, line = [], ''
+    for word in label.split():
+        if line and len(line) + 1 + len(word) > width:
+            lines.append(line)
+            line = word
+        else:
+            line = f'{line} {word}'.strip()
+    return [*lines, line] if line else lines or ['']
+
+
+def mermaid_svg(source: str) -> str | None:
+    """Dibuja un flowchart Mermaid sencillo (nodos con [texto] y flechas -->) como SVG estático.
+
+    Si el diagrama usa algo que este dibujo no soporta, devuelve None y se deja el bloque de código.
+    """
+    lines = [l.strip() for l in source.strip().splitlines() if l.strip() and not l.strip().startswith('%%')]
+    head = re.match(r'^(?:flowchart|graph)\s+(LR|RL|TD|TB|BT)$', lines[0]) if lines else None
+    if not head:
+        return None
+    horizontal = head.group(1) in ('LR', 'RL')
+    labels, order, edges = {}, [], []
+
+    def node(id_: str, label: str | None) -> None:
+        if id_ not in labels:
+            order.append(id_)
+            labels[id_] = id_
+        if label:
+            labels[id_] = label.strip().strip('"')
+
+    for line in lines[1:]:
+        edge, single = MERMAID_EDGE.match(line), MERMAID_NODE.match(line)
+        if edge:
+            node(edge.group(1), edge.group(2))
+            node(edge.group(4), edge.group(5))
+            edges.append((edge.group(1), edge.group(4), (edge.group(3) or '').strip()))
+        elif single:
+            node(single.group(1), single.group(2))
+        else:
+            return None
+    if not edges:
+        return None
+
+    # Capa de cada nodo = camino más largo desde un nodo inicial (el diagrama no debe tener ciclos).
+    layer = {id_: 0 for id_ in order}
+    for _ in range(len(order)):
+        changed = False
+        for a, b, _label in edges:
+            if layer[b] < layer[a] + 1:
+                layer[b], changed = layer[a] + 1, True
+        if not changed:
+            break
+    else:
+        return None
+    columns: dict[int, list[str]] = {}
+    for id_ in order:
+        columns.setdefault(layer[id_], []).append(id_)
+    if horizontal and len(columns) > 4:
+        horizontal = False  # con más de 4 niveles, en horizontal el texto quedaría ilegible en la columna de lectura
+
+    node_w, line_h, pad, gap_main, gap_cross = 150, 15, 12, 46, 18
+    wrapped = {id_: wrap_label(labels[id_]) for id_ in order}
+    height = {id_: len(wrapped[id_]) * line_h + pad * 2 for id_ in order}
+    span = {c: sum(height[i] for i in ids) + gap_cross * (len(ids) - 1) for c, ids in columns.items()}
+    cross_total = max(span.values()) if horizontal else 0
+    box = {}
+    for c, ids in sorted(columns.items()):
+        if horizontal:
+            y = (cross_total - span[c]) / 2
+            for id_ in ids:
+                box[id_] = (c * (node_w + gap_main), y, node_w, height[id_])
+                y += height[id_] + gap_cross
+        else:
+            row_h = max(height[i] for i in ids)
+            x = 0
+            for id_ in ids:
+                box[id_] = (x, 0, node_w, row_h)
+                x += node_w + gap_cross
+    if not horizontal:  # filas centradas y apiladas
+        widths = {c: len(ids) * node_w + gap_cross * (len(ids) - 1) for c, ids in columns.items()}
+        total_w, y = max(widths.values()), 0
+        for c, ids in sorted(columns.items()):
+            row_h = max(height[i] for i in ids)
+            offset = (total_w - widths[c]) / 2
+            for id_ in ids:
+                x, _y, w, _h = box[id_]
+                box[id_] = (x + offset, y, w, row_h)
+            y += row_h + gap_main
+    width = max(x + w for x, y, w, h in box.values())
+    total_h = max(y + h for x, y, w, h in box.values())
+    sources = {a for a, _b, _l in edges}
+
+    parts = []
+    for a, b, label in edges:
+        ax, ay, aw, ah = box[a]
+        bx, by, bw, bh = box[b]
+        if horizontal:
+            x1, y1, x2, y2 = ax + aw, ay + ah / 2, bx - 6, by + bh / 2
+            mid = (x1 + x2) / 2
+            d = f'M{x1:.0f} {y1:.0f} C{mid:.0f} {y1:.0f} {mid:.0f} {y2:.0f} {x2:.0f} {y2:.0f}'
+        else:
+            x1, y1, x2, y2 = ax + aw / 2, ay + ah, bx + bw / 2, by - 6
+            mid = (y1 + y2) / 2
+            d = f'M{x1:.0f} {y1:.0f} C{x1:.0f} {mid:.0f} {x2:.0f} {mid:.0f} {x2:.0f} {y2:.0f}'
+        parts.append(f'<path class="diagrama-flecha" d="{d}" marker-end="url(#diagrama-punta)"/>')
+        if label:
+            parts.append(f'<text class="diagrama-etiqueta" x="{(x1 + x2) / 2:.0f}" y="{(y1 + y2) / 2 - 6:.0f}" text-anchor="middle">{esc(label)}</text>')
+    for id_ in order:
+        x, y, w, h = box[id_]
+        kind = 'diagrama-nodo diagrama-nodo-final' if id_ not in sources else 'diagrama-nodo'
+        text_y = y + h / 2 - (len(wrapped[id_]) - 1) * line_h / 2 + 4
+        spans = ''.join(f'<tspan x="{x + w / 2:.0f}" y="{text_y + i * line_h:.0f}">{esc(t)}</tspan>' for i, t in enumerate(wrapped[id_]))
+        parts.append(f'<g class="{kind}"><rect x="{x:.0f}" y="{y:.0f}" width="{w}" height="{h:.0f}"/><text text-anchor="middle">{spans}</text></g>')
+
+    description = '; '.join(f'{labels[a]} → {labels[b]}' + (f' ({label})' if label else '') for a, b, label in edges)
+    w_box, h_box = width + 2, total_h + 2
+    return (f'<figure class="readme-diagrama" style="--diagrama-ancho: {w_box:.0f}px">'
+            f'<svg viewBox="-1 -1 {w_box:.0f} {h_box:.0f}" role="img" aria-labelledby="diagrama-titulo diagrama-desc">'
+            f'<title id="diagrama-titulo">Diagrama de flujo</title><desc id="diagrama-desc">{esc(description)}</desc>'
+            '<defs><marker id="diagrama-punta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+            '<path d="M0 0 L8 4 L0 8 z"/></marker></defs>'
+            + ''.join(parts) +
+            '</svg><figcaption>Diagrama generado a partir del bloque Mermaid del README.</figcaption></figure>')
+
+
 def render_readme(text: str, meta: dict) -> tuple[str, list[tuple[str, str]]]:
     body = markdown.markdown(text, extensions=['tables', 'fenced_code', 'sane_lists'], output_format='html')
     body = re.sub(r'<h([12])\b', r'<h3', body)
@@ -317,6 +446,12 @@ def render_readme(text: str, meta: dict) -> tuple[str, list[tuple[str, str]]]:
     body = re.sub(r'\b(src|href)=(["\'])(.*?)\2', absolute, body)
     body = nh3.clean(body, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS, link_rel=None,
                      url_schemes={'http', 'https', 'mailto'})
+
+    def diagram(match: re.Match) -> str:
+        # El SVG se arma después de limpiar el HTML: sus textos salen escapados con esc().
+        return mermaid_svg(html.unescape(match.group(1))) or match.group(0)
+
+    body = re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>', diagram, body, flags=re.S)
 
     toc, used = [], {'inicio', 'resumen', 'documentacion', 'contenido'}
 

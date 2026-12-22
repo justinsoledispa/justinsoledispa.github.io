@@ -78,3 +78,29 @@
   .readme { font-size: .97rem; }
   .readme h3 { font-size: 1.3rem; }
 }
+
+/* Diagramas Mermaid del README, dibujados como SVG por tools/build_projects.py */
+.readme-diagrama {
+  margin: 1.6rem 0;
+  padding: 1.2rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--black);
+}
+.readme-diagrama svg {
+  display: block;
+  width: 100%;
+  max-width: var(--diagrama-ancho);
+  height: auto;
+  margin-inline: auto;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 12px;
+}
+.readme-diagrama .diagrama-nodo rect { fill: var(--panel-alt); stroke: var(--cyan); stroke-width: 1.2; }
+.readme-diagrama .diagrama-nodo text { fill: var(--text); }
+.readme-diagrama .diagrama-nodo-final rect { stroke: var(--lime); }
+.readme-diagrama .diagrama-flecha { fill: none; stroke: var(--line-strong); stroke-width: 1.4; }
+.readme-diagrama marker path { fill: var(--line-strong); }
+.readme-diagrama .diagrama-etiqueta { fill: var(--muted); font-size: 10.5px; }
+.readme-diagrama figcaption { margin-top: .8rem; color: var(--muted); font-family: var(--font-mono, monospace); font-size: .75rem; }
+

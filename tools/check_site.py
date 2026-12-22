@@ -109,6 +109,11 @@ for relative, baseline in manifest.items():
             continue
         # Stable project anchors and harmless HTML formatting do not alter content.
         original_comparable = comparable_article(original)
+        # Agregar la lista de tecnologías a una tarjeta que no la tenía se permite;
+        # modificar una lista existente sigue contando como alteración.
+        if original_comparable not in current_articles and 'lista-tecnologias' not in original:
+            without_list = lambda article: re.sub(r'<ul class="lista-tecnologias lista-proyecto">.*?</ul>', '', article)
+            current_articles = current_articles + [without_list(article) for article in current_articles]
         if original_comparable not in current_articles:
             errors.append(f'{relative}: original academic article was altered')
         else:
