@@ -1,7 +1,8 @@
 /* Mejoras progresivas: buscador (Ctrl+K), filtro por tecnología, ampliación
    de capturas y copiar correo. Sin este módulo todo el contenido sigue
    disponible como HTML normal. */
-import { loadCatalog, siteRoot } from './catalog.js?v=202612233';
+import { loadCatalog, siteRoot } from './catalog.js?v=202612245';
+import './ambient-light.js?v=202612245';
 
 const page = path => new URL(path, siteRoot).href;
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

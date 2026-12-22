@@ -301,3 +301,18 @@ a.coursework-chip:hover::after, a.coursework-chip:focus-visible::after { width: 
   .navbar-logo { font-size: 13px; }
   .command-trigger { margin-right: 0; padding-inline: .55rem; }
 }
+
+/* Iluminación ambiental (js/ambient-light.js): brillo tenue bajo el contenido */
+.has-ambient { isolation: isolate; }
+.ambient-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    color-mix(in srgb, var(--violet-light) 9%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--motion-component) var(--motion-ease);
+}
+.has-ambient.is-lit > .ambient-glow { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ambient-glow { display: none; } }
