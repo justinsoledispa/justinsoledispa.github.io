@@ -2,7 +2,7 @@
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity var(--motion-reveal) var(--motion-ease), transform var(--motion-reveal) var(--motion-ease);
 }
 
 .reveal.is-visible {
@@ -11,5 +11,5 @@
 }
 
 .tarjeta-materia.reveal.is-visible:hover {
-  transform: translateY(-10px);
+  transform: translateY(var(--lift-card));
 }

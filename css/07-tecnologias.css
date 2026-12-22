@@ -65,7 +65,7 @@
   align-items: center;
   padding: 1.5rem 1.8rem;
   border-bottom: 1px solid var(--line-strong);
-  transition: background-color 0.18s ease, transform 0.18s ease;
+  transition: background-color var(--motion-feedback) var(--motion-ease), transform var(--motion-component) var(--motion-ease);
 }
 
 .stack-capa:last-child {

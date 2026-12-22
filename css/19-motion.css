@@ -1,5 +1,5 @@
 /* Phase 1.1: one scroll clock, continuous planes, no component-specific playback UI. */
-:root { --motion-feedback:.18s; --motion-reveal:.48s; --motion-travel:.68s; --motion-restore:.56s; --motion-ease:cubic-bezier(.22,.72,.2,1); --route-height:44px; --scene-top:calc(var(--nav-height) + var(--route-height)); --dock-height:38px; }
+:root { --motion-travel:.68s; --motion-restore:.56s; --route-height:44px; --scene-top:calc(var(--nav-height) + var(--route-height)); --dock-height:38px; }
 html { scroll-behavior:auto; scroll-padding-top:calc(var(--scene-top) + 24px); }
 html,body { overflow-x:clip; }
 body { padding-top:var(--scene-top); }
@@ -68,7 +68,7 @@ main { position:relative; }
 .spatial-card a { background:var(--violet); color:var(--text); }
 .spatial-card button:hover { background:var(--lime); color:var(--black); }
 .spatial-card a:hover { background:var(--cyan); color:var(--black); }
-.spatial-card button:focus-visible,.spatial-card a:focus-visible { outline:2px solid var(--lime); outline-offset:3px; }
+.spatial-card button:focus-visible,.spatial-card a:focus-visible { outline:var(--focus-ring); outline-offset:3px; }
 .spatial-card a:focus-visible { outline-color:var(--cyan); }
 .spatial-card.is-approaching { border-color:var(--cyan); }
 .spatial-hud { position:absolute; z-index:6; left:var(--gutter); right:var(--gutter); bottom:18px; display:flex; justify-content:space-between; align-items:center; gap:18px; color:var(--muted); font:13px/1.4 var(--font-mono); }
@@ -79,7 +79,7 @@ main { position:relative; }
 .view-switch label { display:flex; align-items:center; min-height:42px; padding:5px 10px; cursor:pointer; color:var(--muted); }
 .view-switch input { width:16px; height:16px; margin-right:7px; accent-color:var(--lime); }
 .view-switch label:has(input:checked) { background:var(--panel); color:var(--lime); }
-.view-switch input:focus-visible { outline:2px solid var(--lime); outline-offset:3px; }
+.view-switch input:focus-visible { outline:var(--focus-ring); outline-offset:3px; }
 .view-switch label:has(input:disabled) { cursor:not-allowed; }
 .stage-address { display:none; }
 .spatial-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -163,7 +163,7 @@ body {font-size:var(--type-body);line-height:1.65;}
 .view-switch-track {position:relative;display:block;flex:none;width:46px;height:24px;border:1px solid var(--lime);background:color-mix(in srgb,var(--lime) 16%,var(--black));}
 .view-switch-track>span {position:absolute;top:3px;left:3px;width:16px;height:16px;background:var(--lime);transition:transform var(--motion-feedback,.18s) var(--motion-ease,ease);}
 .view-switch[aria-checked="true"] .view-switch-track>span {transform:translateX(22px);}
-.view-switch:focus-visible {outline:2px solid var(--lime);outline-offset:3px;}
+.view-switch:focus-visible {outline:var(--focus-ring);outline-offset:3px;}
 .view-switch:disabled {cursor:not-allowed;opacity:.6;}
 .spatial-card>.spatial-card-period-badge {display:inline-flex;align-items:center;width:fit-content;min-height:28px;padding:5px 9px;border:1px solid var(--lime);border-radius:0;background:var(--lime);color:var(--black);font:700 13px/1.3 var(--font-mono);}
 .materia-meta .semestre,.badge-contador {border:1px solid var(--lime);border-radius:0;background:var(--lime);color:var(--black);}

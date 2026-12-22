@@ -1,5 +1,5 @@
 ﻿/* =========================================================
-   ESTRUCTURA DE DATOS - AJUSTES ESPECÍFICOS
+   SISTEMAS DISTRIBUIDOS - AJUSTES ESPECÍFICOS
    Hereda la estética global desde ../style.css
    ========================================================= */
 
@@ -17,11 +17,11 @@
   color: var(--cyan);
   margin-right: 0.7rem;
 }
-.materia-estructura-datos .hero h1 {
+.materia-sistemas-distribuidos .hero h1 {
   max-width: 980px;
 }
 
-.materia-estructura-datos .hero-descripcion {
+.materia-sistemas-distribuidos .hero-descripcion {
   max-width: 720px;
 }
 
@@ -29,36 +29,36 @@
    2. PROYECTOS
    ========================================================= */
 
-.materia-estructura-datos .grid-proyectos-doble {
+.materia-sistemas-distribuidos .grid-proyectos-doble {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
 }
 
-.materia-estructura-datos .tarjeta-proyecto-edd {
+.materia-sistemas-distribuidos .tarjeta-proyecto-edd {
   min-height: 420px;
   gap: 1.25rem;
 }
 
-.materia-estructura-datos .tarjeta-proyecto-edd .materia-header {
+.materia-sistemas-distribuidos .tarjeta-proyecto-edd .materia-header {
   margin-bottom: 0;
 }
 
-.materia-estructura-datos .tarjeta-proyecto-edd h3 {
+.materia-sistemas-distribuidos .tarjeta-proyecto-edd h3 {
   font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
-.materia-estructura-datos .tarjeta-proyecto-edd p {
+.materia-sistemas-distribuidos .tarjeta-proyecto-edd p {
   color: var(--text);
   font-size: 1rem;
   line-height: 1.75;
 }
 
-.materia-estructura-datos .lista-proyecto {
+.materia-sistemas-distribuidos .lista-proyecto {
   margin-top: auto;
   margin-bottom: 0.25rem;
 }
 
-.materia-estructura-datos .tarjeta-proyecto-edd .boton-ver-proyectos {
+.materia-sistemas-distribuidos .tarjeta-proyecto-edd .boton-ver-proyectos {
   width: fit-content;
   max-width: max-content;
   align-self: flex-start;
@@ -69,15 +69,15 @@
    3. ESTRUCTURAS APLICADAS
    ========================================================= */
 
-.materia-estructura-datos .grid-estructuras {
+.materia-sistemas-distribuidos .grid-estructuras {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.materia-estructura-datos .grid-estructuras .tarjeta-tecnologia {
+.materia-sistemas-distribuidos .grid-estructuras .tarjeta-tecnologia {
   min-height: 245px;
 }
 
-.materia-estructura-datos .grid-estructuras .tarjeta-tecnologia h3 {
+.materia-sistemas-distribuidos .grid-estructuras .tarjeta-tecnologia h3 {
   font-size: clamp(1.15rem, 2vw, 1.55rem);
 }
 
@@ -85,11 +85,11 @@
    4. TECNOLOGÍAS Y FUNCIONAMIENTO
    ========================================================= */
 
-.materia-estructura-datos .grid-funcionamiento {
+.materia-sistemas-distribuidos .grid-funcionamiento {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.materia-estructura-datos .grid-funcionamiento .tarjeta-tecnologia {
+.materia-sistemas-distribuidos .grid-funcionamiento .tarjeta-tecnologia {
   min-height: 220px;
 }
 
@@ -97,15 +97,15 @@
    5. REGRESO
    ========================================================= */
 
-.materia-estructura-datos .seccion-volver {
+.materia-sistemas-distribuidos .seccion-volver {
   padding: 4.5rem 0;
 }
 
-.materia-estructura-datos .seccion-volver .panel-contacto {
+.materia-sistemas-distribuidos .seccion-volver .panel-contacto {
   max-width: 100%;
 }
 
-.materia-estructura-datos .seccion-volver .boton-contacto {
+.materia-sistemas-distribuidos .seccion-volver .boton-contacto {
   width: fit-content;
   max-width: max-content;
   padding-inline: 1.4rem;
@@ -116,29 +116,29 @@
    ========================================================= */
 
 @media (max-width: 1100px) {
-  .materia-estructura-datos .grid-estructuras {
+  .materia-sistemas-distribuidos .grid-estructuras {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
-  .materia-estructura-datos .grid-proyectos-doble,
-  .materia-estructura-datos .grid-funcionamiento {
+  .materia-sistemas-distribuidos .grid-proyectos-doble,
+  .materia-sistemas-distribuidos .grid-funcionamiento {
     grid-template-columns: 1fr;
   }
 
-  .materia-estructura-datos .tarjeta-proyecto-edd {
+  .materia-sistemas-distribuidos .tarjeta-proyecto-edd {
     min-height: auto;
   }
 }
 
 @media (max-width: 760px) {
-  .materia-estructura-datos .grid-estructuras {
+  .materia-sistemas-distribuidos .grid-estructuras {
     grid-template-columns: 1fr;
   }
 
-  .materia-estructura-datos .tarjeta-proyecto-edd .boton-ver-proyectos,
-  .materia-estructura-datos .seccion-volver .boton-contacto {
+  .materia-sistemas-distribuidos .tarjeta-proyecto-edd .boton-ver-proyectos,
+  .materia-sistemas-distribuidos .seccion-volver .boton-contacto {
     width: 100%;
     max-width: none;
   }
@@ -147,7 +147,6 @@
 .hero-materia h1 {
   font-size: clamp(2.7rem, 5.2vw, 4.9rem);
   line-height: 0.98;
-  letter-spacing: -0.055em;
   max-width: 900px;
 }
 .tarjeta-proyecto .proyecto-detalle p {

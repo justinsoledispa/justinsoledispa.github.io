@@ -17,6 +17,20 @@
   --font-main: Arial, Helvetica, sans-serif;
   --font-mono: "IBM Plex Mono", "JetBrains Mono", monospace;
 
+  /* Interacción: un solo anillo de foco y dos alturas de elevación. */
+  --focus-ring: 2px solid var(--lime);
+  --focus-offset: 3px;
+  --lift-control: -3px;  /* botones y paginadores */
+  --lift-card: -5px;     /* tarjetas completas */
+
+  /* Movimiento: microinteracciones < componentes < secciones.
+     Las visualizaciones especiales (Exploded View, Git Tree, galería 3D,
+     stack) conservan sus tiempos propios en 18-20. */
+  --motion-feedback: .18s;   /* color, borde, fondo al hover/focus */
+  --motion-component: .28s;  /* desplazamientos de tarjetas, toasts, iconos */
+  --motion-reveal: .48s;     /* apariciones de sección */
+  --motion-ease: cubic-bezier(.22, .72, .2, 1);
+
   --radius: 0;
   --max-width: 1180px;
   --nav-height: 64px;

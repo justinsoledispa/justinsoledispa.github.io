@@ -13,15 +13,17 @@
 /* ---------- Resumen y tecnologías ---------- */
 .aporte-destacado { width: auto; max-width: 900px; margin: 0 0 1.75rem; font-size: 1.05rem; }
 .proyecto-resumen { margin-top: 0; }
-.proyecto-techs { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; }
+/* Mismo chip que .lista-tecnologias (07-tecnologias), pero como enlace al filtro. */
+.proyecto-techs { display: flex; flex-wrap: wrap; gap: .7rem; list-style: none; }
 .proyecto-techs a {
-  display: inline-block; padding: .45rem .8rem; border: 1px solid var(--line-strong); background: var(--bg);
-  color: var(--text); font: 700 .85rem/1.2 var(--font-mono); text-decoration: none; transition: border-color .2s, color .2s;
+  display: inline-flex; align-items: center; min-height: 34px; padding: .45rem .7rem; border: 1px solid var(--line); background: var(--bg);
+  color: var(--cyan); font: 700 var(--type-meta, .8rem)/1.2 var(--font-mono); letter-spacing: .03em; text-decoration: none; transition: border-color var(--motion-feedback) var(--motion-ease), color var(--motion-feedback) var(--motion-ease);
 }
 .proyecto-techs a:hover, .proyecto-techs a:focus-visible { border-color: var(--lime); color: var(--lime); }
 
 /* ---------- Documentación (README) ---------- */
-.readme-fuente { color: var(--muted); font: .85rem/1.5 var(--font-mono); }
+/* Más específico que .encabezado-seccion p (19-motion), que la agrandaba al cuerpo de texto. */
+.encabezado-seccion .readme-fuente { color: var(--muted); font: .85rem/1.5 var(--font-mono); }
 .readme-fuente a { color: var(--cyan); }
 .readme-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 .readme-layout:has(.readme-indice) { grid-template-columns: 220px minmax(0, 1fr); }
@@ -43,7 +45,7 @@
 .readme li::marker { color: var(--lime); }
 .readme a { color: var(--cyan); text-underline-offset: .18em; }
 .readme a:hover { color: var(--lime); }
-.readme strong { color: #fff; }
+.readme strong { color: var(--text); }
 .readme hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--line); }
 .readme blockquote { padding: .75rem 1rem; border-left: 3px solid var(--violet-light); background: var(--panel); color: var(--muted); }
 .readme blockquote > :last-child { margin-bottom: 0; }

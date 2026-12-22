@@ -8,22 +8,14 @@
 .tarjeta-hackaton {
   width: 100%;
   border-left-color: var(--violet);
-    transition:
-    transform 0.18s ease,
-    border-color 0.18s ease,
-    background-color 0.18s ease,
-    box-shadow 0.18s ease;
+  transition: transform var(--motion-component) var(--motion-ease), border-color var(--motion-feedback) var(--motion-ease), background-color var(--motion-feedback) var(--motion-ease);
 }
 
 .tarjeta-hackaton:hover,
 .tarjeta-hackaton.reveal.is-visible:hover {
-  transform: translateY(-10px);
+  transform: translateY(var(--lift-card));
   background: var(--panel-alt);
-  border-color: var(--violet);
-  border-left-color: var(--violet);
-  box-shadow:
-    0 0 0 1px rgba(139, 92, 246, 0.45),
-    0 18px 38px rgba(139, 92, 246, 0.18);
+  border-color: var(--violet-light);
 }
 
 .hackaton-layout {

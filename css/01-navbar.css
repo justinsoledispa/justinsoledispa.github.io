@@ -60,7 +60,7 @@
   line-height: 1.2;
   text-decoration: none;
   text-transform: uppercase;
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  transition: color var(--motion-feedback) var(--motion-ease), border-color var(--motion-feedback) var(--motion-ease), background-color var(--motion-feedback) var(--motion-ease);
   white-space: nowrap;
 }
 
@@ -69,7 +69,6 @@
   color: var(--cyan);
   background: var(--panel);
   border-color: var(--cyan);
-  outline: none;
 }
 
 .navbar-links a.activo,
@@ -100,7 +99,7 @@
   border: 1px solid var(--line-strong);
   color: var(--text);
   cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease;
+  transition: border-color var(--motion-feedback) var(--motion-ease), color var(--motion-feedback) var(--motion-ease);
   flex-shrink: 0;
 }
 
@@ -108,7 +107,6 @@
 .navbar-toggle:focus-visible {
   border-color: var(--cyan);
   color: var(--cyan);
-  outline: none;
 }
 
 .navbar-toggle-icon {
@@ -117,7 +115,7 @@
   height: 2px;
   background: currentColor;
   position: relative;
-  transition: background-color 0.16s ease;
+  transition: background-color var(--motion-feedback) var(--motion-ease);
 }
 
 .navbar-toggle-icon::before,
@@ -128,7 +126,7 @@
   width: 100%;
   height: 2px;
   background: currentColor;
-  transition: transform 0.22s ease, top 0.22s ease;
+  transition: transform var(--motion-component) var(--motion-ease), top var(--motion-component) var(--motion-ease);
 }
 
 .navbar-toggle-icon::before { top: -6px; }

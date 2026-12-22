@@ -1,5 +1,5 @@
 /* Spatial layer. Original tokens and academic components remain the source of truth. */
-:root { --max-width: 1320px; --spatial-ease: cubic-bezier(.22,.72,.2,1); --gutter: clamp(20px, 4vw, 64px); }
+:root { --max-width: 1320px; --spatial-ease: var(--motion-ease); --gutter: clamp(20px, 4vw, 64px); }
 body { padding-bottom: 38px; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
@@ -35,7 +35,8 @@ button:disabled { cursor: default; opacity: .4; }
 .boton-ver-proyectos::before, .boton-contacto::before, .boton-secundario::before { content: none; }
 .boton-ver-proyectos::after, .boton-contacto::after { content: "↗"; margin-left: 24px; }
 .boton-secundario::after { content: none; }
-.boton-ver-proyectos:hover, .boton-contacto:hover, .boton-secundario:hover { transform: translateY(-3px); }
+.boton-ver-proyectos:hover, .boton-contacto:hover, .boton-secundario:hover,
+.boton-ver-proyectos:focus-visible, .boton-contacto:focus-visible, .boton-secundario:focus-visible { transform: translateY(var(--lift-control)); }
 .panel-resumen { background: transparent; border: 0; padding: 0; gap: 0; }
 .panel-resumen::before { display: none; }
 .panel-resumen .resumen-item { border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 20px 0; }
@@ -53,8 +54,8 @@ h2 { font-size: clamp(32px, 4.3vw, 60px); }
 .pagina-materia .hero h1 { font-size: clamp(34px,5.8vw,82px); }
 .badge, .semestre, .proyecto-detalle h4 { font-size: 13px; letter-spacing: 0; text-transform: none; }
 .lista-tecnologias li { font-size: 13px; }
-.tarjeta-materia, .tarjeta-certificacion { transition: transform .3s var(--spatial-ease), border-color .2s; }
-.tarjeta-materia:hover, .tarjeta-materia.reveal.is-visible:hover, .tarjeta-certificacion:hover { transform: translateY(-5px); border-color: var(--violet-light); }
+.tarjeta-materia, .tarjeta-certificacion { transition: transform var(--motion-component) var(--motion-ease), border-color var(--motion-feedback) var(--motion-ease); }
+.tarjeta-materia:hover, .tarjeta-materia.reveal.is-visible:hover, .tarjeta-certificacion:hover { transform: translateY(var(--lift-card)); border-color: var(--violet-light); }
 .tarjeta-materia:hover .badge-contador { box-shadow: none; }
 .custom-cursor { width: 22px; height: 22px; border-radius: 0; background: transparent; box-shadow: none; z-index: 2001; }
 .custom-cursor.is-hovering { width: 34px; height: 34px; background: transparent; }
@@ -86,14 +87,14 @@ h2 { font-size: clamp(32px, 4.3vw, 60px); }
 .view-switch label { display: flex; align-items: center; min-height: 42px; padding: 5px 10px; cursor: pointer; color: var(--muted); }
 .view-switch input { width: 16px; height: 16px; margin-right: 7px; accent-color: var(--lime); }
 .view-switch label:has(input:checked) { background: var(--panel); color: var(--lime); }
-.view-switch input:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.view-switch input:focus-visible { outline:var(--focus-ring); outline-offset: 3px; }
 .view-switch label:has(input:disabled) { cursor: not-allowed; }
 .spatial-section.is-flat .spatial-hud { position: absolute; z-index: 7; top: 10px; right: var(--gutter); bottom: auto; left: var(--gutter); min-height: 50px; justify-content: end; }
 .spatial-section.is-flat .spatial-hud > p,.spatial-section.is-flat .spatial-hud > span { display: none; }
 .spatial-section.is-flat .view-switch { box-shadow: 0 0 0 8px var(--bg); }
 .spatial-section.is-flat .spatial-flat-list { padding-top: 100px; }
 .root-links { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.root-link { min-height: 180px; padding: 26px; background: var(--panel); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; transition: background .25s; }
+.root-link { min-height: 180px; padding: 26px; background: var(--panel); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; transition: background-color var(--motion-feedback) var(--motion-ease); }
 .root-link:first-child { background: var(--violet); }
 .root-link:hover { background: var(--panel-alt); }
 .root-link:first-child:hover { background: var(--violet); }

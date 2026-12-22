@@ -389,10 +389,9 @@ def page(project: dict, previous: dict | None, following: dict | None, version: 
             warn(f"{project['title']}: sin README disponible; la página usa solo el contenido de la tarjeta.")
     REPORT.append((project['title'], removed, bool(readme_html)))
 
-    subject_css = next((p.name for p in (ROOT / folder).glob('*.css')), None)
-    css = [f'<link rel="stylesheet" href="../../style.css">']
-    if subject_css:
-        css.append(f'<link rel="stylesheet" href="../{subject_css}">')
+    # Solo hojas comunes: los CSS de cada materia ajustan su propia página y
+    # harían que los proyectos se vean distintos según la materia.
+    css = [f'<link rel="stylesheet" href="../../style.css?v={version}">']
     css += [f'<link rel="stylesheet" href="../../css/{name}?v={version}">' for name in ('18-spatial.css', '07-tecnologias.css', '19-motion.css', '21-enhancements.css', '22-proyecto.css')]
 
     ld = {

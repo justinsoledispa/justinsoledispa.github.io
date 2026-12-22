@@ -1,7 +1,15 @@
 
 :focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Objetivos táctiles de al menos 24 px de alto (WCAG 2.2, 2.5.8).
+   Padding vertical en elementos en línea: amplía el área sin mover el layout. */
+.navbar-logo,
+.location-bar a,
+.spatial-message a {
+  padding-block: 5px;
 }
 
 @media (prefers-reduced-motion: reduce) {

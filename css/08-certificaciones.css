@@ -9,15 +9,11 @@
   width: 100%;
   margin: 0;
   border-left-color: var(--violet);
-  transition:
-    transform 0.18s ease,
-    border-color 0.18s ease,
-    background-color 0.18s ease,
-    box-shadow 0.18s ease;
+  transition: transform var(--motion-component) var(--motion-ease), border-color var(--motion-feedback) var(--motion-ease), background-color var(--motion-feedback) var(--motion-ease);
 }
 .tarjeta-certificacion:hover,
 .tarjeta-certificacion.reveal.is-visible:hover {
-  transform: translateY(-10px);
+  transform: translateY(var(--lift-card));
   background: var(--panel-alt);
   border-color: var(--violet);
   border-left-color: var(--violet);
@@ -103,14 +99,6 @@
   color: var(--cyan);
   background: var(--bg);
   border-color: var(--line-strong);
-}
-
-.tarjeta-materia:hover .badge-contador,
-.tarjeta-materia:focus-within .badge-contador {
-  color: var(--black);
-  background: var(--cyan);
-  border-color: var(--cyan);
-  box-shadow: 0 0 20px rgba(76, 192, 207, 0.35);
 }
 
 .badge-finalizado {

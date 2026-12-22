@@ -23,7 +23,6 @@
   max-width: 980px;
   font-size: clamp(2.6rem, 5.1vw, 4.85rem);
   line-height: 0.98;
-  letter-spacing: -0.055em;
 }
 
 .materia-analisis-algoritmos .hero-descripcion {
@@ -143,7 +142,6 @@
   .materia-analisis-algoritmos .hero h1 {
     font-size: clamp(2.4rem, 13vw, 4rem);
     line-height: 1.02;
-    letter-spacing: -0.035em;
   }
 
   .materia-analisis-algoritmos .grid-estructuras {

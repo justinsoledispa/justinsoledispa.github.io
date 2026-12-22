@@ -23,7 +23,6 @@
   max-width: 940px;
   font-size: clamp(2.6rem, 5.1vw, 4.85rem);
   line-height: 0.98;
-  letter-spacing: -0.055em;
 }
 
 .materia-lenguajes-programacion .hero-descripcion {
@@ -179,7 +178,6 @@
   .materia-lenguajes-programacion .hero h1 {
     font-size: clamp(2.4rem, 13vw, 4rem);
     line-height: 1.02;
-    letter-spacing: -0.035em;
   }
 
   .materia-lenguajes-programacion #tecnologias .grid-tecnologias {

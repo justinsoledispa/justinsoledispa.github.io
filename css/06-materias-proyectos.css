@@ -17,11 +17,11 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 1.5rem;
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  transition: transform var(--motion-component) var(--motion-ease), border-color var(--motion-feedback) var(--motion-ease), background-color var(--motion-feedback) var(--motion-ease);
 }
 
 .tarjeta-materia:hover {
-  transform: translateY(-10px);
+  transform: translateY(var(--lift-card));
   background: var(--panel-alt);
   border-color: var(--violet);
 }
