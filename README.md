@@ -63,6 +63,17 @@ py -m venv .venv
 - El script quita badges, el título y las secciones de instalación o estructura del repositorio, convierte las rutas relativas de imágenes en enlaces al repositorio y sanitiza el HTML.
 - Si agregas un proyecto a una materia, vuelve a ejecutar el script: crea la página, agrega el botón "Ver proyecto" en la tarjeta y actualiza `sitemap.xml`.
 
+## CV
+
+`cv-justin-soledispa.pdf` se genera con `tools/build_cv.py` a partir de `content/cv.yml`, con las mismas dependencias:
+
+```powershell
+.venv\Scripts\python tools/build_cv.py
+```
+
+- Los proyectos, aportes y logros del CV salen del portafolio: si cambian allí, actualiza también `content/cv.yml`.
+- El script falla si el CV pasa de una página. Usa Segoe UI y Consolas si están instaladas; si no, Helvetica y Courier.
+
 ## Publicación
 
 GitHub Pages publica los archivos estáticos del repositorio; no hay un directorio `dist` que generar. Los enlaces y recursos usan rutas relativas para las páginas de materias y rutas del sitio para la navegación principal.
@@ -77,7 +88,8 @@ js/                                navegación, SVG, animaciones, buscador y fil
 img/                               ilustraciones, capturas (.webp) y portada para redes (og-cover.jpg)
 <periodo>-<materia>/<proyecto>/     páginas de proyecto generadas
 content/proyectos/                 textos propios que sobrescriben el README
-tools/                             check_site.py, bump_version.py y build_projects.py
+content/cv.yml                     contenido del CV
+tools/                             check_site.py, bump_version.py, build_projects.py y build_cv.py
 404.html, sitemap.xml, robots.txt  página de error y archivos para buscadores
 vendor/three/                      módulo Three.js local y licencia
 ```

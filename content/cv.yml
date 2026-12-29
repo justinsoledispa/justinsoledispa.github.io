@@ -1,0 +1,103 @@
+# Contenido del CV (cv-justin-soledispa.pdf).
+# Generar con: python tools/build_cv.py
+# Los proyectos y logros salen del portafolio: si cambian allí, actualízalos aquí.
+
+nombre: Justin Aarón Soledispa Dueñas
+titulo: Estudiante de Ingeniería en Computación
+contacto:
+  - texto: jasoledispa@uees.edu.ec
+    url: mailto:jasoledispa@uees.edu.ec
+  - texto: justinsoledispa.github.io
+    url: https://justinsoledispa.github.io
+  - texto: github.com/justinsoledispa
+    url: https://github.com/justinsoledispa
+  - texto: LinkedIn
+    url: https://www.linkedin.com/in/justin-soledispa-due%C3%B1as-391962336/
+
+perfil: >-
+  Disfruto los problemas que me obligan a investigar, probar ideas y entender cómo
+  funcionan los sistemas. He trabajado en proyectos de datos, sistemas distribuidos,
+  desarrollo web y videojuegos, casi siempre en equipo.
+
+educacion:
+  - institucion: Universidad de Especialidades Espíritu Santo (UEES)
+    programa: Ingeniería en Computación
+    fechas: 2024 - actualidad
+    nota: "GPA: 92,22/100"
+  - institucion: ESPOL
+    programa: Ingeniería en Ciencias de Datos e Inteligencia Artificial
+    fechas: 2024 - actualidad
+    nota: "GPA: 8,71/10"
+  - institucion: Bachillerato Internacional
+    programa: Colegio Alemán Humboldt Samborondón
+    fechas: 2022 - 2023
+    nota: 37/45 puntos
+
+proyectos:
+  - nombre: ENREACH DW/BI
+    contexto: Base de Datos II
+    url: https://justinsoledispa.github.io/2026-0-base-de-datos-ii/enreach/
+    descripcion: >-
+      Data warehouse con ETL, modelo dimensional y dashboards analíticos para el sistema Enreach.
+    aporte: >-
+      Vista Partner, reportes analíticos, consultas SQL y conexión de datos para el dashboard.
+    tecnologias: PostgreSQL · Pentaho Spoon · Modelo Kimball · Spring Boot · React
+  - nombre: AfterRain
+    contexto: Procesamiento Masivo de Datos
+    url: https://justinsoledispa.github.io/2026-2-procesamiento-masivo-de-datos/afterrain/
+    descripcion: >-
+      Análisis de señales sanitarias y ambientales para explorar riesgos de dengue y
+      leptospirosis después de inundaciones, con un flujo de Spark, HDFS y Kafka.
+    aporte: >-
+      componente de machine learning con Random Forest y Gradient-Boosted Trees (Spark MLlib),
+      evaluación temporal, salidas para streaming y dashboard en Streamlit y Plotly.
+    tecnologias: Python · Apache Spark · Spark MLlib · Kafka · HDFS · Docker · Streamlit
+  - nombre: StadPass
+    contexto: Lenguajes de Programación
+    url: https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/stadpass/
+    descripcion: >-
+      Sistema de acreditación y control de acceso a estadios con roles, credenciales
+      digitales y validación por zona.
+    aporte: >-
+      módulos de operador y usuario final, emisión de credenciales, simulación de acceso y reportes.
+    tecnologias: Laravel · PHP · Bootstrap · MySQL
+  - nombre: Abyss Diver
+    contexto: Lenguajes de Programación
+    url: https://justinsoledispa.github.io/2026-1-lenguajes-de-programacion/abyss-diver/
+    descripcion: >-
+      Juego 2D de exploración submarina en Unity: oxígeno y vidas, minerales, enemigos y
+      progresión por niveles.
+    aporte: nivel difícil, música de fondo, pantallas y animaciones.
+    tecnologias: Unity · C# · URP 2D · Tilemaps
+
+reconocimientos:
+  - texto: >-
+      AWS Academy Graduate: Data Engineering, Cloud Architecting, Cloud Developing y
+      Cloud Web App Builder (credenciales verificables en Credly).
+    url: https://justinsoledispa.github.io/logros.html
+  - texto: >-
+      SpaceHACK 2026, PeakNews: plataforma web que cruza noticias sospechosas con datos
+      satelitales para detectar desinformación sobre el retroceso glaciar en los Alpes.
+    url: https://justinsoledispa.github.io/logros.html
+  - texto: Escolta del Pabellón Alemán, Colegio Alemán Humboldt Samborondón, 2023.
+  - texto: >-
+      Medalla de Bronce, Torneo Sudamericano de Ciencia y Tecnología (Infomatrix),
+      SOLACYT Ecuador, marzo de 2022.
+
+habilidades:
+  Lenguajes: Java, Python, SQL, C#, PHP, JavaScript
+  Frameworks: Spring Boot, Laravel, React, JavaFX, Node.js, Unity
+  Datos: PostgreSQL, MySQL, Apache Spark, Kafka, Pentaho, modelado dimensional (Kimball)
+  Herramientas: Git, GitHub, Docker
+  Idiomas: Español nativo · Inglés B2 · Alemán C1
+
+materias:
+  - Base de Datos I y II
+  - Procesamiento Masivo de Datos
+  - Sistemas Distribuidos
+  - Desarrollo de Aplicaciones Web
+  - Diseño de Software
+  - Estructura de Datos
+  - Análisis de Algoritmos
+  - Lenguajes de Programación
+  - Ethical Hacking
